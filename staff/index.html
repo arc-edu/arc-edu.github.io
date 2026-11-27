@@ -354,7 +354,7 @@ var SECS = [
   { k: 'Ангилал', t: 'Ангилал', ic: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', page: 'news' },
   { k: 'Текст', t: 'Бичвэр, орчуулга', ic: UI.text, page: 'index' },
   { k: 'Зураг солих', t: 'Хуудасны зураг', ic: UI.swap, page: 'index' },
-  { k: 'Тохиргоо', t: 'Данс', ic: UI.gear, page: 'apply' },
+  { k: 'Тохиргоо', t: 'Холбоо барих, данс', ic: UI.gear, page: 'apply' },
   { g: 'Удирдлага', admin: true },
   { k: 'Код', t: 'Багийн эрх', ic: 'M15 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM21 2l-9.6 9.6M15.5 7.5L19 4l2 2-3.5 3.5M2 22l6-1 9-9-5-5-9 9z', page: 'index', admin: true }
 ];
@@ -1212,10 +1212,15 @@ function rImages(body) {
 /* ---------- Данс ---------- */
 function rSettings(body) {
   var t = 'Тохиргоо';
-  bar('Данс');
+  bar('Холбоо барих, данс');
   function kv(k) { var R = rows(t), r = R.filter(function (x) { return x['Түлхүүр'] === k; })[0]; if (!r) { r = { 'Түлхүүр': k, 'Утга': '' }; R.push(r); } return r; }
-  add(body, h('div', { class: 'form' }, h('div', { class: 'hint', text: 'Тусдаа данс заагаагүй бүх эвент, бүртгэлийн хуудсанд энэ данс харагдана.' }),
-    fld('Банк', txt(t, kv('Банк'), 'Утга')), fld('Дансны дугаар', txt(t, kv('Данс'), 'Утга')), fld('Хүлээн авагч', txt(t, kv('Хүлээн авагч'), 'Утга'))));
+  add(body, h('div', { class: 'form' },
+    h('div', { class: 'box' }, h('h4', { text: 'Холбоо барих' }), h('div', { class: 'hint', text: '"Холбоо барих" хуудас болон бүх хуудасны доод хэсэгт харагдана. Хоосон үлдээвэл одоогийнх хэвээр байна.' }),
+      h('div', { class: 'row2' }, fld('Утас', txt(t, kv('Утас'), 'Утга', '9900-6033')), fld('И-мэйл', txt(t, kv('И-мэйл'), 'Утга', 'info@arcedu.net'))),
+      fld('Хаяг', txt(t, kv('Хаяг'), 'Утга', 'Эдү Парк төв, 2 давхар, 609 тоот')),
+      h('div', { class: 'row2' }, fld('Instagram холбоос', txt(t, kv('Instagram'), 'Утга', 'https://www.instagram.com/arc_edu_official/')), fld('Facebook холбоос', txt(t, kv('Facebook'), 'Утга', 'https://www.facebook.com/arceducationofficial')))),
+    h('div', { class: 'box' }, h('h4', { text: 'Үндсэн данс' }), h('div', { class: 'hint', text: 'Тусдаа данс заагаагүй бүх эвентийн бүртгэлийн төлбөрт энэ данс харагдана.' }),
+      fld('Банк', txt(t, kv('Банк'), 'Утга')), fld('Дансны дугаар', txt(t, kv('Данс'), 'Утга')), fld('Хүлээн авагч', txt(t, kv('Хүлээн авагч'), 'Утга')))));
 }
 
 /* ---------- boot ---------- */

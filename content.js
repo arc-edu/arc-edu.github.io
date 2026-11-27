@@ -159,6 +159,7 @@
     if (has('Тохиргоо')) {
       var S = {}; T['Тохиргоо'].forEach(function (r) { S[String(r['Түлхүүр'] || '').trim()] = String(r['Утга'] || '').trim(); });
       if (S['Данс']) D.bank = { name: S['Банк'] || '', acc: S['Данс'], holder: S['Хүлээн авагч'] || '' };
+      D.contact = { phone: S['Утас'] || '', addr: S['Хаяг'] || '', ig: S['Instagram'] || '', fb: S['Facebook'] || '', email: S['И-мэйл'] || '' };
     }
     if (has('Текст')) T['Текст'].forEach(function (r) {
       var k = String(r['Анхны текст'] || '').trim(); if (!k) return;
@@ -181,7 +182,37 @@
   }
 
   var C = window.ARC_CMS = { data: {}, text: { mn: {}, en: {} }, images: {}, tabs: TABS, build: build, csv: csv, url: url, fetchAll: fetchAll, sheetId: SHEET_ID, api: 'https://script.google.com/macros/s/AKfycbwHk41cARPXZDFtdJj6QWpoQrBF6l3JceDF4qVcS4_VpI1e93w9uV9VufF8gfloS6EW/exec', img: img, date: date };
-  function apply(o) { C.data = o.data; C.text = o.text; C.images = o.images; }
+  function apply(o) { C.data = o.data; C.text = o.text; C.images = o.images; contactPatch(); }
+  /* Contact details (phone, address, social links) live in the "Тохиргоо" tab; swap them into every page after it renders. */
+  var CDEF = { phone: '9900-6033', addr: 'Эдү Парк төв, 2 давхар, 609 тоот', ig: 'instagram.com/arc_edu_official', fb: 'facebook.com/arceducationofficial', handle: '@arc_edu_official' };
+  var cmo = null;
+  function contactPatch() {
+    var c = (C.data || {}).contact; if (!c) return;
+    var run = function () {
+      if (!document.body) return;
+      var ph = String(c.phone || '').trim(), dg = ph.replace(/\D/g, '');
+      if (dg.length >= 8) [].forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) {
+        var h = 'tel:' + (dg.length === 8 ? '+976' + dg : '+' + dg); if (a.getAttribute('href') !== h) a.setAttribute('href', h);
+        [].forEach.call(a.querySelectorAll('span'), function (sp) { if (sp.textContent.trim() === CDEF.phone && sp.textContent !== ph) sp.textContent = ph; });
+        if (a.children.length === 0 && a.textContent.trim() === CDEF.phone) a.textContent = ph;
+      });
+      var setLink = function (dom, url, handleFrom) {
+        url = String(url || '').trim(); if (!url) return; if (!/^https?:/i.test(url)) url = 'https://' + url.replace(/^\/+/, '');
+        [].forEach.call(document.querySelectorAll('a[href*="' + dom + '"]'), function (a) {
+          if (a.getAttribute('href') !== url) a.setAttribute('href', url);
+          if (handleFrom) [].forEach.call(a.querySelectorAll('span'), function (sp) { if (sp.textContent.trim() === CDEF.handle) { var hd = '@' + url.replace(/\/+$/, '').split('/').pop(); if (sp.textContent !== hd) sp.textContent = hd; } });
+        });
+      };
+      setLink('instagram.com', c.ig, true); setLink('facebook.com', c.fb, false);
+      var em = String(c.email || '').trim();
+      if (/@/.test(em)) [].forEach.call(document.querySelectorAll('a[href^="mailto:"]'), function (x) { if (x.getAttribute('href') !== 'mailto:' + em) x.setAttribute('href', 'mailto:' + em); if (x.children.length === 0 && /@/.test(x.textContent) && x.textContent.trim() !== em) x.textContent = em; });
+      var ad = String(c.addr || '').trim();
+      if (ad && ad !== CDEF.addr) { var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) if (n.nodeValue.trim() === CDEF.addr) n.nodeValue = n.nodeValue.replace(CDEF.addr, ad); }
+    };
+    run();
+    if (!cmo && window.MutationObserver) { var t = 0; cmo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 60); }); var go = function () { if (document.body) cmo.observe(document.body, { childList: true, subtree: true, characterData: true }); else setTimeout(go, 50); }; go(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  }
   if (/[?&]preview\b/.test(location.search)) {
     try { var pv = window.parent && window.parent !== window ? window.parent.__ARC_DRAFT : null; if (pv) apply(pv); } catch (err) { }
     window.addEventListener('message', function (ev) {

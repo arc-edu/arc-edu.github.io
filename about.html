@@ -946,10 +946,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tabbar{view-transition-name:arc-tabbar}
 html[data-vt=chip] .chips{view-transition-name:arc-chips}
 html[data-vt=chip] .page-head{view-transition-name:arc-ph}
-html[data-vt=chip] .secnav{view-transition-name:arc-sec}
-::view-transition-group(arc-hdr),::view-transition-group(arc-tabbar),::view-transition-group(arc-chips),::view-transition-group(arc-ph),::view-transition-group(arc-sec){animation:none}
-::view-transition-old(arc-hdr),::view-transition-old(arc-tabbar),::view-transition-old(arc-chips),::view-transition-old(arc-ph),::view-transition-old(arc-sec){display:none}
-::view-transition-new(arc-hdr),::view-transition-new(arc-tabbar),::view-transition-new(arc-chips),::view-transition-new(arc-ph),::view-transition-new(arc-sec){animation:none}
+.secnav{view-transition-name:arc-sec}
+html[data-vt=chip] .bp-tabs-in{view-transition-name:arc-bpt}
+html[data-vt=chip] .ppick{view-transition-name:arc-pp}
+::view-transition-group(arc-hdr),::view-transition-group(arc-tabbar),::view-transition-group(arc-chips),::view-transition-group(arc-ph),::view-transition-group(arc-sec),::view-transition-group(arc-bpt),::view-transition-group(arc-pp){animation:none}
+::view-transition-old(arc-hdr),::view-transition-old(arc-tabbar),::view-transition-old(arc-chips),::view-transition-old(arc-ph),::view-transition-old(arc-sec),::view-transition-old(arc-bpt),::view-transition-old(arc-pp){display:none}
+::view-transition-new(arc-hdr),::view-transition-new(arc-tabbar),::view-transition-new(arc-chips),::view-transition-new(arc-ph),::view-transition-new(arc-sec),::view-transition-new(arc-bpt),::view-transition-new(arc-pp){animation:none}
 ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-fill-mode:both}
 ::view-transition-old(root){animation:arcOutL .26s cubic-bezier(.4,0,1,1) both}
 ::view-transition-new(root){animation:arcInR .34s cubic-bezier(0,0,.2,1) both}
@@ -998,7 +1000,7 @@ html[data-vtdir=back]::view-transition-new(root){animation-name:arcInL}
 <div class="hdr-cta">
 <button type="button" class="lang-btn" onClick="{{ toggleLang }}" aria-label="{{ langAria }}" lang="{{ langTo }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span>{{ langLabel }}</span></button>
 <button type="button" class="a11y-btn" aria-expanded="{{ a11yExpanded }}" aria-controls="a11y" aria-label="Хүртээмжийн тохиргоо" onClick="{{ toggleA11y }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="7" r="1.4" fill="currentColor"></circle><path d="M7 10l5 1 5-1M12 11v4l-2.5 4M12 15l2.5 4"></path></svg><span class="a11y-lbl">Хүртээмж</span></button>
-<a class="btn btn-primary btn-sm hide-md" href="apply.html">Бүртгүүлэх</a>
+<a class="btn btn-primary btn-sm hide-md" href="events.html">Бүртгүүлэх</a>
 <button type="button" class="burger" aria-expanded="{{ mobileExpanded }}" aria-controls="mnav" aria-label="{{ burgerLabel }}" onClick="{{ toggleMobile }}">
 <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
 <sc-if value="{{ mobileClosed }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
@@ -1022,7 +1024,7 @@ html[data-vtdir=back]::view-transition-new(root){animation-name:arcInL}
 </sc-if>
 </div>
 </sc-for>
-<a class="btn btn-primary" href="apply.html">Бүртгүүлэх</a>
+<a class="btn btn-primary" href="events.html">Бүртгүүлэх</a>
 </nav>
 </sc-if>
 </header>
@@ -1155,7 +1157,7 @@ html[data-vtdir=back]::view-transition-new(root){animation-name:arcInL}
 <div>
 <h2>Холбоо барих</h2>
 <ul>
-<li><a href="apply.html">Бүртгэл, холбоо барих</a></li>
+<li><a href="apply.html">Холбоо барих</a></li>
 <li><a href="tel:+97699006033">9900-6033</a></li>
 <li class="muted">Эдү Парк төв, 2 давхар, 609 тоот</li>
 <li><a href="mailto:admin@arcedu.net">admin@arcedu.net</a></li>
@@ -1241,7 +1243,7 @@ return [
     ] }
   ] },
   { id: 'community', label: 'Best Parents', href: 'community.html' },
-  { id: 'contact', label: 'Бүртгэл, холбоо барих', href: 'apply.html' }
+  { id: 'contact', label: 'Холбоо барих', href: 'apply.html' }
 ];
 }
 navVals(page) {
@@ -1267,7 +1269,7 @@ var TB = [
   { k: '', t: 'Нүүр', href: 'index.html', ic: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
   { k: 'programs', t: 'Сургалт', href: 'events.html', ic: 'M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8' },
   { k: 'info', t: 'Мэдээлэл', href: 'about.html', ic: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3' },
-  { k: 'contact', t: 'Бүртгүүлэх', href: 'apply.html', ic: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z' }
+  { k: 'contact', t: 'Холбоо барих', href: 'apply.html', ic: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' }
 ];
 var SEC = {
   programs: [],
@@ -1381,20 +1383,21 @@ if (!window.__arcVT) {
   /* Category chips: the list slides sideways instead of jumping. */
   document.addEventListener('click', function (e) {
     if (e.__arcVT || !document.startViewTransition) return;
-    var b = e.target && e.target.closest ? e.target.closest('.chips button.chip') : null;
-    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    var b = e.target && e.target.closest ? e.target.closest('.chips button.chip, .bp-tabs-in button, .ppick button[role=tab]') : null;
+    var act = function (x) { return x.getAttribute('aria-pressed') === 'true' || x.getAttribute('aria-selected') === 'true'; };
+    if (!b || act(b)) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var all = [].slice.call(b.parentElement.querySelectorAll('button.chip')), cur = -1;
-    all.forEach(function (c, i) { if (c.getAttribute('aria-pressed') === 'true') cur = i; });
+    var grp = b.closest('.chips, .bp-tabs-in, .ppick'), all = [].slice.call(grp.querySelectorAll('button')), cur = -1;
+    all.forEach(function (c, i) { if (act(c)) cur = i; });
     var de = document.documentElement; e.stopPropagation(); e.preventDefault();
     de.dataset.vt = 'chip'; de.dataset.vtdir = all.indexOf(b) < cur ? 'back' : 'fwd';
     var t = document.startViewTransition(function () {
       var ev = new MouseEvent('click', { bubbles: true, cancelable: true, view: window }); ev.__arcVT = true; b.dispatchEvent(ev);
       return new Promise(function (r) {
-        var ok = function () { return b.getAttribute('aria-pressed') === 'true'; };
+        var ok = function () { return b.isConnected ? act(b) : true; };
         if (ok()) { r(); return; }
         var mo = new MutationObserver(function () { if (ok()) { mo.disconnect(); clearTimeout(tm); setTimeout(r, 0); } });
-        mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
+        mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-selected', 'class'] });
         var tm = setTimeout(function () { mo.disconnect(); r(); }, 400);
       });
     });

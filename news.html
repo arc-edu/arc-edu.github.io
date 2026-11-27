@@ -16,19 +16,12 @@
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
 <style id="arc-nav">
 @view-transition{navigation:auto}
-html .hdr{view-transition-name:arc-hdr}
-html .tabbar{view-transition-name:arc-tabbar}
-html::view-transition-group(arc-hdr),html::view-transition-group(arc-tabbar){animation:none}
-html::view-transition-old(arc-hdr),html::view-transition-old(arc-tabbar){display:none}
-html::view-transition-new(arc-hdr),html::view-transition-new(arc-tabbar){animation:none}
-html::view-transition-old(root){animation:none;mix-blend-mode:normal}
-html::view-transition-new(root){animation:arcIn .22s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
-@keyframes arcIn{from{opacity:0}}
-html .site{animation:none!important}
 html{background:#F2EDE4;color-scheme:light dark}
 @media (prefers-color-scheme:dark){html{background:#1B1920}}
-@media (prefers-reduced-motion:reduce){html::view-transition-old(root),html::view-transition-new(root){animation:none}html.no-vt .site{animation:none}}
 </style>
+<script>(function(){var O=['index','events','programs','about','news','wins','gallery','community','apply'];function ix(u){var n=String(u||'').split('#')[0].split('?')[0].split('/').pop().toLowerCase().replace(/\.dc\.html$|\.html$/,'');if(!n||n==='main')n='index';var i=O.indexOf(n);return i<0?50:i;}window.__arcVTnav=true;
+addEventListener('pageswap',function(){try{sessionStorage.setItem('arc-vt-from',String(ix(location.href)))}catch(x){}});
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var f=null;try{f=sessionStorage.getItem('arc-vt-from')}catch(x){}var d=document.documentElement;d.dataset.vtdir=f!==null&&+f>ix(location.href)?'back':'fwd';var c=function(){delete d.dataset.vtdir};e.viewTransition.finished.then(c,c);});})();</script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/staff*"}},{"not":{"href_matches":"/register*"}}]},"eagerness":"moderate"}]}</script>
 <script>(function(){var d=document.documentElement;if(!('onpagereveal' in window))d.classList.add('no-vt');
 var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');if(spec)return;
@@ -952,14 +945,27 @@ a,button{-webkit-tap-highlight-color:transparent}
 .badge.b-full{background:#C62828;color:#fff;border-color:#C62828}
 /* Smooth page transitions */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){animation:vtIn .22s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0}}
+:root{--vtx:40px}
+@media (max-width:760px){:root{--vtx:24px}}
+.hdr{view-transition-name:arc-hdr}
+.tabbar{view-transition-name:arc-tabbar}
+html[data-vt=chip] .chips{view-transition-name:arc-chips}
+html[data-vt=chip] .page-head{view-transition-name:arc-ph}
+html[data-vt=chip] .secnav{view-transition-name:arc-sec}
+::view-transition-group(arc-hdr),::view-transition-group(arc-tabbar),::view-transition-group(arc-chips),::view-transition-group(arc-ph),::view-transition-group(arc-sec){animation:none}
+::view-transition-old(arc-hdr),::view-transition-old(arc-tabbar),::view-transition-old(arc-chips),::view-transition-old(arc-ph),::view-transition-old(arc-sec){display:none}
+::view-transition-new(arc-hdr),::view-transition-new(arc-tabbar),::view-transition-new(arc-chips),::view-transition-new(arc-ph),::view-transition-new(arc-sec){animation:none}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-fill-mode:both}
+::view-transition-old(root){animation:arcOutL .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:arcInR .34s cubic-bezier(0,0,.2,1) both}
+html[data-vtdir=back]::view-transition-old(root){animation-name:arcOutR}
+html[data-vtdir=back]::view-transition-new(root){animation-name:arcInL}
+@keyframes arcOutL{to{opacity:0;transform:translateX(calc(var(--vtx) * -1))}}
+@keyframes arcInR{from{opacity:0;transform:translateX(var(--vtx))}}
+@keyframes arcOutR{to{opacity:0;transform:translateX(var(--vtx))}}
+@keyframes arcInL{from{opacity:0;transform:translateX(calc(var(--vtx) * -1))}}
 .site{animation:none}
-.site.is-leaving{}
-@keyframes pageIn{from{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.site{animation:none}.site.is-leaving{transition:none}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media (max-width:860px){.bp-lv{order:-1}}
 </style>
 </helmet>
@@ -1349,6 +1355,41 @@ componentDidMount() {
 var self = this;
 this._onScroll = function () { var v = (window.scrollY || document.documentElement.scrollTop || 0) > 600; if (v !== !!self.state.topVis) self.setState({ topVis: v }); };
 window.addEventListener('scroll', this._onScroll, { passive: true });
+if (!window.__arcVT) {
+  window.__arcVT = true;
+  /* Page order decides which way the page slides. */
+  var ORD = ['index', 'events', 'programs', 'about', 'news', 'wins', 'gallery', 'community', 'apply'];
+  var pidx = function (u) { var n = String(u || '').split('#')[0].split('?')[0].split('/').pop().toLowerCase().replace(/\.dc\.html$|\.html$/, ''); if (!n || n === 'main') n = 'index'; var i = ORD.indexOf(n); return i < 0 ? 50 : i; };
+  if (!window.__arcVTnav) window.addEventListener('pageswap', function () { try { sessionStorage.setItem('arc-vt-from', String(pidx(location.href))); } catch (x) { } });
+  if (!window.__arcVTnav) window.addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return; var f = null; try { f = sessionStorage.getItem('arc-vt-from'); } catch (x) { }
+    var de = document.documentElement; de.dataset.vtdir = f !== null && +f > pidx(location.href) ? 'back' : 'fwd';
+    e.viewTransition.finished.then(function () { delete de.dataset.vtdir; }, function () { delete de.dataset.vtdir; });
+  });
+  /* Category chips: the list slides sideways instead of jumping. */
+  document.addEventListener('click', function (e) {
+    if (e.__arcVT || !document.startViewTransition) return;
+    var b = e.target && e.target.closest ? e.target.closest('.chips button.chip') : null;
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var all = [].slice.call(b.parentElement.querySelectorAll('button.chip')), cur = -1;
+    all.forEach(function (c, i) { if (c.getAttribute('aria-pressed') === 'true') cur = i; });
+    var de = document.documentElement; e.stopPropagation(); e.preventDefault();
+    de.dataset.vt = 'chip'; de.dataset.vtdir = all.indexOf(b) < cur ? 'back' : 'fwd';
+    var t = document.startViewTransition(function () {
+      var ev = new MouseEvent('click', { bubbles: true, cancelable: true, view: window }); ev.__arcVT = true; b.dispatchEvent(ev);
+      return new Promise(function (r) {
+        var ok = function () { return b.getAttribute('aria-pressed') === 'true'; };
+        if (ok()) { r(); return; }
+        var mo = new MutationObserver(function () { if (ok()) { mo.disconnect(); clearTimeout(tm); setTimeout(r, 0); } });
+        mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
+        var tm = setTimeout(function () { mo.disconnect(); r(); }, 400);
+      });
+    });
+    var end = function () { delete de.dataset.vt; delete de.dataset.vtdir; };
+    t.finished.then(end, end);
+  }, true);
+}
 this._ts = function (e) { var v = e.target && e.target.closest ? e.target.closest('.views') : null;
   for (var n = e.target; v && n && n !== v; n = n.parentElement) { var ox = window.getComputedStyle(n).overflowX; if ((ox === 'auto' || ox === 'scroll') && n.scrollWidth > n.clientWidth + 1) { v = null; } } self._sx = v && e.touches[0] ? e.touches[0].clientX : null; self._sy = v && e.touches[0] ? e.touches[0].clientY : null; };
 this._te = function (e) { if (self._sx === null || self._sx === undefined || !self.swipe) return; var t = e.changedTouches[0], dx = t.clientX - self._sx, dy = t.clientY - self._sy; self._sx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) self.swipe(dx < 0 ? 'left' : 'right'); };

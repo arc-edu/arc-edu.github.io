@@ -954,6 +954,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:860px){.bp-lv{order:-1}}
 /* Event modal: fixed 4:5 poster, only the text scrolls */
 html:has(.modal-bg),html:has(.modal-bg) body{overflow:hidden}
+html.arc-tall .modal-bg{align-items:flex-start;padding-top:var(--evm-top,16px)}
+html.arc-tall .modal.evm{--evh:var(--evm-h,760px)}
+html.arc-tall .modal{max-height:var(--evm-h,760px)}
+
 .modal-bg{overscroll-behavior:contain}
 .modal.evm{--evh:min(86vh,760px);max-width:calc(var(--evh) * .8 + 520px);height:var(--evh);max-height:none;overflow:hidden;display:grid;grid-template-columns:calc(var(--evh) * .8) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .modal.evm .evm-poster{min-height:0;height:100%;width:100%;background:var(--soft);overflow:hidden}
@@ -1470,6 +1474,31 @@ componentDidMount() {
 var self = this;
 this._onScroll = function () { var v = (window.scrollY || document.documentElement.scrollTop || 0) > 600; if (v !== !!self.state.topVis) self.setState({ topVis: v }); };
 window.addEventListener('scroll', this._onScroll, { passive: true });
+if (!window.__arcModalGuard) {
+  window.__arcModalGuard = true;
+  /* In a very tall frame (design canvas) fixed elements pin to the top of the page, so put the modal where the click happened. */
+  document.addEventListener('click', function (e) {
+    var de = document.documentElement, scr = (window.screen && window.screen.availHeight) || 900;
+    var tall = window.innerHeight > scr * 1.15;
+    de.classList.toggle('arc-tall', tall);
+    if (!tall || !e.target || !e.target.closest || e.target.closest('.modal-bg')) return;
+    var H = Math.min(760, Math.round(scr * 0.86));
+    var top = Math.round(Math.max(16, Math.min(window.innerHeight - H - 16, e.clientY - H / 2)));
+    de.style.setProperty('--evm-top', top + 'px'); de.style.setProperty('--evm-h', H + 'px');
+  }, true);
+  /* While a modal is open the page behind it never moves; only the modal's own text area scrolls. */
+  var canScroll = function (el, dy) { return el && el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); };
+  var guard = function (e, dy) {
+    if (!document.querySelector('.modal-bg')) return;
+    var t = e.target, sc = null;
+    for (var n = t; n && n.nodeType === 1; n = n.parentElement) { if (n.classList && n.classList.contains('modal-bg')) break; var oy = getComputedStyle(n).overflowY; if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) { sc = n; break; } }
+    if (!sc || !canScroll(sc, dy)) { if (e.cancelable) e.preventDefault(); }
+  };
+  document.addEventListener('wheel', function (e) { guard(e, e.deltaY); }, { passive: false });
+  var ty = 0;
+  document.addEventListener('touchstart', function (e) { ty = e.touches && e.touches[0] ? e.touches[0].clientY : 0; }, { passive: true });
+  document.addEventListener('touchmove', function (e) { var y = e.touches && e.touches[0] ? e.touches[0].clientY : 0; guard(e, ty - y); }, { passive: false });
+}
 this._ts = function (e) { var v = e.target && e.target.closest ? e.target.closest('.views') : null;
   for (var n = e.target; v && n && n !== v; n = n.parentElement) { var ox = window.getComputedStyle(n).overflowX; if ((ox === 'auto' || ox === 'scroll') && n.scrollWidth > n.clientWidth + 1) { v = null; } } self._sx = v && e.touches[0] ? e.touches[0].clientX : null; self._sy = v && e.touches[0] ? e.touches[0].clientY : null; };
 this._te = function (e) { if (self._sx === null || self._sx === undefined || !self.swipe) return; var t = e.changedTouches[0], dx = t.clientX - self._sx, dy = t.clientY - self._sy; self._sx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) self.swipe(dx < 0 ? 'left' : 'right'); };

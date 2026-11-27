@@ -21,12 +21,12 @@ html .tabbar{view-transition-name:arc-tabbar}
 html::view-transition-group(arc-hdr),html::view-transition-group(arc-tabbar){animation:none}
 html::view-transition-old(arc-hdr),html::view-transition-old(arc-tabbar){display:none}
 html::view-transition-new(arc-hdr),html::view-transition-new(arc-tabbar){animation:none}
-html::view-transition-old(root){animation:arcOut .18s cubic-bezier(.4,0,1,1) both}
-html::view-transition-new(root){animation:arcIn .36s cubic-bezier(.22,.61,.36,1) .05s both}
-@keyframes arcOut{to{opacity:0}}
-@keyframes arcIn{from{opacity:0;transform:translateY(12px)}}
-html .site{animation:none}
-html.no-vt .site{animation:pageIn .35s cubic-bezier(.22,.61,.36,1) both}
+html::view-transition-old(root){animation:none;mix-blend-mode:normal}
+html::view-transition-new(root){animation:arcIn .22s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
+@keyframes arcIn{from{opacity:0}}
+html .site{animation:none!important}
+html{background:#F2EDE4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){html{background:#1B1920}}
 @media (prefers-reduced-motion:reduce){html::view-transition-old(root),html::view-transition-new(root){animation:none}html.no-vt .site{animation:none}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/staff*"}},{"not":{"href_matches":"/register*"}}]},"eagerness":"moderate"}]}</script>
@@ -943,19 +943,20 @@ a,button{-webkit-tap-highlight-color:transparent}
 .badge.b-full{background:#C62828;color:#fff;border-color:#C62828}
 /* Smooth page transitions */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:vtOut .2s ease both}
-::view-transition-new(root){animation:vtIn .3s ease both}
-@keyframes vtOut{to{opacity:0;transform:translateY(-6px)}}
-@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
-.site{animation:pageIn .35s ease both}
-.site.is-leaving{opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vtIn .22s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
+.site{animation:none}
+.site.is-leaving{}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.site{animation:none}.site.is-leaving{transition:none}}
 @media (max-width:860px){.bp-lv{order:-1}}
 /* Event modal: fixed 4:5 poster, only the text scrolls */
 html:has(.modal-bg),html:has(.modal-bg) body{overflow:hidden}
 html.arc-tall .modal-bg{align-items:flex-start;padding-top:var(--evm-top,16px)}
-html.arc-tall .modal.evm{--evh:var(--evm-h,760px)}
+html.arc-tall .modal.evm{--evh:var(--evm-h,760px);height:var(--evm-h,760px)}
+html.arc-tall .modal-bg{padding-bottom:0}
 html.arc-tall .modal{max-height:var(--evm-h,760px)}
 
 .modal-bg{overscroll-behavior:contain}
@@ -1476,20 +1477,42 @@ this._onScroll = function () { var v = (window.scrollY || document.documentEleme
 window.addEventListener('scroll', this._onScroll, { passive: true });
 if (!window.__arcModalGuard) {
   window.__arcModalGuard = true;
-  /* In a very tall frame (design canvas) fixed elements pin to the top of the page, so put the modal where the click happened. */
-  document.addEventListener('click', function (e) {
-    var de = document.documentElement, scr = (window.screen && window.screen.availHeight) || 900;
-    var tall = window.innerHeight > scr * 1.15;
-    de.classList.toggle('arc-tall', tall);
-    if (!tall || !e.target || !e.target.closest || e.target.closest('.modal-bg')) return;
-    var H = Math.min(760, Math.round(scr * 0.86));
-    var top = Math.round(Math.max(16, Math.min(window.innerHeight - H - 16, e.clientY - H / 2)));
-    de.style.setProperty('--evm-top', top + 'px'); de.style.setProperty('--evm-h', H + 'px');
-  }, true);
+  /* In a very tall frame (design canvas) "fixed" pins to the top of the whole page, so track the part of the page that is
+     actually on screen and keep the modal inside it. */
+  var de0 = document.documentElement, vis = null, lastY = 0;
+  var isTall = function () { var scr = (window.screen && window.screen.availHeight) || 900; return window.innerHeight > scr * 1.15; };
+  var fit = function () {
+    var tall = isTall(); de0.classList.toggle('arc-tall', tall); if (!tall) return;
+    var scr = (window.screen && window.screen.availHeight) || 900, top, H;
+    if (vis && vis.height > 240) { H = Math.min(760, Math.round(vis.height - 32)); top = Math.round(vis.top + Math.max(16, (vis.height - H) / 2)); }
+    else { H = Math.min(760, Math.round(scr * 0.8)); top = Math.round(Math.max(16, Math.min(window.innerHeight - H - 16, lastY - H / 2))); }
+    de0.style.setProperty('--evm-top', top + 'px'); de0.style.setProperty('--evm-h', H + 'px');
+  };
+  if ('IntersectionObserver' in window) {
+    /* Thin strips down the page: the ones on screen tell us which slice of the page the viewer is looking at. */
+    var strips = null, seen = {}, STEP = 40, io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { var i = en.target.__i; if (en.isIntersecting && en.intersectionRect.height) seen[i] = [en.intersectionRect.top, en.intersectionRect.bottom]; else delete seen[i]; });
+      var t = Infinity, bt = -Infinity; for (var k in seen) { t = Math.min(t, seen[k][0]); bt = Math.max(bt, seen[k][1]); }
+      vis = isFinite(t) ? { top: t, height: bt - t } : null; if (document.querySelector('.modal-bg')) fit();
+    }, { threshold: [0, .25, .5, .75, 1] });
+    var build = function () {
+      if (!document.body || !isTall()) return;
+      var hgt = Math.max(document.documentElement.scrollHeight, window.innerHeight), n = Math.ceil(hgt / STEP);
+      if (strips && strips.__n === n) return;
+      if (strips) { [].forEach.call(strips.children, function (c) { io.unobserve(c); }); strips.remove(); }
+      seen = {}; strips = document.createElement('div'); strips.__n = n; strips.setAttribute('aria-hidden', 'true');
+      strips.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:' + (n * STEP) + 'px;pointer-events:none;visibility:hidden;z-index:-1';
+      for (var i = 0; i < n; i++) { var d = document.createElement('div'); d.__i = i; d.style.cssText = 'height:' + STEP + 'px'; strips.appendChild(d); }
+      document.body.appendChild(strips); [].forEach.call(strips.children, function (c) { io.observe(c); });
+    };
+    setTimeout(build, 300); setTimeout(build, 2000); window.addEventListener('resize', function () { setTimeout(build, 200); });
+  }
+  document.addEventListener('click', function (e) { lastY = e.clientY || lastY; fit(); }, true);
   /* While a modal is open the page behind it never moves; only the modal's own text area scrolls. */
   var canScroll = function (el, dy) { return el && el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); };
   var guard = function (e, dy) {
     if (!document.querySelector('.modal-bg')) return;
+    if (de0.classList.contains('arc-tall') && !vis) return;
     var t = e.target, sc = null;
     for (var n = t; n && n.nodeType === 1; n = n.parentElement) { if (n.classList && n.classList.contains('modal-bg')) break; var oy = getComputedStyle(n).overflowY; if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) { sc = n; break; } }
     if (!sc || !canScroll(sc, dy)) { if (e.cancelable) e.preventDefault(); }
@@ -1517,7 +1540,7 @@ this._nav = function (e) {
   if ('onpagereveal' in window) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var site = document.querySelector('.site'); if (!site) return;
-  e.preventDefault(); site.classList.add('is-leaving');
+  return;
   setTimeout(function () { window.location.href = href; }, 170);
 };
 this._ps = function () { var site = document.querySelector('.site'); if (site) site.classList.remove('is-leaving'); };

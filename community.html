@@ -21,12 +21,12 @@ html .tabbar{view-transition-name:arc-tabbar}
 html::view-transition-group(arc-hdr),html::view-transition-group(arc-tabbar){animation:none}
 html::view-transition-old(arc-hdr),html::view-transition-old(arc-tabbar){display:none}
 html::view-transition-new(arc-hdr),html::view-transition-new(arc-tabbar){animation:none}
-html::view-transition-old(root){animation:arcOut .18s cubic-bezier(.4,0,1,1) both}
-html::view-transition-new(root){animation:arcIn .36s cubic-bezier(.22,.61,.36,1) .05s both}
-@keyframes arcOut{to{opacity:0}}
-@keyframes arcIn{from{opacity:0;transform:translateY(12px)}}
-html .site{animation:none}
-html.no-vt .site{animation:pageIn .35s cubic-bezier(.22,.61,.36,1) both}
+html::view-transition-old(root){animation:none;mix-blend-mode:normal}
+html::view-transition-new(root){animation:arcIn .22s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
+@keyframes arcIn{from{opacity:0}}
+html .site{animation:none!important}
+html{background:#F2EDE4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){html{background:#1B1920}}
 @media (prefers-reduced-motion:reduce){html::view-transition-old(root),html::view-transition-new(root){animation:none}html.no-vt .site{animation:none}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/staff*"}},{"not":{"href_matches":"/register*"}}]},"eagerness":"moderate"}]}</script>
@@ -943,12 +943,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .badge.b-full{background:#C62828;color:#fff;border-color:#C62828}
 /* Smooth page transitions */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:vtOut .2s ease both}
-::view-transition-new(root){animation:vtIn .3s ease both}
-@keyframes vtOut{to{opacity:0;transform:translateY(-6px)}}
-@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
-.site{animation:pageIn .35s ease both}
-.site.is-leaving{opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vtIn .22s cubic-bezier(.4,0,.2,1) both;mix-blend-mode:normal}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
+.site{animation:none}
+.site.is-leaving{}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.site{animation:none}.site.is-leaving{transition:none}}
 @media (max-width:860px){.bp-lv{order:-1}}
@@ -1306,7 +1306,7 @@ this._nav = function (e) {
   if ('onpagereveal' in window) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var site = document.querySelector('.site'); if (!site) return;
-  e.preventDefault(); site.classList.add('is-leaving');
+  return;
   setTimeout(function () { window.location.href = href; }, 170);
 };
 this._ps = function () { var site = document.querySelector('.site'); if (site) site.classList.remove('is-leaving'); };

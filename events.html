@@ -953,6 +953,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.site{animation:none}.site.is-leaving{transition:none}}
 @media (max-width:860px){.bp-lv{order:-1}}
 /* Event modal: fixed 4:5 poster, only the text scrolls */
+html:has(.modal-bg),html:has(.modal-bg) body{overflow:hidden}
+.modal-bg{overscroll-behavior:contain}
 .modal.evm{--evh:min(86vh,760px);max-width:calc(var(--evh) * .8 + 520px);height:var(--evh);max-height:none;overflow:hidden;display:grid;grid-template-columns:calc(var(--evh) * .8) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .modal.evm .evm-poster{min-height:0;height:100%;width:100%;background:var(--soft);overflow:hidden}
 .modal.evm .evm-poster img{inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -1206,7 +1208,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 <sc-if value="{{ cur.ext }}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary" href="{{ cur.link }}" target="_blank" rel="noopener">{{ cur.regBtn }}</a></sc-if>
 </sc-if>
 <sc-if value="{{ cur.noReg }}" hint-placeholder-val="{{ false }}"><p class="note">{{ cur.noRegText }}</p></sc-if>
-<sc-if value="{{ cur.canReg }}" hint-placeholder-val="{{ true }}"><p class="evm-pay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"></path></svg>Төлбөр: дансаар шилжүүлэх<span class="evm-qp">QPay тун удахгүй</span></p></sc-if>
 </div>
 </div>
 </div>
@@ -1572,9 +1573,8 @@ if (!api) api = API_FALLBACK;
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 if (!document.getElementById('arcr-css')) {
   var st = document.createElement('style'); st.id = 'arcr-css';
-  st.textContent = '.arcr{position:fixed;inset:0;z-index:80}' +
-  '.arcr-p{position:fixed;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(24px);transition:opacity .22s ease,transform .28s cubic-bezier(.22,.61,.36,1);box-shadow:-12px 0 32px rgba(0,0,0,.12)}' +
-  '.arcr.on .arcr-p{opacity:1;transform:none}' +
+  st.textContent = '.arcr-p{position:absolute;top:0;right:0;bottom:0;left:calc(var(--evh) * .8);z-index:5;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateX(24px);transition:opacity .22s ease,transform .28s cubic-bezier(.22,.61,.36,1);box-shadow:-12px 0 32px rgba(0,0,0,.12)}' +
+  '.arcr-p.on{opacity:1;transform:none}' +
   '.arcr-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}' +
   '.arcr-back{appearance:none;border:0;background:var(--soft);color:var(--ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}' +
   '.arcr-ht{min-width:0}.arcr-ht b{display:block;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arcr-ht small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
@@ -1601,30 +1601,21 @@ if (!document.getElementById('arcr-css')) {
   '.arcr-spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:arcrSp .8s linear infinite}' +
   '.arcr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
   '@keyframes arcrSp{to{transform:rotate(360deg)}}@keyframes arcrPop{from{transform:scale(.4);opacity:0}}' +
-  '@media (max-width:980px){.arcr-p{transform:translateY(24px);box-shadow:none}}' +
+  '@media (max-width:980px){.arcr-p{left:0;transform:translateY(24px);box-shadow:none}}' +
   '@media (max-width:480px){.arcr-row{flex-wrap:wrap;row-gap:2px}.arcr-row span{width:100%}}' +
   '@media (prefers-reduced-motion:reduce){.arcr-p{transition:none}.arcr-ok i{animation:none}}';
   document.head.appendChild(st);
 }
-var old = document.querySelector('.arcr'); if (old) old.remove();
-var root = document.createElement('div'); root.className = 'arcr';
-var src = document.querySelector('.modal.evm');
-if (src) { var cs = getComputedStyle(src); ['--surface', '--ink', '--muted', '--line', '--brand', '--on-brand', '--soft', '--bg', '--brand-soft'].forEach(function (k) { var v = cs.getPropertyValue(k); if (v) root.style.setProperty(k, v.trim()); }); root.style.fontFamily = cs.fontFamily; root.style.colorScheme = cs.colorScheme; }
-var pnl = document.createElement('div'); pnl.className = 'arcr-p'; pnl.setAttribute('role', 'dialog'); pnl.setAttribute('aria-modal', 'true'); pnl.setAttribute('aria-label', 'Бүртгүүлэх');
-root.appendChild(pnl); document.body.appendChild(root);
-function place() {
-  var wide = window.innerWidth > 980, t = document.querySelector(wide ? '.modal.evm .evm-body' : '.modal.evm');
-  if (!t) { close(); return; }
-  var r = t.getBoundingClientRect(), m = document.querySelector('.modal.evm').getBoundingClientRect();
-  pnl.style.left = r.left + 'px'; pnl.style.top = m.top + 'px'; pnl.style.width = r.width + 'px'; pnl.style.height = m.height + 'px';
-  pnl.style.borderRadius = wide ? '0 20px 20px 0' : (window.innerWidth <= 760 ? '24px 24px 0 0' : '20px');
-}
+var host = document.querySelector('.modal.evm'); if (!host) return;
+var old = host.querySelector('.arcr-p'); if (old) old.remove();
+var pnl = document.createElement('div'); pnl.className = 'arcr-p arcr'; pnl.setAttribute('role', 'dialog'); pnl.setAttribute('aria-modal', 'true'); pnl.setAttribute('aria-label', 'Бүртгүүлэх');
+pnl.addEventListener('click', function (e) { e.stopPropagation(); });
+host.appendChild(pnl);
 var last = document.activeElement;
-function close() { window.removeEventListener('resize', place); document.removeEventListener('keydown', key, true); root.classList.remove('on'); setTimeout(function () { root.remove(); }, 230); try { if (last && last.focus) last.focus(); } catch (e) { } }
+function close() { document.removeEventListener('keydown', key, true); pnl.classList.remove('on'); setTimeout(function () { pnl.remove(); }, 230); try { if (last && last.focus) last.focus(); } catch (e) { } }
 function key(e) { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } }
-root.addEventListener('click', function (e) { if (e.target === root) close(); });
-window.addEventListener('resize', place); document.addEventListener('keydown', key, true);
-place(); requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('on'); }); });
+document.addEventListener('keydown', key, true);
+requestAnimationFrame(function () { requestAnimationFrame(function () { pnl.classList.add('on'); }); });
 
 var prices = ev.prices || [], sel = prices.length ? prices[0].k : '', qs = ev.questions || [];
 var online = /онлайн|zoom/i.test([ev.time, ev.note, ev.title].join(' '));

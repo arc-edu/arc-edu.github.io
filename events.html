@@ -953,6 +953,9 @@ html[data-vt=chip] .ppick{view-transition-name:arc-pp}
 ::view-transition-new(root){animation:arcInR .34s cubic-bezier(0,0,.2,1) both}
 html[data-vtdir=back]::view-transition-old(root){animation-name:arcOutR}
 html[data-vtdir=back]::view-transition-new(root){animation-name:arcInL}
+html[data-vt=chip]::view-transition-old(root){animation:arcFade .14s ease-out reverse both}
+html[data-vt=chip]::view-transition-new(root){animation:arcFade .2s ease-out both}
+@keyframes arcFade{from{opacity:0}}
 @keyframes arcOutL{to{opacity:0;transform:translateX(calc(var(--vtx) * -1))}}
 @keyframes arcInR{from{opacity:0;transform:translateX(var(--vtx))}}
 @keyframes arcOutR{to{opacity:0;transform:translateX(var(--vtx))}}
@@ -1504,7 +1507,7 @@ if (!window.__arcVT) {
     var grp = b.closest('.chips, .bp-tabs-in, .ppick'), all = [].slice.call(grp.querySelectorAll('button')), cur = -1;
     all.forEach(function (c, i) { if (act(c)) cur = i; });
     var de = document.documentElement; e.stopPropagation(); e.preventDefault();
-    de.dataset.vt = 'chip'; de.dataset.vtdir = all.indexOf(b) < cur ? 'back' : 'fwd';
+    de.dataset.vt = 'chip';
     var t = document.startViewTransition(function () {
       var ev = new MouseEvent('click', { bubbles: true, cancelable: true, view: window }); ev.__arcVT = true; b.dispatchEvent(ev);
       return new Promise(function (r) {

@@ -952,6 +952,23 @@ a,button{-webkit-tap-highlight-color:transparent}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.site{animation:none}.site.is-leaving{transition:none}}
 @media (max-width:860px){.bp-lv{order:-1}}
+/* Event modal: fixed 4:5 poster, only the text scrolls */
+.modal.evm{--evh:min(86vh,760px);max-width:calc(var(--evh) * .8 + 520px);height:var(--evh);max-height:none;overflow:hidden;display:grid;grid-template-columns:calc(var(--evh) * .8) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.modal.evm .evm-poster{min-height:0;height:100%;width:100%;background:var(--soft);overflow:hidden}
+.modal.evm .evm-poster img{inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.modal.evm .evm-body{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:28px 28px 0;gap:14px}
+.evm-cta{position:sticky;bottom:0;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 calc(18px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);z-index:1}
+.evm-cta .btn{min-width:150px;justify-content:center}
+.evm-price{display:flex;flex-direction:column;line-height:1.2}
+.evm-price small{font-size:12px;color:var(--muted);font-weight:600}
+.evm-price b{font-size:20px}
+.evm-cta .note{margin:0;flex:1}
+@media (max-width:980px){
+  .modal.evm{--evh:90vh;max-width:560px;grid-template-columns:minmax(0,1fr);grid-template-rows:min(36vh,300px) minmax(0,1fr)}
+  .modal.evm .evm-body{padding:20px 18px 0}
+  .modal.evm .evm-poster img{object-fit:contain}
+}
+@media (max-width:760px){.modal.evm{max-width:none;height:90vh;height:90dvh}}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">
@@ -1179,39 +1196,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 </dl>
 <sc-for list="{{ cur.points }}" as="x" hint-placeholder-count="1"><p class="muted small">{{ x }}</p></sc-for>
 <sc-if value="{{ cur.hasNote }}" hint-placeholder-val="{{ false }}"><p class="note">{{ cur.note }}</p></sc-if>
+<div class="evm-cta">
 <sc-if value="{{ cur.canReg }}" hint-placeholder-val="{{ true }}">
-<ol class="regsteps">
-<li><b>Бүртгэлийн маягт бөглөх</b><a class="btn btn-primary btn-sm" href="{{ cur.link }}" target="_blank" rel="noopener">{{ cur.regBtn }}</a></li>
-<li><b>Төлбөрөө төлөх</b>
-<div class="paym" role="group" aria-label="Төлбөрийн хэлбэр сонгох">
-<button type="button" aria-pressed="{{ payQSel }}" class="paym-o" onClick="{{ pickQ }}"><span class="qp-logo">QPay</span><span class="paym-sub">{{ qpaySub }}</span></button>
-<button type="button" aria-pressed="{{ payBSel }}" class="paym-o" onClick="{{ pickB }}"><span class="paym-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"></path></svg>Дансаар</span><span class="paym-sub">Шилжүүлгээр</span></button>
-</div>
-<sc-if value="{{ payQ }}" hint-placeholder-val="{{ false }}">
-<div class="qpay">
-<svg class="qr-svg" viewBox="-1 -1 23 23" width="84" height="84" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3zM0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1z"></path></svg>
-<div class="stack-s">
-<p class="small">Маягтаа илгээмэгц QPay нэхэмжлэх үүснэ. QR кодыг банкныхаа аппаар уншуулж төлөхөд бүртгэл <b>шууд баталгаажна</b>.</p>
-<sc-if value="{{ qpaySoon }}" hint-placeholder-val="{{ true }}"><p class="qp-soon">QPay удахгүй нээгдэнэ. Одоогоор дансаар шилжүүлнэ үү.</p></sc-if>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ payB }}" hint-placeholder-val="{{ true }}">
-<dl class="pay">
-<div><dt>Банк</dt><dd>{{ cur.bankName }}</dd></div>
-<div><dt>Данс</dt><dd class="sel">{{ cur.bankAcc }}</dd></div>
-<div><dt>Хүлээн авагч</dt><dd>{{ cur.bankHolder }}</dd></div>
-<div><dt>Гүйлгээний утга</dt><dd>Утасны дугаар, нэр</dd></div>
-</dl>
-</sc-if>
-</li>
-<li><b>Баталгаажуулалт авах</b><span class="small muted">{{ confirmText }}</span></li>
-</ol>
+<span class="evm-price"><small>{{ cur.ctaLabel }}</small><b>{{ cur.ctaPrice }}</b></span>
+<a class="btn btn-primary" href="{{ cur.link }}" target="{{ cur.target }}" rel="noopener">{{ cur.regBtn }}</a>
 </sc-if>
 <sc-if value="{{ cur.noReg }}" hint-placeholder-val="{{ false }}"><p class="note">{{ cur.noRegText }}</p></sc-if>
-<div class="row" style="justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line)">
-<button type="button" class="btn btn-ghost btn-sm" onClick="{{ prev }}">Өмнөх эвент</button>
-<button type="button" class="btn btn-ghost btn-sm" onClick="{{ nextEv }}">Дараагийн эвент</button>
 </div>
 </div>
 </div>
@@ -1969,7 +1959,8 @@ function det(cur) {
   var noRegText = ci.isPast ? 'Энэ эвент дууссан.' : cur.reg === 'members' ? 'Зөвхөн коммьюнити гишүүдэд нээлттэй. Бүртгэлийн мэдээллийг холбогдох сувгаар өгнө.' : cur.reg === 'full' ? 'Суудал дүүрсэн. Бүртгэл хаагдлаа.' : cur.reg === 'closed' ? 'Бүртгэл хаагдсан.' : cur.contact ? 'Бүртгэл, дэлгэрэнгүй мэдээллийг ' + cur.contact + ' дугаараас лавлана уу.' : 'Бүртгэлийн мэдээлэл удахгүй нэмэгдэнэ.';
   return { title: cur.title, poster: cur.poster, posterStyle: ci.isPast ? 'filter: grayscale(1)' : '', badge: ci.badge, badgeClass: ci.badgeClass, aud: ci.aud, audLabel: cur.audLabel,
     whenFull: ci.whenFull, prices: cur.prices, points: cur.points, note: cur.note, hasNote: !!cur.note, canReg: ci.canReg, noReg: !ci.canReg, noRegText: noRegText,
-    regBtn: /register\.html/.test(cur.link || '') ? 'Бүртгүүлэх' : 'Маягт нээх', link: cur.link || '#', bankName: bank.name, bankAcc: bank.acc, bankHolder: bank.holder,
+    regBtn: /register\.html/.test(cur.link || '') ? 'Бүртгүүлэх' : 'Маягт нээх', link: cur.link || '#', target: /register\.html/.test(cur.link || '') ? '_self' : '_blank',
+    ctaLabel: (cur.prices && cur.prices.length) ? cur.prices[0].k : 'Оролцох', ctaPrice: (cur.prices && cur.prices.length) ? cur.prices[0].v + (cur.prices.length > 1 ? '-с' : '') : 'Үнэгүй', bankName: bank.name, bankAcc: bank.acc, bankHolder: bank.holder,
     zoomText: cur.photo ? 'Зургийг томруулах' : 'Постерыг томруулах', zoomLabel: (cur.photo ? 'Зургийг' : 'Постерыг') + ' томоор үзэх',
     zoom: function () { self.setState({ zoom: cur.id }); }, open: function () { self.setState({ open: cur.id }); },
     timeLine: cur.time ? cur.time : ci.when, aria: cur.title + ': бүрэн мэдээлэл' };

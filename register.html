@@ -134,51 +134,40 @@ function state(html) { $('main').innerHTML = '<div class="card fade state">' + h
 function form(E) {
   var prices = E.prices || [], sel = prices.length ? prices[0].k : '';
   var qs = E.questions || [];
-  var h = '<form class="card fade" id="f" novalidate><div><h1>Бүртгүүлэх</h1></div><p class="sub">Мэдээллээ бөглөж, төлбөрөө шилжүүлээд "Бүртгүүлэх" дарна уу.</p>';
+  var h = '<form class="card fade" id="f" novalidate><div><h1>Бүртгүүлэх</h1></div><p class="sub">Нэр, утсаа үлдээгээрэй. Төлбөрийн мэдээлэл дараагийн алхамд гарна.</p>';
   h += '<div class="f"><label for="n">Овог, нэр</label><input type="text" id="n" autocomplete="name" required placeholder="Жишээ: Б.Солонго"></div>';
   h += '<div class="f"><label for="p">Утасны дугаар</label><input type="tel" id="p" inputmode="tel" autocomplete="tel" required placeholder="9911 2233"></div>';
   var online = /онлайн|zoom/i.test([E.time, E.note, E.title].join(' '));
-  h += '<div class="f"><label for="m">И-мэйл ' + (online ? '<span class="opt">(Zoom холбоос энэ хаягаар очно)</span>' : '<span class="opt">(заавал биш)</span>') + '</label><input type="email" id="m" autocomplete="email" placeholder="name@gmail.com"' + (online ? ' required' : '') + '></div>';
+  if (online) h += '<div class="f"><label for="m">И-мэйл <span class="opt">(Zoom холбоос энэ хаягаар очно)</span></label><input type="email" id="m" autocomplete="email" placeholder="name@gmail.com" required></div>';
   if (prices.length > 1) {
     h += '<div class="f"><label>Сонголт</label><div class="opts" role="radiogroup">' + prices.map(function (p, i) { return '<label class="o' + (i ? '' : ' on') + '"><input type="radio" name="o" value="' + esc(p.k) + '"' + (i ? '' : ' checked') + '><span class="dot"></span><span class="k">' + esc(p.k) + '</span><span class="v">' + esc(p.v) + '</span></label>'; }).join('') + '</div></div>';
   }
   qs.forEach(function (x, i) { h += '<div class="f"><label for="q' + i + '">' + esc(x) + '</label><input type="text" id="q' + i + '"></div>'; });
   h += '<div class="f"><label for="nt">Нэмэлт мэдээлэл <span class="opt">(заавал биш)</span></label><textarea id="nt" placeholder="Асуух зүйл, хүүхдийн нэр, анги г.м."></textarea></div>';
-  if (prices.length) {
-    var bk = bankOf(E);
-    h += '<div class="f" style="gap:10px"><label>Төлбөр</label>';
-    h += '<div class="amt"><span>Төлөх дүн</span><b id="amtv">' + esc(prices[0].v) + '</b></div>';
-    h += payOpts();
-    h += '<div class="pay">' + row('Банк', bk.name) + row('Данс', bk.acc, true) + row('Хүлээн авагч', bk.holder) + '<div class="r"><span class="k">Гүйлгээний утга</span><span class="v" id="refv">Утас, нэр</span><button type="button" class="cp" id="refcp" data-v="">Хуулах</button></div></div>';
-    h += '<div class="notice">Гүйлгээний утгад <b>бүртгүүлсэн утасны дугаар, нэрээ</b> заавал бичнэ үү. Төлбөр төлмөгц бүртгэл баталгаажиж, 24-48 цагт мэссэж илгээнэ.</div></div>';
-  }
   h += '<div class="hp" aria-hidden="true"><input type="text" id="web" tabindex="-1" autocomplete="off"></div>';
-  h += '<div class="err hide" id="er" role="alert"></div><button class="btn" type="submit" id="go">Бүртгүүлэх</button>';
+  h += '<div class="err hide" id="er" role="alert"></div><button class="btn" type="submit" id="go"></button>';
   h += '<p class="small" style="margin:0;text-align:center">Таны мэдээллийг зөвхөн энэ бүртгэлд ашиглана.</p></form>';
   $('main').innerHTML = h;
   copyBtns();
-  function upd() {
-    var a = $('amtv'), rf = $('refv'), rc = $('refcp');
-    if (a) a.textContent = ((prices.filter(function (p) { return p.k === sel; })[0] || prices[0] || {}).v) || '';
-    if (rf) { var t = ($('p').value.replace(/\s+/g, '') + ' ' + $('n').value.trim()).trim(); rf.textContent = t || 'Утас, нэр'; rc.setAttribute('data-v', t); }
-  }
-  $('n').addEventListener('input', upd); $('p').addEventListener('input', upd);
+  function label() { var v = ((prices.filter(function (p) { return p.k === sel; })[0] || prices[0] || {}).v) || ''; return 'Бүртгүүлэх' + (v ? ' · ' + v : ''); }
+  function upd() { $('go').textContent = label(); }
+  upd();
   [].forEach.call(document.querySelectorAll('.o input'), function (r) { r.addEventListener('change', function () { sel = r.value; [].forEach.call(document.querySelectorAll('.o'), function (o) { o.classList.toggle('on', o.querySelector('input') === r); }); upd(); }); });
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = $('n').value.trim(), phone = $('p').value.trim(), er = $('er'), go = $('go');
-    var em = $('m').value.trim(), needEm = $('m').required;
+    var em = $('m') ? $('m').value.trim() : '', needEm = !!$('m');
     var bad = name.length < 2 ? 'Овог, нэрээ бичнэ үү.' : phone.replace(/\D/g, '').length < 8 ? 'Утасны дугаараа зөв бичнэ үү.' : (needEm && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) ? 'Zoom холбоос илгээх и-мэйл хаягаа бичнэ үү.' : '';
     if (bad) { er.textContent = bad; er.classList.remove('hide'); (name.length < 2 ? $('n') : phone.replace(/\D/g, '').length < 8 ? $('p') : $('m')).focus(); return; }
     er.classList.add('hide'); go.disabled = true; go.innerHTML = '<span class="spin"></span> Илгээж байна...';
-    var body = { action: 'register', event: E.id, name: name, phone: phone, email: $('m').value.trim(), option: sel, note: $('nt').value.trim(), website: $('web').value,
+    var body = { action: 'register', event: E.id, name: name, phone: phone, email: ($('m') || {}).value ? $('m').value.trim() : '', option: sel, note: $('nt').value.trim(), website: $('web').value,
       extra: qs.map(function (x, i) { return { q: x, a: ($('q' + i) || {}).value || '' }; }) };
-    if (!API) { er.textContent = 'Бүртгэлийн холболт тохируулагдаагүй байна.'; er.classList.remove('hide'); go.disabled = false; go.textContent = 'Бүртгүүлэх'; return; }
+    if (!API) { er.textContent = 'Бүртгэлийн холболт тохируулагдаагүй байна.'; er.classList.remove('hide'); go.disabled = false; go.textContent = label(); return; }
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.ok) { done(E, body, j); return; }
       var m = { full: 'Уучлаарай, суудал дүүрчихлээ.', closed: 'Энэ эвентийн бүртгэл хаагдсан байна.', invalid: 'Нэр, утасны дугаараа шалгана уу.', busy: 'Түр завгүй байна, дахин оролдоно уу.' }[j && j.error] || 'Илгээж чадсангүй. Дахин оролдоно уу.';
-      er.textContent = m; er.classList.remove('hide'); go.disabled = false; go.textContent = 'Бүртгүүлэх';
-    }).catch(function () { er.textContent = 'Интернэт холболтоо шалгаад дахин оролдоно уу.'; er.classList.remove('hide'); go.disabled = false; go.textContent = 'Бүртгүүлэх'; });
+      er.textContent = m; er.classList.remove('hide'); go.disabled = false; go.textContent = label();
+    }).catch(function () { er.textContent = 'Интернэт холболтоо шалгаад дахин оролдоно уу.'; er.classList.remove('hide'); go.disabled = false; go.textContent = label(); });
   });
 }
 function row(k, v, copy, big) { return '<div class="r"><span class="k">' + k + '</span><span class="v' + (big ? ' big' : '') + '">' + esc(v) + '</span>' + (copy ? '<button type="button" class="cp" data-v="' + esc(v) + '">Хуулах</button>' : '') + '</div>'; }
@@ -200,7 +189,7 @@ function done(E, b, j) {
     h += '<div class="amt"><span>Төлөх дүн</span><b>' + esc(amount) + '</b></div>';
     h += payOpts();
     h += '<div class="pay">' + row('Банк', bank.name) + row('Данс', bank.acc, true) + row('Хүлээн авагч', bank.holder) + row('Гүйлгээний утга', ref, true) + '</div>';
-    h += '<div class="notice">Гүйлгээний утгад <b>бүртгүүлсэн утасны дугаар, нэрээ</b> заавал бичнэ үү. Төлбөр төлмөгц бүртгэл баталгаажиж, 24-48 цагт мэссэж илгээнэ.</div>';
+    h += '<p class="small" style="margin:0">Гүйлгээний утгыг яг ингэж бичээрэй. Төлбөр орсны дараа 24-48 цагт баталгаажуулах мессеж илгээнэ.</p>';
   } else {
     h += '<div class="notice">Бид таны утсаар холбогдож, дэлгэрэнгүй мэдээллийг илгээнэ.</div>';
   }

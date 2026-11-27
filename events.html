@@ -990,6 +990,15 @@ html.arc-tall .modal{max-height:var(--evm-h,760px)}
   .modal.evm .evm-poster img{object-fit:contain}
 }
 @media (max-width:760px){.modal.evm{max-width:none;height:90vh;height:90dvh}}
+/* Phone polish */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:760px){
+  .tab{font-size:12px}
+  .more{min-height:44px}
+  .ftr li a{display:inline-flex;align-items:center;min-height:40px}
+  .chips{scroll-snap-type:x proximity;scroll-padding-inline:16px}.chips .chip{scroll-snap-align:start}
+}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">

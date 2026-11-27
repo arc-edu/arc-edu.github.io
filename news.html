@@ -972,6 +972,15 @@ html[data-vt=chip]::view-transition-new(root){animation:arcFade .2s ease-out bot
 .site{animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media (max-width:860px){.bp-lv{order:-1}}
+/* Phone polish */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:760px){
+  .tab{font-size:12px}
+  .more{min-height:44px}
+  .ftr li a{display:inline-flex;align-items:center;min-height:40px}
+  .chips{scroll-snap-type:x proximity;scroll-padding-inline:16px}.chips .chip{scroll-snap-align:start}
+}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">

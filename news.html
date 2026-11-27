@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>ARC Education | Нийтлэлүүд</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EDE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1920" media="(prefers-color-scheme: dark)">
+<meta name="description" content="ARC Education: судалгааны ур чадвар, бодит төсөл, ганцаарчилсан зөвлөгөөгөөр сурагч бүрийг их сургуульд бэлтгэнэ.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARC edu">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icon-192.png">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<style id="arc-nav">
+@view-transition{navigation:auto}
+html .hdr{view-transition-name:arc-hdr}
+html .tabbar{view-transition-name:arc-tabbar}
+html::view-transition-group(arc-hdr),html::view-transition-group(arc-tabbar){animation:none}
+html::view-transition-old(arc-hdr),html::view-transition-old(arc-tabbar){display:none}
+html::view-transition-new(arc-hdr),html::view-transition-new(arc-tabbar){animation:none}
+html::view-transition-old(root){animation:arcOut .18s cubic-bezier(.4,0,1,1) both}
+html::view-transition-new(root){animation:arcIn .36s cubic-bezier(.22,.61,.36,1) .05s both}
+@keyframes arcOut{to{opacity:0}}
+@keyframes arcIn{from{opacity:0;transform:translateY(12px)}}
+html .site{animation:none}
+html.no-vt .site{animation:pageIn .35s cubic-bezier(.22,.61,.36,1) both}
+@media (prefers-reduced-motion:reduce){html::view-transition-old(root),html::view-transition-new(root){animation:none}html.no-vt .site{animation:none}}
+</style>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/staff*"}},{"not":{"href_matches":"/register*"}}]},"eagerness":"moderate"}]}</script>
+<script>(function(){var d=document.documentElement;if(!('onpagereveal' in window))d.classList.add('no-vt');
+var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');if(spec)return;
+var done={};function pf(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.origin!==location.origin)return;var u=a.href.split('#')[0];if(done[u]||u===location.href.split('#')[0])return;done[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
+document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});})();</script>
+<script src="./content.js"></script>
+<script src="./register.js" defer></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;family=Caveat:wght@600..700&amp;display=swap" rel="stylesheet">
+<style>
+:root,.site{--elev:0 1px 2px rgba(70,50,25,.07),0 6px 18px rgba(70,50,25,.08);--bg:#F2EDE4;--surface:#FFFFFF;--ink:#2F2C38;--muted:#625D6B;--faint:#ABA59C;--line:#E2D8C8;--line-2:#CFC3AF;--line-3:#EAE3D7;--soft:#E9E1D3;--soft-2:#F7F3EC;--brand:#4A3A9C;--brand-d:#382A80;--brand-soft:#ECE7F8;--brand-line:#CFC6EE;--on-brand:#FFFFFF;--sun:#F9D35A;--ok:#1C6E46;--ok-soft:#E1F0E6;--past:#736D64;--note:#FBF0CF;--hdr-bg:rgba(242,237,228,.96);--ftr:#EEEAF5;--band:#4A3A9C;--shadow:rgba(47,44,56,.10);--r:14px}
+.site.t-dark{--elev:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.25);--bg:#1B1920;--surface:#2B2833;--ink:#ECE8F1;--muted:#B4AEBE;--faint:#6F6979;--line:#38343F;--line-2:#4A4552;--line-3:#2E2B35;--soft:#23212A;--soft-2:#211F27;--brand:#B9AAF5;--brand-d:#D2C8FA;--brand-soft:#332D4D;--brand-line:#4E4475;--on-brand:#1D1B22;--sun:#E8C65A;--ok:#7FD3A3;--ok-soft:#1F3A2B;--past:#9993A3;--note:#3A3220;--hdr-bg:rgba(29,27,34,.96);--ftr:#221F2B;--band:#3A2F78;--shadow:rgba(0,0,0,.45)}
+.site.t-hc{--elev:none;--bg:#FFFFFF;--surface:#FFFFFF;--ink:#000000;--muted:#1F1F1F;--faint:#555555;--line:#000000;--line-2:#000000;--line-3:#777777;--soft:#FFFFFF;--soft-2:#FFFFFF;--brand:#2A1E66;--brand-d:#000000;--brand-soft:#E9E5FA;--brand-line:#2A1E66;--on-brand:#FFFFFF;--past:#3D3D3D;--note:#FFF2B3;--hdr-bg:#FFFFFF;--ftr:#FFFFFF;--band:#2A1E66}
+.site{background:var(--bg);color:var(--ink);min-height:100vh}
+.t-hc a{text-decoration:underline !important}
+.t-hc .card,.t-hc .chip,.t-hc .btn-ghost,.t-hc .cal,.t-hc .paybox{border-width:2px}
+.t-easy{font-family:Verdana,Arial,system-ui,sans-serif;line-height:1.85;letter-spacing:.02em;word-spacing:.12em}
+.t-easy p,.t-easy li,.t-easy dd{line-height:1.9}
+.t-easy .h1,.t-easy .h2,.t-easy .h3{letter-spacing:0}
+.logo-d{display:none}
+.t-dark .logo-l{display:none}
+.t-dark .logo-d{display:block}
+.t-dark .hl{background:linear-gradient(transparent 64%,#6B5620 64%)}
+#main:focus{outline:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--brand);text-underline-offset:3px}
+a:hover{color:var(--brand-d)}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-0.015em;color:var(--ink)}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px;color:var(--bg)}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--hdr-bg);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{flex:none;display:block;border-radius:6px}
+.logo img{height:36px;width:auto}
+.menu{flex:1;display:flex;justify-content:center}
+.menu-list{list-style:none;display:flex;gap:2px}
+.menu-item{position:relative}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;background:none;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.menu-btn:hover,.menu-btn.is-open{background:var(--soft);color:var(--ink)}
+.menu-btn.is-current{color:var(--brand);font-weight:700}
+.menu-btn svg{transition:transform .2s}
+.menu-btn.is-open svg{transform:rotate(180deg)}
+.panel{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:340px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px var(--shadow);padding:8px;z-index:45}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.panel.is-open{display:block}
+@media (hover:hover) and (min-width:961px){.menu-item:hover .panel{display:block}.menu-item:hover .menu-btn{background:var(--soft)}}
+.panel-list{list-style:none;display:grid;gap:2px}
+.panel-link{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.panel-link:hover{background:var(--soft);color:var(--ink)}
+.panel-ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.panel-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.panel-t{font-size:15px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:6px}
+.panel-d{font-size:13px;color:var(--muted);line-height:1.45}
+.hdr-cta{flex:none;display:flex;align-items:center;gap:8px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);align-items:center;justify-content:center;cursor:pointer}
+.mnav{display:none}
+.scrim{position:fixed;inset:0;z-index:35;background:transparent}
+@media (max-width:960px){
+  .menu{display:none}
+  .burger{display:inline-flex}
+  .hdr-cta{margin-left:auto}
+  .mnav{display:block;border-top:1px solid var(--line);max-height:calc(100vh - 72px);overflow:auto;padding:4px 24px 24px;background:var(--surface)}
+}
+.mnav-group{padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mnav-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.mnav-link[aria-current="page"]{color:var(--brand)}
+.mnav .btn{width:100%;margin-top:18px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;text-align:center}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-d);color:var(--on-brand)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn-light{background:var(--surface);color:#3D2C8D}
+.btn-light:hover{background:#ECE7F8;color:#2A1E66}
+.btn-sm{min-height:42px;padding:0 18px;font-size:14px}
+.btn[aria-disabled="true"]{background:var(--soft);color:var(--muted);border-color:transparent;cursor:default}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;color:var(--brand)}
+.more:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* Type and sections */
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;letter-spacing:-0.025em}
+.h2{font-size:clamp(26px,3vw,36px);font-weight:800}
+.h3{font-size:20px;font-weight:700}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:60ch}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.hl{background:linear-gradient(transparent 64%,var(--sun) 64%);padding:0 2px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.stack-s{display:flex;flex-direction:column;gap:10px}
+.sec{padding:80px 0}
+.sec-soft{background:var(--soft)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:40px}
+.sec-head .stack-s{max-width:640px}
+@media (max-width:700px){.sec{padding:64px 0}.sec-head{margin-bottom:28px}}
+.page-head{padding:48px 0 44px;border-bottom:1px solid var(--line)}
+.crumbs{list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.crumbs a{color:var(--muted)}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line-2)}
+
+/* Grids, cards, media */
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g4,.g3,.g2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+a.card:hover{border-color:var(--line-2);box-shadow:0 10px 28px var(--shadow);color:var(--ink)}
+.card-img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body p{font-size:15px;color:var(--muted);line-height:1.6}
+.card-more{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:var(--brand);display:inline-flex;align-items:center;gap:6px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.split.rev>:first-child{order:2}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:32px}.split.rev>:first-child{order:0}}
+.media{border-radius:20px;overflow:hidden;background:var(--soft);margin:0}
+.media img{width:100%;height:100%;object-fit:cover}
+.r43{aspect-ratio:4/3}
+.caption{font-size:13px;color:var(--muted);margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin:56px 0 0}
+.stat{padding:22px 20px 0 0}
+.stat dt{font-size:14px;color:var(--muted);line-height:1.4}
+.stat dd{margin:0 0 4px;font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;order:-1}
+.stat{display:flex;flex-direction:column}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.checks svg{flex:none;margin-top:4px;color:var(--brand)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;background:var(--soft);color:var(--ink);white-space:nowrap}
+.b-soon{background:var(--sun);color:#2F2C38}
+.b-live{background:var(--ok-soft);color:var(--ok)}
+.b-past{background:var(--soft);color:var(--muted)}
+.b-brand{background:var(--brand-soft);color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+
+/* Event rows */
+.evlist{list-style:none;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.ev-date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76px;border-radius:12px;background:var(--brand-soft);color:var(--brand);text-align:center;line-height:1.15}
+.ev-date b{font-size:22px;font-weight:800}
+.ev-date span{font-size:12px;font-weight:700}
+.ev-main{min-width:0;display:flex;flex-direction:column;gap:4px}
+.ev-title{font-size:17px;font-weight:700;line-height:1.35}
+.ev-meta{font-size:14px;color:var(--muted)}
+.ev-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.ev-price{font-size:15px;font-weight:700}
+.ev.is-past .ev-date{background:var(--soft);color:var(--past)}
+.ev.is-past .ev-title,.ev.is-past .ev-price{color:var(--past)}
+@media (max-width:640px){.ev{grid-template-columns:64px minmax(0,1fr);gap:14px}.ev-side{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;text-align:left}}
+.ev-open{appearance:none;border:0;background:none;padding:0;text-align:left;cursor:pointer;display:contents}
+
+/* Accordion */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:16px 0;font-size:17px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;font-weight:500;color:var(--brand);line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 20px;color:var(--muted);max-width:70ch}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(28,27,31,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{position:relative;background:var(--surface);border-radius:20px;width:100%;max-width:880px;max-height:92vh;overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.x:hover{background:var(--line)}
+
+/* Footer */
+.ftr{background:var(--ftr);border-top:1px solid var(--line);padding:64px 0 28px;font-size:15px}
+.ftr-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+@media (max-width:860px){.ftr-grid{grid-template-columns:1fr 1fr}.ftr-brand{grid-column:1/-1}}
+.ftr h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.ftr ul{list-style:none;display:grid;gap:10px}
+.ftr a{color:var(--ink);text-decoration:none}
+.ftr a:hover{color:var(--brand);text-decoration:underline}
+.ftr-brand p{color:var(--muted);max-width:34ch;margin-top:14px}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);display:inline-flex;align-items:center;justify-content:center}
+.social a:hover{border-color:var(--ink);text-decoration:none}
+.ftr-bottom{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}html{scroll-behavior:auto}}
+.avatars{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.avatars img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:var(--soft)}
+.cta-band{background:var(--band);border-radius:24px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cta-band .btn:not(.btn-light):hover{background:rgba(255,255,255,.12)}
+.subnav{position:sticky;top:73px;z-index:20;background:var(--hdr-bg);border-bottom:1px solid var(--line);padding:12px 0}
+.subnav .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.subnav .chips::-webkit-scrollbar{display:none}
+.subnav .chip{flex:none}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:"0" counter(s);font-size:14px;font-weight:800;color:var(--brand)}
+.steps b{font-size:17px}
+.steps span{font-size:15px;color:var(--muted);line-height:1.55}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.tracks{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:8px}
+.tracks li{padding:18px 16px 18px 0;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--line)}
+.tracks b{font-size:16px;line-height:1.35}
+.tracks span{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.case{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:20px}
+.case img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+@media (max-width:700px){.case{grid-template-columns:minmax(0,1fr)}}
+.cal{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.cal-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.lg{width:12px;height:12px;border-radius:4px}
+.lg-up{background:var(--brand-soft);border:1px solid var(--brand-line)}.lg-soon{background:var(--brand)}.lg-past{background:var(--soft);border:1px solid var(--line-2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-dow span{padding:10px 8px;font-size:12px;font-weight:700;color:var(--muted);text-align:center;border-bottom:1px solid var(--line)}
+.cell{min-height:96px;padding:8px 6px;border-right:1px solid var(--line-3);border-bottom:1px solid var(--line-3);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cell:nth-child(7n){border-right:0}
+.cell.out{background:var(--soft-2)}
+.cal-num{font-size:13px;font-weight:600;color:var(--ink);width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.cell.out .cal-num,.cell.gone .cal-num{color:var(--faint)}
+.cell.today .cal-num{background:var(--brand);color:var(--on-brand);font-weight:800}
+.cal-chip{appearance:none;border:0;width:100%;min-height:24px;padding:3px 7px;border-radius:6px;text-align:left;font-size:11.5px;font-weight:700;line-height:1.3;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.cal-chip.c-up{background:var(--brand-soft);color:var(--brand)}
+.cal-chip.c-soon{background:var(--brand);color:var(--on-brand)}
+.cal-chip.c-past{background:var(--line-3);color:var(--past);text-decoration:line-through}
+.cal-chip.cont{text-decoration:none;border-top-left-radius:0;border-bottom-left-radius:0}
+.cal-chip:hover{filter:brightness(.95)}
+@media (max-width:700px){.cell{min-height:60px;padding:4px 3px}.cal-chip{min-height:8px;height:8px;padding:0;border-radius:4px}.cal-chip-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.cal-dow span{padding:8px 2px}}
+.ev-link{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;line-height:1.35}
+.ev-link:hover{color:var(--brand);text-decoration:underline}
+.past{border-top:1px solid var(--line)}
+.past summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:700;color:var(--muted);list-style:none}
+.past summary::-webkit-details-marker{display:none}
+.past summary::before{content:"+";width:22px;color:var(--brand);font-size:20px}
+.past[open] summary::before{content:"\2212"}
+.evm{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media (max-width:760px){.evm{grid-template-columns:minmax(0,1fr)}}
+.evm-poster{appearance:none;border:0;padding:0;margin:0;cursor:zoom-in;position:relative;background:var(--soft);min-height:300px}
+.evm-poster img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain}
+.evm-zoom{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:700}
+.evm-body{padding:28px 26px 24px;display:flex;flex-direction:column;gap:16px}
+.facts{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;text-align:right}
+.note{padding:12px 14px;border-radius:12px;background:var(--note);font-size:14px;font-weight:600}
+.regsteps{list-style:none;counter-reset:r;display:grid;gap:14px;padding:16px;border-radius:14px;background:var(--soft)}
+.regsteps li{counter-increment:r;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:36px;position:relative}
+.regsteps li::before{content:counter(r);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pay{margin:0;width:100%;display:grid;gap:6px;font-size:14px}
+.pay div{display:flex;justify-content:space-between;gap:12px}
+.pay dt{color:var(--muted)}
+.pay dd{margin:0;font-weight:700;text-align:right}
+.sel{user-select:all;font-variant-numeric:tabular-nums}
+.team{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+@media (max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.person{appearance:none;border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:100%;border-radius:14px}
+.person img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--soft);margin-bottom:8px;transition:transform .2s}
+.person:hover img{transform:translateY(-2px)}
+.person-n{font-size:18px;font-weight:700}
+.person-r{font-size:14px;color:var(--muted)}
+.person:hover .person-n{color:var(--brand)}
+.bio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);max-width:820px}
+.bio-img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.bio-body{padding:30px 26px 24px;display:flex;flex-direction:column;gap:18px}
+.bio-h{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bio-list{list-style:none;display:grid;gap:6px;font-size:15px;line-height:1.5}
+@media (max-width:700px){.bio{grid-template-columns:minmax(0,1fr)}.bio-img{min-height:0;aspect-ratio:4/3}}
+.gal{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}}
+.gal-item{appearance:none;border:0;padding:0;width:100%;cursor:zoom-in;border-radius:14px;overflow:hidden;background:var(--soft);display:block}
+.gal-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.gal-item:hover img{transform:scale(1.03)}
+.gal-cap{margin-top:10px;font-size:15px;line-height:1.45;display:flex;flex-direction:column;gap:2px}
+.gal-cap span,.lb-bar p span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.lightbox{position:relative;width:100%;max-width:960px;display:flex;flex-direction:column;gap:14px}
+.lightbox img{width:100%;max-height:74vh;object-fit:contain;border-radius:12px;background:#111111}
+.lb-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:#FFFFFF}
+.lb-bar p{display:flex;flex-direction:column;gap:2px}
+.lb-bar p span{color:var(--sun)}
+.lb-btn{width:48px;height:48px;border-radius:50%;border:0;color:#2F2C38;background:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.quick{list-style:none;display:grid;gap:10px}
+.quick li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-weight:600}
+.paybox{position:sticky;top:96px;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:18px;background:var(--surface)}
+@media (max-width:900px){.paybox{position:static}}
+.contact{list-style:none}
+.ct{padding:22px;gap:6px;height:100%}
+.ct svg{color:var(--brand);margin-bottom:6px}
+.ct b{font-size:16px}
+.ct span{font-size:14px;color:var(--muted)}
+
+/* Accessibility panel, back to top */
+.a11y-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.a11y-btn:hover{border-color:var(--ink)}
+.a11y-btn[aria-expanded="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+@media (max-width:1100px){.a11y-btn{width:44px;padding:0;justify-content:center}.a11y-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.a11y{position:fixed;z-index:55;top:84px;right:max(16px,calc((100vw - 1160px)/2 + 24px));width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:18px;box-shadow:0 22px 50px var(--shadow);padding:18px}
+.a11y-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.a11y-head h2{font-size:18px;font-weight:800}
+.a11y .x{position:static;flex:none}
+.a11y-row{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.a11y-row>span{font-size:15px;font-weight:700}
+.fs{display:flex;align-items:center;gap:8px}
+.fs button,.fs-q button{min-height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.fs button{width:56px;font-size:18px}
+.fs output{flex:1;text-align:center;font-size:16px;font-weight:700}
+.fs-q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fs-q button{font-size:13px;padding:0 4px}
+.fs-q button[aria-pressed="true"],.fs button:active{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tgl{appearance:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.tgl-txt{display:flex;flex-direction:column;gap:2px}
+.tgl-txt b{font-size:15px}
+.tgl-txt small{font-size:13px;color:var(--muted);line-height:1.4}
+.sw{flex:none;width:46px;height:28px;border-radius:999px;background:var(--line-2);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.tgl[aria-checked="true"] .sw{background:var(--brand)}
+.tgl[aria-checked="true"] .sw::after{transform:translateX(18px)}
+.reset{appearance:none;border:0;background:none;padding:12px 0 0;color:var(--brand);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:600px){.a11y{top:auto;bottom:0;right:0;left:0;width:auto;max-height:85vh;border-radius:20px 20px 0 0;border-width:1px 0 0}}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px var(--shadow)}
+.to-top:hover{background:var(--brand-d)}
+/* Events: view switch */
+.seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.seg button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;background:none;border-radius:999px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--brand)}
+.seg-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--surface);box-shadow:0 2px 8px var(--shadow);transition:transform .3s ease}
+.seg-ind.is-right{transform:translateX(100%)}
+.view{animation:none}
+.view.slide-l{animation:slideL .35s ease}
+.view.slide-r{animation:slideR .35s ease}
+@keyframes slideL{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+/* Event cards */
+.ecards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
+@media (max-width:980px){.ecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ecards{grid-template-columns:minmax(0,1fr)}}
+.ecard{appearance:none;width:100%;height:100%;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ecard:hover{transform:translateY(-3px);box-shadow:0 14px 32px var(--shadow);border-color:var(--line-2)}
+.ecard-img{position:relative;display:block;aspect-ratio:4/5;background:var(--soft);overflow:hidden}
+.ecard-img img{width:100%;height:100%;object-fit:cover}
+.ecard-date{position:absolute;left:14px;top:14px;min-width:58px;padding:8px 10px;border-radius:14px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.1;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.ecard-date b{font-size:20px;font-weight:800}
+.ecard-date span{font-size:11px;font-weight:700;color:var(--muted)}
+.ecard-badge{position:absolute;right:14px;top:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.ecard-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ecard-tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.ecard-t{font-size:19px;font-weight:700;line-height:1.3}
+.ecard-meta{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--muted);line-height:1.45}
+.ecard-meta svg{flex:none;margin-top:2px}
+.ecard-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ecard-price{font-size:16px;font-weight:800}
+.ecard-more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--brand)}
+.ecards-past{margin-top:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.ecards-past{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ecards-past .ecard{opacity:.75}
+.ecards-past .ecard-img img{filter:grayscale(1)}
+.ecards-past .ecard-t{font-size:15px}
+/* Compact calendar + agenda */
+.calwrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:860px){.calwrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+.mcal{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 16px 14px;box-shadow:0 10px 30px var(--shadow)}
+.mcal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mcal-title{font-size:17px;font-weight:800}
+.mcal-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mcal-nav:hover{background:var(--soft)}
+.mcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mcal-dow span{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:6px 0}
+.mday{appearance:none;border:0;background:none;aspect-ratio:1/1;min-height:44px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--ink);font-size:15px;font-weight:600;transition:background .15s}
+.mday:hover{background:var(--soft)}
+.mday.is-out{color:var(--faint)}
+.mday.is-gone{color:var(--muted)}
+.mday.is-today .mday-n{box-shadow:0 0 0 2px var(--brand);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:var(--brand);font-weight:800}
+.mday.has-ev{background:var(--brand-soft)}
+.mday.has-ev.is-gone{background:var(--soft)}
+.mday.is-sel,.mday.is-sel:hover{background:var(--brand);color:var(--on-brand)}
+.mday.is-sel .mday-n{box-shadow:none;color:var(--on-brand)}
+.mday-dots{display:flex;gap:3px;height:6px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%}
+.d-up{background:var(--brand)}
+.d-soon{background:#E0A800}
+.d-past{background:var(--faint)}
+.mday.is-sel .dot{background:var(--on-brand)}
+.legend .dot{width:8px;height:8px}
+.agenda{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.ag-list{list-style:none;display:grid;gap:12px}
+.ag-item{appearance:none;width:100%;display:flex;gap:16px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ag-item:hover{border-color:var(--line-2);box-shadow:0 8px 22px var(--shadow)}
+.ag-item img{flex:none;width:84px;height:105px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.ag-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ag-t{font-size:17px;font-weight:700;line-height:1.3}
+.ag-m{font-size:14px;color:var(--muted)}
+.ag-m b{color:var(--ink)}
+/* Horizontal event cards */
+.ecards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.ecards{grid-template-columns:minmax(0,1fr)}}
+.ecard{flex-direction:row;align-items:stretch}
+.ecard-img{flex:none;width:190px;aspect-ratio:auto;min-height:238px}
+.ecard-date{left:10px;top:10px;min-width:50px;padding:6px 8px;border-radius:12px}
+.ecard-date b{font-size:17px}
+.ecard-badge{position:static;align-self:flex-start;box-shadow:none}
+.ecard-body{padding:18px 20px;gap:7px;min-width:0}
+.ecard-t{font-size:18px}
+@media (max-width:600px){.ecards{grid-template-columns:minmax(0,1fr)}.ecard-img{width:118px;min-height:170px}.ecard-body{padding:14px 14px 14px 16px}.ecard-t{font-size:16px}.ecard-meta{font-size:13px}.ecard-date{display:none}}
+.ecards-past{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.ecards-past{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ecards-past{grid-template-columns:minmax(0,1fr)}}
+.ecards-past .ecard-img{width:110px;min-height:138px}
+.ecards-past .ecard-date{display:none}
+/* Calendar inline detail */
+.ag-list{display:grid;gap:16px}
+.evd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 8px 24px var(--shadow);animation:fadeUp .3s ease}
+.evd-poster{appearance:none;border:0;padding:0;background:var(--soft);border-radius:12px;overflow:hidden;cursor:zoom-in;align-self:start}
+.evd-poster img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.evd-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.evd-t{font-size:20px;font-weight:800;line-height:1.3}
+.evd .facts{margin:0}
+@media (max-width:520px){.evd{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}.evd-t{font-size:17px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.evd{animation:none}}
+@media (max-width:520px){.evd{grid-template-columns:minmax(0,1fr)}.evd-poster{width:130px}.evd .facts div{flex-direction:column;gap:2px;text-align:left}.evd .facts dd{text-align:left}}
+/* ===== Mobile app layer ===== */
+html{-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+.tabbar{display:none}
+@media (max-width:760px){
+  body{font-size:16px}
+  html{scroll-padding-top:72px}
+  .wrap{padding:0 18px}
+  .site{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  /* header */
+  .hdr-in{min-height:60px;gap:10px}
+  .logo img{height:30px}
+  .hdr-cta .btn-primary{display:none}
+  .burger,.a11y-btn{width:42px;height:42px;min-height:42px;border-radius:12px}
+  .subnav{top:61px}
+  .mnav{max-height:calc(100vh - 60px - 76px);padding:0 18px 20px}
+  .mnav .btn{display:none}
+  /* bottom tab bar */
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:56;background:var(--hdr-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;font-size:11px;font-weight:700;line-height:1.2;color:var(--muted);text-decoration:none;text-align:center}
+  .tab:hover{color:var(--ink)}
+  .tab-ic{width:56px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+  .tab[aria-current="page"]{color:var(--brand)}
+  .tab[aria-current="page"] .tab-ic{background:var(--brand-soft)}
+  .tab:focus-visible{outline-offset:-2px}
+  .to-top{bottom:calc(86px + env(safe-area-inset-bottom));right:14px;width:46px;height:46px}
+  .a11y{z-index:66;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  /* page structure */
+  .crumbs{display:none}
+  .page-head{padding:22px 0 22px}
+  .h1{font-size:30px;line-height:1.15}
+  .h2{font-size:24px}
+  .h3{font-size:18px}
+  .lead{font-size:16px;line-height:1.6}
+  .sec{padding:44px 0}
+  .sec-head{margin-bottom:20px;gap:10px}
+  .stack{gap:16px}
+  .split{gap:24px}
+  .media{border-radius:18px}
+  .stats{margin-top:32px}
+  .m-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .m-btns .btn{width:100%}
+  /* horizontal rails (swipe) */
+  .m-rail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:2px 18px 8px;scroll-padding:0 18px}
+  .m-rail::-webkit-scrollbar{display:none}
+  .m-rail>*{scroll-snap-align:start}
+  .steps.m-rail{grid-auto-columns:66%}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  /* cards feel tappable */
+  .card,.ecard,.ag-item,.person,.gal-item,.btn,.chip,.tab,.mday{transition:transform .12s ease,background .15s,border-color .15s}
+  .card:active,.ecard:active,.person:active,.gal-item:active,.btn:active,.chip:active,.mday:active{transform:scale(.97)}
+  .ecard:hover{transform:none;box-shadow:none}
+  /* modals become bottom sheets */
+  .modal-bg{align-items:flex-end;padding:0}
+  .modal{max-width:none;max-height:90vh;border-radius:24px 24px 0 0;animation:sheetUp .32s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+  .modal::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line-2);z-index:3}
+  .evm-poster{min-height:260px}
+  .evm-body{padding:22px 18px 22px}
+  /* events page */
+  .page-head .row{gap:18px}
+  .seg{display:grid;width:100%}
+  .seg button{padding:0 10px}
+  /* gallery: two-column app grid */
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .gal-cap{font-size:13px}
+  /* team */
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  /* footer: tab bar and menu cover navigation */
+  .ftr-grid>nav{display:none}
+  .ftr-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .ftr{padding-top:36px}
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal{animation:none}}
+@media (max-width:760px){.chip{min-height:44px}}
+@media (max-width:760px){.wrap.chips{margin:0 auto;padding:2px 18px}.tab-ic{width:50px}}
+@media (max-width:760px){.contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.contact .ct{padding:16px;gap:4px;font-size:14px;word-break:break-word}}
+@media (max-width:760px){.facts div{flex-direction:column;gap:2px}.facts dd{text-align:left}}
+
+/* Elevated surfaces: everything tappable stands out from the page */
+.card,.ecard,.ag-item,.evd,.quick li,.paybox,.case,.mcal,.ct,.steps li,.chip,.btn-ghost,.seg,.faq,.person img,.gal-item{box-shadow:var(--elev)}
+.quick li,.case,.steps li{background:var(--surface)}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 22px;border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.chip{background:var(--surface)}
+.btn-ghost{background:var(--surface)}
+.card:hover,.ecard:hover,.ag-item:hover{border-color:var(--brand-line)}
+/* Program picker */
+.pick-wrap{padding-top:36px;scroll-margin-top:84px}
+.pick-label{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:14px;letter-spacing:.01em}
+.ppick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pp{position:relative;appearance:none;padding:0;text-align:left;cursor:pointer;background:var(--surface);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:var(--elev);transition:border-color .2s,box-shadow .2s,transform .2s}
+.pp:hover{transform:translateY(-3px);border-color:var(--brand-line)}
+.pp.is-on{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft),var(--elev)}
+.pp-img{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
+.pp-img img{width:100%;height:100%;object-fit:cover;transition:filter .2s}
+.pp:not(.is-on) .pp-img img{filter:saturate(.75)}
+.pp-body{display:flex;gap:12px;align-items:center;padding:14px 16px 16px}
+.pp-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.pp.is-on .pp-ic{background:var(--brand);color:var(--on-brand)}
+.pp-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pp-txt b{font-size:16px;line-height:1.25}
+.pp-txt span{font-size:13px;color:var(--muted);line-height:1.35}
+.pp-check{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);border:2px solid var(--line-2);color:transparent;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pp.is-on .pp-check{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.prog-panel{outline:none;scroll-margin-top:70px}
+.prog-sec{padding-top:48px;animation:fadeUp .35s ease}
+@media (prefers-reduced-motion:reduce){.prog-sec{animation:none}}
+@media (max-width:980px){.ppick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .pick-wrap{padding-top:22px}
+  .ppick{gap:10px}
+  .pp{border-radius:16px}
+  .pp-img{aspect-ratio:16/10}
+  .pp-body{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px 12px}
+  .pp-ic{width:32px;height:32px;border-radius:10px;margin-top:-28px;box-shadow:0 0 0 3px var(--surface)}
+  .pp-txt b{font-size:14px}
+  .pp-txt span{font-size:12px}
+  .pp-check{width:24px;height:24px;top:8px;right:8px}
+  .prog-sec{padding-top:32px}
+}
+/* News */
+.cat{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--brand)}
+.cat-1{background:var(--ok-soft);color:var(--ok)}
+.cat-2{background:var(--note);color:#7A5A00}
+.t-dark .cat-2{color:var(--sun)}
+.cat-3{background:#FCE4EC;color:#AD1457}.cat-4{background:#E3F2FD;color:#1565C0}.cat-5{background:#EFEBE9;color:#5D4037}
+.t-dark .cat-3{background:#4A1F2E;color:#F8BBD0}.t-dark .cat-4{background:#1B2F45;color:#90CAF9}.t-dark .cat-5{background:#3A2F2A;color:#D7CCC8}
+.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--muted)}
+.post-foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.read-more{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--brand);font-size:14px}
+.feat,.post{appearance:none;width:100%;padding:0;text-align:left;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--elev);transition:transform .2s,border-color .2s}
+.feat:hover,.post:hover{transform:translateY(-3px);border-color:var(--brand-line)}
+.feat:hover .read-more svg,.post:hover .read-more svg{transform:translateX(3px)}
+.read-more svg{transition:transform .2s}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.feat-img{display:block;min-height:340px;background:var(--soft)}
+.feat-img img{width:100%;height:100%;object-fit:cover}
+.feat-body{display:flex;flex-direction:column;gap:14px;padding:32px 34px}
+.feat-t{font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
+.feat-x{font-size:16px;color:var(--muted);line-height:1.6}
+.posts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.post{height:100%;display:flex;flex-direction:column}
+.post-img{display:block;aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.post-img img{width:100%;height:100%;object-fit:cover}
+.post-body{display:flex;flex-direction:column;gap:10px;padding:18px 20px 18px;flex:1}
+.post-t{font-size:18px;font-weight:700;line-height:1.3}
+.post-x{font-size:14px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reader{max-width:760px}
+.rd-img{width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--soft)}
+.rd-body{padding:28px 40px 36px;display:flex;flex-direction:column;gap:14px}
+.rd-t{font-size:30px;font-weight:800;line-height:1.2}
+.rd-by{font-size:14px;font-weight:700;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.rd-text{display:flow-root;font-size:17px;line-height:1.75;max-width:64ch}
+.rd-text>*{margin:0}.rd-text>*+*{margin-top:16px}
+.rd-h3{font-size:21px;font-weight:800;line-height:1.3;margin-top:26px!important}
+.rd-q{border-left:4px solid var(--brand);padding:4px 0 4px 18px;font-size:19px;font-style:italic;color:var(--ink)}
+.rd-fig img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}
+.rd-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+.rd-fig.f-center{width:66%;margin-left:auto;margin-right:auto}.rd-fig.f-center figcaption{text-align:center}
+.rd-fig.f-left{float:left;width:46%;margin:6px 24px 12px 0!important}
+.rd-fig.f-right{float:right;width:46%;margin:6px 0 12px 24px!important}
+@media (max-width:640px){.rd-fig.f-left,.rd-fig.f-right,.rd-fig.f-center{float:none;width:100%;margin:16px 0 0!important}}
+.rd-next{appearance:none;margin-top:14px;text-align:left;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--soft-2);cursor:pointer;color:var(--ink)}
+.rd-next:hover{border-color:var(--brand-line)}
+@media (max-width:980px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}.feat-img{min-height:0;aspect-ratio:16/9}}
+@media (max-width:760px){
+  .posts{grid-template-columns:minmax(0,1fr);gap:12px}
+  .post{display:grid;grid-template-columns:112px minmax(0,1fr);border-radius:16px}
+  .post-img{aspect-ratio:auto;height:100%;min-height:128px}
+  .post-body{padding:12px 14px;gap:6px}
+  .post-t{font-size:15px}
+  .post-x{display:none}
+  .post-foot{padding-top:4px;font-size:12px}
+  .post .read-more{display:none}
+  .feat{border-radius:18px}
+  .feat-body{padding:18px 18px 20px;gap:10px}
+  .feat-t{font-size:21px}
+  .feat-x{font-size:15px}
+  .rd-body{padding:22px 20px 28px}
+  .rd-t{font-size:23px}
+  .rd-text{font-size:16px}
+}
+/* Achievements: ticket-style cards */
+.sample-note{font-size:14px;color:var(--muted);padding:12px 16px;border:1.5px dashed var(--line-2);border-radius:12px;background:var(--surface)}
+.wins{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.win{--acc:var(--brand);--acc-soft:var(--brand-soft);appearance:none;width:100%;height:100%;padding:0;text-align:left;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:44% minmax(0,1fr);box-shadow:var(--elev);position:relative;transition:transform .2s,border-color .2s}
+.win:hover{transform:translateY(-3px);border-color:var(--brand-line)}
+.win-comp{--acc:#B7791F;--acc-soft:#FBEFD5}
+.win-proj{--acc:#1C6E46;--acc-soft:#E1F0E6}
+.t-dark .win-comp{--acc:#E8C65A;--acc-soft:#3A3220}
+.t-dark .win-proj{--acc:#7FD3A3;--acc-soft:#1F3A2B}
+.win-photo{position:relative;display:block;min-height:250px;background:var(--acc-soft)}
+.win-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.win-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--acc);font-size:12px;font-weight:700;opacity:.75}
+.win-type{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:#2F2C38;font-size:12px;font-weight:700}
+.win-type svg{color:var(--acc)}
+.t-dark .win-type svg{color:#4A3A9C}
+.win-info{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px 26px;border-left:2px dashed var(--line-2)}
+.win-info::before,.win-info::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.win-info::before{top:-13px}
+.win-info::after{bottom:-13px}
+.win-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.win-verb{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.win-sample{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px dashed var(--line-2);color:var(--muted)}
+.win-head{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin-top:2px}
+.win-where{font-size:14px;font-weight:600;color:var(--muted)}
+.win-who{display:flex;flex-direction:column;gap:1px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.win-who b{font-size:15px;color:var(--ink)}
+.win-prog{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.win-modal{max-width:820px}
+.win-big{display:grid;grid-template-columns:42% minmax(0,1fr);cursor:default;border:0;border-radius:0;box-shadow:none}
+.win-big:hover{transform:none}
+.win-big .win-photo{min-height:420px}
+.win-big .win-info{padding:44px 30px 30px 32px;gap:8px}
+.win-big .win-info::before,.win-big .win-info::after{background:var(--surface)}
+.win-big .win-head{font-size:26px}
+.win-big .win-who{margin-top:8px}
+@media (max-width:900px){.wins{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .wins{gap:14px}
+  .win{grid-template-columns:38% minmax(0,1fr);border-radius:18px}
+  .win-photo{min-height:200px}
+  .win-info{padding:16px 14px 14px 18px}
+  .win-head{font-size:17px}
+  .win-where{font-size:13px}
+  .win-type{left:8px;bottom:8px;font-size:11px;padding:5px 8px}
+  .win-big{grid-template-columns:minmax(0,1fr)}
+  .win-big .win-photo{min-height:260px}
+  .win-big .win-info{border-left:0;border-top:2px dashed var(--line-2);padding:22px 20px 26px}
+  .win-big .win-info::before,.win-big .win-info::after{display:none}
+  .win-big .win-head{font-size:22px}
+}
+/* Payment method (QPay ready) */
+.paym{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.paym-o{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;text-align:left;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.paym-o:hover{border-color:var(--brand-line)}
+.paym-o[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.paym-t{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+.paym-sub{font-size:12px;color:var(--muted);font-weight:600}
+.qp-logo{font-weight:900;font-size:17px;letter-spacing:-.02em;color:#E3262D}
+.t-dark .qp-logo{color:#FF6B6F}
+.qpay{width:100%;display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.qr-svg{flex:none;color:var(--ink);padding:6px;background:#FFFFFF;border-radius:10px;border:1px solid var(--line)}
+.t-dark .qr-svg{color:#1B1920}
+.qp-soon{font-size:13px;font-weight:700;color:#7A5A00;background:var(--note);padding:6px 10px;border-radius:8px}
+.t-dark .qp-soon{color:var(--sun)}
+.regsteps .pay{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+@media (max-width:760px){.hdr-cta .btn.btn-primary{display:inline-flex !important;min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}.hdr-cta{gap:6px}}
+@media (max-width:360px){.hdr-cta .btn.btn-primary{padding:0 10px;font-size:13px}}
+.win-photo img{object-position:center 25%}
+.pp-body{position:relative;z-index:1}
+/* Language toggle */
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:14px;font-weight:800;cursor:pointer;box-shadow:var(--elev)}
+.lang-btn:hover{border-color:var(--brand);color:var(--brand)}
+/* Section switcher (pages that belong together) */
+.secnav{background:var(--bg);border-bottom:1px solid var(--line)}
+.secnav-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:0}
+.secnav-in::-webkit-scrollbar{display:none}
+.secnav-a{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;font-size:15px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.secnav-a:hover{color:var(--ink)}
+.secnav-a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+@media (max-width:760px){
+  .hdr-cta .btn.btn-primary{display:none !important}
+  .lang-btn{min-height:42px;height:42px;padding:0 10px;border-radius:12px;font-size:13px}
+  .secnav-in{padding-top:4px}
+  .secnav-a{padding:0 12px;font-size:14px;min-height:44px}
+  .page-head{padding-top:18px}
+}
+.paym{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paym-o{min-width:0}
+.paym-t{flex-wrap:wrap}
+.regsteps li{min-width:0}
+.regsteps li>*{max-width:100%}
+.pay dd{overflow-wrap:anywhere}
+/* Sticker accent (headlines) */
+.sticker,.h1 .hl{display:inline-block;background:var(--sun);color:#231F33;padding:0 .16em .05em;border-radius:.22em;transform:rotate(-1.8deg);box-shadow:0 .08em 0 rgba(35,31,51,.12)}
+.t-dark .sticker,.t-dark .h1 .hl{background:#E8C65A;color:#1B1920}
+.sec-tight{padding:44px 0}
+.sec-tight .sec-head{margin-bottom:20px}
+@media (max-width:760px){.sec-tight{padding:30px 0}.sec-tight .sec-head{margin-bottom:12px}}
+/* Grouped dropdown */
+.panel-wide{width:600px;display:none;grid-template-columns:1.2fr 1fr;gap:6px}
+.panel-wide.is-open{display:grid}
+.panel-col{min-width:0}
+.panel-col+.panel-col{border-left:1px solid var(--line);padding-left:6px}
+.panel-h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 14px 4px}
+@media (hover:hover) and (min-width:961px){.menu-item:hover .panel-wide{display:grid}}
+/* Stats: equal, centered tiles */
+.stats{gap:14px;border-top:0;align-items:stretch}
+.stat{padding:22px 16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--elev);align-items:center;justify-content:flex-start;text-align:center;gap:6px}
+.stat dd{margin:0;color:var(--brand);font-size:clamp(30px,3.2vw,40px);font-variant-numeric:tabular-nums}
+.stat dt{font-size:14px;font-weight:600;line-height:1.35;max-width:16ch;min-height:2.7em;display:flex;align-items:flex-start;justify-content:center}
+@media (max-width:760px){.stats{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr)) !important}.stat{padding:16px 10px 14px;border-radius:16px}.stat dd{font-size:30px}.stat dt{font-size:13px}}
+@media (max-width:760px){.stats[style*="repeat(3"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.stats[style*="repeat(3"] .stat dd{font-size:24px}.stats[style*="repeat(3"] .stat dt{font-size:12px}}
+.stats+.caption{margin-top:10px;text-align:right;font-size:12px;color:var(--muted)}
+@media (max-width:760px){.tabbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Hero: pastel light, sticker headline, glass bar, moving strip */
+.hero{position:relative;overflow:hidden;padding:76px 0 0;background:linear-gradient(120deg,#ECE6FB 0%,#F6F1EA 48%,#FCE8CF 100%);isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);z-index:-1}
+.hero::before{width:520px;height:520px;left:-140px;top:-200px;background:#C8BAF7;opacity:.75}
+.hero::after{width:480px;height:480px;right:-80px;top:120px;background:#FFD596;opacity:.65}
+.t-dark .hero{background:linear-gradient(120deg,#241E40 0%,#1B1920 50%,#2C2416 100%)}
+.t-dark .hero::before{opacity:.25}.t-dark .hero::after{opacity:.15}
+.t-hc .hero{background:#FFFFFF}.t-hc .hero::before,.t-hc .hero::after{display:none}
+.hero-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero-ey{font-size:14px;font-weight:600;color:var(--brand);background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);padding:8px 16px;border-radius:999px}
+.t-dark .hero-ey{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+.hero-h{font-size:clamp(44px,7.2vw,96px);line-height:1.04;letter-spacing:-.05em;font-weight:700;margin:22px 0 22px;color:var(--ink)}
+.h-light{font-weight:400}
+.hero-lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:46ch;line-height:1.55}
+.glass{margin-top:30px;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(74,58,156,.12);font-size:15px;color:var(--ink);text-align:left}
+.t-dark .glass{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.glass-t{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.glass-dot{width:8px;height:8px;border-radius:50%;background:#2DBE7E;box-shadow:0 0 0 4px rgba(45,190,126,.2)}
+.glass-d{color:var(--muted);font-weight:600}
+.btn-dark{background:#231F33;color:#FFFFFF;border-color:#231F33;display:inline-flex;gap:8px}
+.btn-dark:hover{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.t-dark .btn-dark{background:#F9D35A;color:#1B1920;border-color:#F9D35A}
+.mq{position:relative;margin-top:56px;padding-bottom:40px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.mq-track{display:flex;gap:16px;width:max-content;animation:mq 55s linear infinite}
+.mq:hover .mq-track,.mq:focus-within .mq-track,.mq-track.is-paused{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
+.mq-item{flex:none;height:220px;border-radius:24px;overflow:hidden}
+.mq-img img{height:100%;width:300px;object-fit:cover}
+.mq-chip{display:flex;align-items:center;gap:10px;padding:0 34px;font-size:28px;font-weight:700;letter-spacing:-.02em;text-decoration:none;transition:transform .2s}
+.mq-chip:hover{transform:translateY(-4px)}
+.mq-chip.c1{background:var(--brand);color:#FFFFFF}.mq-chip.c2{background:#F9D35A;color:#231F33}.mq-chip.c3{background:#E1F0E6;color:#1C6E46}.mq-chip.c4{background:#FFFFFF;color:#231F33;border:1px solid var(--line)}
+.t-dark .mq-chip.c3{background:#1F3A2B;color:#7FD3A3}.t-dark .mq-chip.c4{background:var(--surface);color:var(--ink)}
+.mq-btn{position:absolute;right:20px;bottom:52px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(35,31,51,.78);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+@media (max-width:760px){
+  .hero{padding-top:36px}
+  .hero-h{margin:18px 0 16px}
+  .glass{flex-direction:column;align-items:stretch;gap:10px;border-radius:20px;padding:14px;width:100%;text-align:center}
+  .glass-t{justify-content:center}
+  .glass .btn{justify-content:center}
+  .mq{margin-top:34px;padding-bottom:26px}
+  .mq-item{height:150px;border-radius:18px}
+  .mq-img img{width:200px}
+  .mq-chip{font-size:20px;padding:0 22px}
+  .mq-btn{bottom:34px;right:12px;width:36px;height:36px}
+}
+/* Stats: newspaper columns */
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin:0}
+.cols4>div{padding:22px 24px 4px 0;margin-right:24px;border-right:1px solid var(--line-2);display:flex;flex-direction:column}
+.cols4>div:last-child{border-right:0;margin-right:0}
+.cols4 dd{margin:0;font-size:clamp(44px,5.4vw,72px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.cols4 dt{margin-top:10px;font-size:15px;color:var(--muted);line-height:1.4;max-width:18ch}
+.cols4-note{margin-top:16px;font-size:13px;color:var(--faint)}
+.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols2>div:nth-child(2n){border-right:0;margin-right:0}
+.cols2>div:nth-child(n+3){border-top:1px solid var(--line-2);margin-top:18px}
+@media (max-width:760px){
+  .cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols4>div{padding:16px 14px 16px 0;margin-right:14px}
+  .cols4>div:nth-child(2n){border-right:0;margin-right:0;padding-left:0}
+  .cols4>div:nth-child(n+3){border-top:1px solid var(--line-2)}
+  .cols4 dd{font-size:42px}
+  .cols4 dt{font-size:14px}
+}
+
+/* Less "rounded badge" look: squarer, flatter, fewer decorative symbols */
+:root,.site{--r:8px}
+.btn{border-radius:10px}
+.chip,.paym-o,.seg button,.lang-btn,.a11y-btn,.burger{border-radius:8px}
+.seg{border-radius:10px}.seg-ind{border-radius:7px}
+.badge,.cat,.win-prog,.win-sample,.win-type,.ecard-badge,.hero-ey{border-radius:4px}
+.card,.ecard,.post,.feat,.win,.evd,.ag-item,.mcal,.quick li,.paybox,.case,.ct,.pp,.qpay,.regsteps,.faq,.modal,.sample-note,.steps li{border-radius:10px}
+.media,.mq-item,.pp-img,.evd-poster,.case img,.person img,.gal-item,.gal-item img,.lightbox img{border-radius:8px}
+.mday{border-radius:8px}
+.mday.is-today .mday-n{border-radius:6px}
+.panel{border-radius:10px}
+.panel-ic,.pp-ic,.pp-check{display:none}
+.panel-link{gap:0}
+.pp-body{padding:14px 16px}
+@media (max-width:760px){.pp-ic{display:none}}
+.win-info::before,.win-info::after{display:none}
+.win-info{border-left:1px solid var(--line)}
+.hero-ey{background:none;border:0;padding:0;font-weight:700;color:var(--muted)}
+.glass{border-radius:12px}
+.glass-dot{display:none}
+.to-top{border-radius:10px}
+.mq-btn{border-radius:8px}
+.ecard-date{border-radius:6px}
+.tab-ic{border-radius:8px}
+.tab[aria-current="page"] .tab-ic{background:none}
+.tab[aria-current="page"]{box-shadow:inset 0 3px 0 var(--brand)}
+.card,.ecard,.ag-item,.evd,.quick li,.paybox,.case,.mcal,.ct,.steps li,.chip,.btn-ghost,.seg,.person img,.gal-item,.post,.feat,.win,.pp{box-shadow:none}
+.card:hover,.ecard:hover,.post:hover,.feat:hover,.win:hover,.pp:hover{transform:none;border-color:var(--ink)}
+.pp.is-on{box-shadow:none;border-color:var(--brand);outline:2px solid var(--brand);outline-offset:-2px}
+.sticker,.h1 .hl{border-radius:3px}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols3 dd{font-size:clamp(34px,3.6vw,48px)}
+@media (max-width:760px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div{padding:14px 10px 6px 0;margin-right:10px}.cols3>div:nth-child(2n){border-right:1px solid var(--line-2);margin-right:10px}.cols3>div:last-child{border-right:0;margin-right:0}.cols3>div:nth-child(n+3){border-top:0}.cols3 dd{font-size:32px}.cols3 dt{font-size:12px}}
+/* Best Parents Community (platform demo) */
+.bp{min-height:100vh;background:var(--surface)}
+.bp-wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bp-top{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.bp-top-in{display:flex;align-items:center;gap:16px;min-height:64px}
+.bp-back{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+.bp-back:hover{color:var(--ink)}
+.bp-brand{display:flex;align-items:center;gap:10px;font-size:17px;min-width:0}
+.bp-brand img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.bp-brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.bp-actions .a11y-btn{width:44px;padding:0;justify-content:center}
+.bp-me{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#FFFFFF;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.bp-tabs-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.bp-tab{appearance:none;border:0;background:none;min-height:46px;padding:0 14px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.bp-tab:hover{color:var(--ink)}
+.bp-tab.is-on{color:var(--ink);border-bottom-color:var(--ink)}
+.bp-main{padding-top:22px;padding-bottom:80px}
+.bp-demo{font-size:13px;color:var(--muted);border:1px dashed var(--line-2);border-radius:6px;padding:8px 12px;margin-bottom:20px}
+.bp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.bp-col{display:flex;flex-direction:column;gap:14px}
+.bp-write{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:15px}
+.bp-post{border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.bp-post-h{display:flex;align-items:center;gap:10px;font-size:14px}
+.bp-ava{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.bp-ava-t{background:var(--soft);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.bp-role{font-size:12px;color:var(--brand);font-weight:700;margin-left:4px}
+.bp-meta{display:block;font-size:13px;color:var(--muted)}
+.bp-pin{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+.bp-post-t{font-size:19px;font-weight:700;line-height:1.3}
+.bp-post-b{font-size:15px;color:var(--muted);line-height:1.6}
+.bp-post-f{display:flex;gap:18px;font-size:13px;color:var(--muted);padding-top:6px}
+.bp-side{position:sticky;top:130px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bp-side img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.bp-side-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.bp-side-b h2{font-size:18px}
+.bp-side-b p{font-size:14px;color:var(--muted);line-height:1.55}
+.bp-side-l{font-size:14px;padding-left:18px;color:var(--ink);display:grid;gap:4px}
+.bp-h{font-size:26px;margin-bottom:18px}
+.bp-courses{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bp-course{appearance:none;width:100%;height:100%;padding:0;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.bp-course:hover{border-color:var(--ink)}
+.bp-course.is-locked{cursor:default;opacity:.7}
+.bp-c-img{position:relative;display:block;aspect-ratio:16/9;background:var(--soft)}
+.bp-c-img img{width:100%;height:100%;object-fit:cover}
+.bp-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(27,25,32,.55);color:#FFFFFF;font-weight:700}
+.bp-c-b{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.bp-c-b b{font-size:16px;line-height:1.3}
+.bp-c-d{font-size:14px;color:var(--muted);line-height:1.5}
+.bp-c-m{font-size:13px;color:var(--muted);margin-top:auto;padding-top:6px}
+.bp-bar{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bp-bar i{display:block;height:100%;background:#2DA66A;transition:width .3s}
+.bp-c-p{font-size:12px;font-weight:700;color:var(--muted)}
+.bp-lesson{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.bp-ll{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;position:sticky;top:130px}
+.bp-ll-back{appearance:none;border:0;background:none;display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;padding:4px 0;align-self:flex-start}
+.bp-ll-t{font-size:16px;line-height:1.3}
+.bp-ll-list{list-style:none;display:grid;gap:2px;margin-top:6px}
+.bp-l{appearance:none;width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 8px;border:0;border-radius:6px;background:none;text-align:left;cursor:pointer;color:var(--ink);font-size:14px}
+.bp-l:hover{background:var(--soft-2)}
+.bp-l.is-on{background:var(--soft)}
+.bp-l-n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted)}
+.bp-l.is-done .bp-l-n{background:#2DA66A;border-color:#2DA66A;color:#FFFFFF}
+.bp-l-m{font-size:12px;color:var(--muted)}
+.bp-lv{display:flex;flex-direction:column;gap:10px}
+.bp-video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111111}
+.bp-video img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.bp-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#FFFFFF;color:#1B1920;display:flex;align-items:center;justify-content:center;padding-left:4px}
+.bp-dur{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:700;color:#FFFFFF;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:4px}
+.bp-lv-t{font-size:24px;line-height:1.25}
+.bp-lv-d{font-size:15px;color:var(--muted);line-height:1.6;max-width:62ch}
+.bp-evs{list-style:none;display:grid;gap:10px;max-width:720px}
+.bp-ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.bp-ev.is-past{opacity:.6}
+.bp-ev-d{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted)}
+.bp-ev-d b{font-size:20px;color:var(--ink)}
+.bp-about{max-width:680px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.bp-about p{color:var(--muted);line-height:1.7}
+@media (max-width:860px){.bp-grid,.bp-lesson{grid-template-columns:minmax(0,1fr)}.bp-side,.bp-ll{position:static}.bp-side{display:none}.bp-courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bp-back span,.bp-me{display:none}.bp-back{font-size:0;gap:0}.bp-back svg{width:20px;height:20px}.bp-brand{font-size:15px}.bp-courses{grid-template-columns:minmax(0,1fr)}.bp-actions .lang-btn span{display:none}.bp-ev{grid-template-columns:52px minmax(0,1fr)}.bp-ev .badge{grid-column:2}}
+
+.badge.b-full{background:#C62828;color:#fff;border-color:#C62828}
+/* Smooth page transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .2s ease both}
+::view-transition-new(root){animation:vtIn .3s ease both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+.site{animation:pageIn .35s ease both}
+.site.is-leaving{opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.site{animation:none}.site.is-leaving{transition:none}}
+@media (max-width:860px){.bp-lv{order:-1}}
+</style>
+</helmet>
+<div class="{{ siteClass }}" style="{{ siteStyle }}">
+<a class="skip" href="#main">Үндсэн агуулга руу шилжих</a>
+<header class="hdr" onKeyDown="{{ navKey }}">
+<div class="wrap hdr-in">
+<a class="logo" href="index.html" aria-label="ARC edu нүүр хуудас"><img class="logo-l" src="images/8be7494d330a9869d172ea469271c17d.png" alt="" width="98" height="36"><img class="logo-d" src="images/c62b509d3b6502c367cc332065701ac7.png" alt="" width="98" height="36"></a>
+<nav class="menu" aria-label="Үндсэн цэс">
+<ul class="menu-list">
+<sc-for list="{{ nav }}" as="g" hint-placeholder-count="4">
+<li class="menu-item">
+<sc-if value="{{ g.isGroup }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="{{ g.btnClass }}" aria-expanded="{{ g.expanded }}" aria-controls="{{ g.panelId }}" onClick="{{ g.toggle }}">{{ g.label }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="{{ g.panelClass }}" id="{{ g.panelId }}">
+<sc-for list="{{ g.cols }}" as="c" hint-placeholder-count="1">
+<div class="panel-col">
+<sc-if value="{{ c.hasH }}" hint-placeholder-val="{{ false }}"><p class="panel-h">{{ c.h }}</p></sc-if>
+<ul class="panel-list">
+<sc-for list="{{ c.items }}" as="it" hint-placeholder-count="4">
+<li><a class="panel-link" href="{{ it.href }}" target="{{ it.target }}" rel="{{ it.rel }}" onClick="{{ closeMenus }}"><span class="panel-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ it.icon }}"></path></svg></span><span class="panel-txt"><span class="panel-t">{{ it.t }}<sc-if value="{{ it.ext }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><span class="sr"> (шинэ цонхонд нээгдэнэ)</span></sc-if></span><span class="panel-d">{{ it.d }}</span></span></a></li>
+</sc-for>
+</ul>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ g.isLink }}" hint-placeholder-val="{{ false }}">
+<a class="{{ g.btnClass }}" href="{{ g.href }}" aria-current="{{ g.current }}">{{ g.label }}</a>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</nav>
+<div class="hdr-cta">
+<button type="button" class="lang-btn" onClick="{{ toggleLang }}" aria-label="{{ langAria }}" lang="{{ langTo }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span>{{ langLabel }}</span></button>
+<button type="button" class="a11y-btn" aria-expanded="{{ a11yExpanded }}" aria-controls="a11y" aria-label="Хүртээмжийн тохиргоо" onClick="{{ toggleA11y }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="7" r="1.4" fill="currentColor"></circle><path d="M7 10l5 1 5-1M12 11v4l-2.5 4M12 15l2.5 4"></path></svg><span class="a11y-lbl">Хүртээмж</span></button>
+<a class="btn btn-primary btn-sm hide-md" href="apply.html">Бүртгүүлэх</a>
+<button type="button" class="burger" aria-expanded="{{ mobileExpanded }}" aria-controls="mnav" aria-label="{{ burgerLabel }}" onClick="{{ toggleMobile }}">
+<sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+<sc-if value="{{ mobileClosed }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+</button>
+</div>
+</div>
+<sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+<nav class="mnav" id="mnav" aria-label="Гар утасны цэс">
+<sc-for list="{{ nav }}" as="g" hint-placeholder-count="4">
+<div class="mnav-group">
+<sc-if value="{{ g.isGroup }}" hint-placeholder-val="{{ true }}">
+<p class="mnav-h">{{ g.label }}</p>
+<sc-for list="{{ g.cols }}" as="c" hint-placeholder-count="1">
+<sc-for list="{{ c.items }}" as="it" hint-placeholder-count="3">
+<a class="mnav-link" href="{{ it.href }}" target="{{ it.target }}" rel="{{ it.rel }}">{{ it.t }}<sc-if value="{{ it.ext }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg><span class="sr"> (шинэ цонхонд нээгдэнэ)</span></sc-if></a>
+</sc-for>
+</sc-for>
+</sc-if>
+<sc-if value="{{ g.isLink }}" hint-placeholder-val="{{ false }}">
+<a class="mnav-link" href="{{ g.href }}" aria-current="{{ g.current }}">{{ g.label }}</a>
+</sc-if>
+</div>
+</sc-for>
+<a class="btn btn-primary" href="apply.html">Бүртгүүлэх</a>
+</nav>
+</sc-if>
+</header>
+<sc-if value="{{ hasSecs }}" hint-placeholder-val="{{ false }}">
+<nav class="secnav" aria-label="Энэ хэсгийн хуудсууд">
+<div class="wrap secnav-in">
+<sc-for list="{{ secs }}" as="x" hint-placeholder-count="2">
+<a class="secnav-a" href="{{ x.href }}" aria-current="{{ x.current }}">{{ x.t }}</a>
+</sc-for>
+</div>
+</nav>
+</sc-if>
+
+<main id="main" tabindex="-1" onKeyDown="{{ navKey }}">
+<div class="page-head">
+<div class="wrap">
+<ol class="crumbs"><li><a href="index.html">Нүүр</a></li><li>Мэдээлэл</li><li aria-current="page">Нийтлэлүүд</li></ol>
+<div class="stack-s" style="max-width: 720px">
+<h1 class="h1">Нийтлэлүүд</h1>
+<p class="lead">Хөтөлбөрийн мэдээ, сурагчдын судалгаа, элсэлтийн зөвлөгөө.</p>
+</div>
+</div>
+</div>
+
+<section class="sec" style="padding-top: 36px" aria-label="Нийтлэлүүд">
+<div class="wrap stack" style="gap: 28px">
+<div class="chips" role="group" aria-label="Ангиллаар шүүх">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button type="button" class="chip" aria-pressed="{{ f.pressed }}" onClick="{{ f.pick }}">{{ f.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ hasFeat }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="feat" onClick="{{ feat.open }}" aria-label="{{ feat.aria }}">
+<span class="feat-img"><img src="{{ feat.img }}" alt="" style="{{ feat.imgStyle }}"></span>
+<span class="feat-body">
+<span class="post-meta"><span class="{{ feat.catCls }}">{{ feat.cat }}</span><span>{{ feat.date }}</span></span>
+<span class="feat-t">{{ feat.title }}</span>
+<span class="feat-x">{{ feat.excerpt }}</span>
+<span class="post-foot"><span>{{ feat.read }}</span><span class="read-more">Унших <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+</span>
+</button>
+</sc-if>
+
+<ul class="posts">
+<sc-for list="{{ rest }}" as="a" hint-placeholder-count="5">
+<li>
+<button type="button" class="post" onClick="{{ a.open }}" aria-label="{{ a.aria }}">
+<span class="post-img"><img src="{{ a.img }}" alt="" style="{{ a.imgStyle }}"></span>
+<span class="post-body">
+<span class="post-meta"><span class="{{ a.catCls }}">{{ a.cat }}</span><span>{{ a.date }}</span></span>
+<span class="post-t">{{ a.title }}</span>
+<span class="post-x">{{ a.excerpt }}</span>
+<span class="post-foot"><span>{{ a.read }}</span><span class="read-more">Унших <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+</span>
+</button>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+<div class="modal-bg" onClick="{{ close }}">
+<article class="modal reader" role="dialog" aria-modal="true" aria-labelledby="rd-h" onClick="{{ stop }}">
+<button type="button" class="x" onClick="{{ close }}" aria-label="Хаах"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<img class="rd-img" src="{{ cur.img }}" alt="" style="{{ cur.imgStyle }}">
+<div class="rd-body">
+<p class="post-meta"><span class="{{ cur.catCls }}">{{ cur.cat }}</span><span>{{ cur.date }}</span><span>{{ cur.read }}</span></p>
+<h2 class="rd-t" id="rd-h">{{ cur.title }}</h2>
+<p class="rd-by">ARC Education</p>
+<div class="rd-text">
+<sc-for list="{{ cur.blocks }}" as="b" hint-placeholder-count="3"><sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p>{{ b.text }}</p></sc-if><sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h3 class="rd-h3">{{ b.text }}</h3></sc-if><sc-if value="{{ b.isQ }}" hint-placeholder-val="{{ false }}"><blockquote class="rd-q">{{ b.text }}</blockquote></sc-if><sc-if value="{{ b.isImg }}" hint-placeholder-val="{{ false }}"><figure class="{{ b.cls }}"><img src="{{ b.src }}" alt="{{ b.cap }}" loading="lazy"><sc-if value="{{ b.hasCap }}" hint-placeholder-val="{{ false }}"><figcaption>{{ b.cap }}</figcaption></sc-if></figure></sc-if></sc-for>
+</div>
+<button type="button" class="rd-next" onClick="{{ goNext }}"><span class="small muted">Дараагийн нийтлэл</span><b>{{ nextTitle }}</b></button>
+</div>
+</article>
+</div>
+</sc-if>
+</main>
+
+<footer class="ftr">
+<div class="wrap">
+<div class="ftr-grid">
+<div class="ftr-brand">
+<a class="logo" href="index.html" aria-label="ARC edu нүүр хуудас"><img class="logo-l" src="images/8be7494d330a9869d172ea469271c17d.png" alt="" width="120" height="44" style="height: 44px; width: auto"><img class="logo-d" src="images/c62b509d3b6502c367cc332065701ac7.png" alt="" width="120" height="44" style="height: 44px; width: auto"></a>
+<p>Судалгааны ур чадвар, бодит төсөл, ганцаарчилсан зөвлөгөөгөөр ахлах ангийн сурагчдыг их сургуульд бэлтгэнэ.</p>
+<div class="social">
+<a href="https://www.instagram.com/arc_edu_official/" target="_blank" rel="noopener" aria-label="Instagram (шинэ цонхонд нээгдэнэ)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></a>
+<a href="https://www.facebook.com/arceducationofficial" target="_blank" rel="noopener" aria-label="Facebook (шинэ цонхонд нээгдэнэ)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+</div>
+</div>
+<nav aria-label="Сургалтууд">
+<h2>Сургалтууд</h2>
+<ul>
+<li><a href="programs.html#tr">Teen Researcher</a></li>
+<li><a href="programs.html#prep">College Prep</a></li>
+<li><a href="programs.html#skills">Ур чадварын сургалт</a></li>
+<li><a href="programs.html#parents">Эцэг эхийн сургалт</a></li>
+<li><a href="events.html">Эвент, хуанли</a></li>
+</ul>
+</nav>
+<nav aria-label="Мэдээлэл">
+<h2>Мэдээлэл</h2>
+<ul>
+<li><a href="about.html">Бидний тухай</a></li>
+<li><a href="news.html">Нийтлэлүүд</a></li>
+<li><a href="wins.html">Амжилтууд</a></li>
+<li><a href="gallery.html">Зургийн цомог</a></li>
+<li><a href="community.html">Best Parents Community</a></li>
+</ul>
+</nav>
+<div>
+<h2>Холбоо барих</h2>
+<ul>
+<li><a href="apply.html">Бүртгэл, холбоо барих</a></li>
+<li><a href="tel:+97699006033">9900-6033</a></li>
+<li class="muted">Эдү Парк төв, 2 давхар, 609 тоот</li>
+<li><a href="mailto:admin@arcedu.net">admin@arcedu.net</a></li>
+</ul>
+</div>
+</div>
+<div class="ftr-bottom"><span>© 2026 ARC Education</span><span>Build your best future</span></div>
+</div>
+</footer>
+<nav class="tabbar" aria-label="Үндсэн хэсгүүд">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<a class="tab" href="{{ t.href }}" aria-current="{{ t.current }}"><span class="tab-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.ic }}"></path></svg></span><span class="tab-t">{{ t.t }}</span></a>
+</sc-for>
+</nav>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{ closeMenus }}"></div>
+</sc-if>
+<sc-if value="{{ a11yOpen }}" hint-placeholder-val="{{ false }}">
+<div class="a11y" id="a11y" role="dialog" aria-labelledby="a11y-h" onKeyDown="{{ navKey }}">
+<div class="a11y-head"><h2 id="a11y-h">Хүртээмжийн тохиргоо</h2><button type="button" class="x" onClick="{{ closeA11y }}" aria-label="Хаах"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<p class="small muted" style="margin: 4px 0 10px">Тохиргоо энэ төхөөрөмж дээр хадгалагдана.</p>
+<div class="a11y-row">
+<span id="fs-l">Үсгийн хэмжээ</span>
+<div class="fs" role="group" aria-labelledby="fs-l">
+<button type="button" onClick="{{ fsDown }}" aria-label="Үсэг жижигрүүлэх">А−</button>
+<output aria-live="polite">{{ fsLabel }}</output>
+<button type="button" onClick="{{ fsUp }}" aria-label="Үсэг томруулах">А+</button>
+</div>
+<div class="fs-q" role="group" aria-label="Хэмжээг шууд сонгох">
+<sc-for list="{{ sizes }}" as="z" hint-placeholder-count="4"><button type="button" aria-pressed="{{ z.pressed }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for>
+</div>
+</div>
+<sc-for list="{{ toggles }}" as="t" hint-placeholder-count="3">
+<button type="button" class="tgl" role="switch" aria-checked="{{ t.checked }}" onClick="{{ t.toggle }}"><span class="tgl-txt"><b>{{ t.label }}</b><small>{{ t.desc }}</small></span><span class="sw" aria-hidden="true"></span></button>
+</sc-for>
+<button type="button" class="reset" onClick="{{ resetA11y }}">Анхны байдалд нь оруулах</button>
+</div>
+</sc-if>
+<sc-if value="{{ topVis }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="to-top" onClick="{{ toTop }}" aria-label="Дээш, хуудасны эхэнд буцах"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 2600}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.fileKey = 'News'; this.state = Object.assign({ menu: null, mobile: false, a11yOpen: false, topVis: false, lang: this.loadLang(), a11y: this.loadA11y() }, this.initial ? this.initial() : {}); }
+navData() {
+var _c = this.cms('nav'); if (_c) return _c;
+var I = {
+  research: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',
+  cap: 'M3 9l9-5 9 5-9 5-9-5zM7 11v5c3 2 7 2 10 0v-5',
+  talk: 'M4 5h16v11H8l-4 4V5z',
+  family: 'M9 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 21v-2a6 6 0 0 1 12 0v2M17 11a2.5 2.5 0 1 0 0-5M21 21v-2a4 4 0 0 0-3-3.8',
+  cal: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
+  grid: 'M3 3h7v9H3zM14 3h7v9h-7zM3 16h7M3 20h5M14 16h7M14 20h5',
+  pen: 'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5',
+  team: 'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a6 6 0 0 1 12 0v1M16 4a3.5 3.5 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.7',
+  photo: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
+  news: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
+  trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01'
+};
+return [
+  { id: 'programs', label: 'Сургалтууд', cols: [
+    { h: 'Эвентүүд', items: [
+      { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal },
+      { t: 'NEXT', href: 'events.html', icon: I.clock }
+    ] }
+  ] },
+  { id: 'info', label: 'Мэдээлэл', cols: [{ h: '', items: [
+    { t: 'Бидний тухай', d: 'Эрхэм зорилго, манай баг', href: 'about.html', icon: I.info },
+    { t: 'Нийтлэлүүд', d: 'Мэдээ, судалгаа, элсэлтийн зөвлөгөө', href: 'news.html', icon: I.news },
+    { t: 'Амжилтууд', d: 'Тэнцсэн, шалгарсан сурагчид', href: 'wins.html', icon: I.trophy },
+    { t: 'Зургийн цомог', d: 'Хичээл, судалгаа, төгсөлтийн мөчүүд', href: 'gallery.html', icon: I.photo }
+  ] },
+    { h: 'Хөтөлбөрүүд', items: [
+      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research },
+      { t: 'College Prep', d: 'АНУ, Японы их сургуулийн элсэлтийн зөвлөгөө', href: 'programs.html#prep', icon: I.cap },
+      { t: 'Ур чадварын сургалт', d: 'Англи хэл дээрх мэтгэлцээн ба бусад', href: 'programs.html#skills', icon: I.talk },
+      { t: 'Эцэг эхийн сургалт', d: 'Хүүхдээ эртнээс, системтэй бэлтгэх', href: 'programs.html#parents', icon: I.family }
+    ] }
+  ] },
+  { id: 'community', label: 'Best Parents', href: 'community.html' },
+  { id: 'contact', label: 'Бүртгэл, холбоо барих', href: 'apply.html' }
+];
+}
+navVals(page) {
+var self = this, s = this.state, T0 = this.today();
+var nx = this.events().filter(function (e) { return e.start > T0; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
+var nav = this.navData().map(function (g) {
+  var open = s.menu === g.id, cur = g.id === page;
+  return {
+    label: g.label, isGroup: !!g.cols, isLink: !g.cols, href: g.href || '#',
+    panelId: 'menu-' + g.id, expanded: open ? 'true' : 'false', current: cur ? 'page' : 'false',
+    btnClass: 'menu-btn' + (open ? ' is-open' : '') + (cur ? ' is-current' : ''),
+    panelClass: 'panel' + ((g.cols || []).length > 1 ? ' panel-wide' : '') + (open ? ' is-open' : ''),
+    cols: (g.cols || []).map(function (c) {
+      return { h: c.h, hasH: !!c.h, items: c.items.map(function (it) {
+        if (it.t === 'NEXT') { it = { t: nx ? nx.short : 'Эвент, хуанли', d: nx ? 'Дараагийн эвент · ' + (+nx.start.slice(5, 7)) + '/' + (+nx.start.slice(8, 10)) : '', href: it.href, icon: it.icon }; }
+        return { t: it.t, d: it.d, href: it.href, icon: it.icon, ext: !!it.ext, target: it.ext ? '_blank' : '_self', rel: it.ext ? 'noopener' : '' };
+      }) };
+    }),
+    toggle: function () { self.setState({ menu: open ? null : g.id }); }
+  };
+});
+var TB = [
+  { k: '', t: 'Нүүр', href: 'index.html', ic: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+  { k: 'programs', t: 'Сургалт', href: 'events.html', ic: 'M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8' },
+  { k: 'info', t: 'Мэдээлэл', href: 'about.html', ic: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3' },
+  { k: 'contact', t: 'Бүртгүүлэх', href: 'apply.html', ic: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z' }
+];
+var SEC = {
+  programs: [],
+  info: [{ t: 'Бидний тухай', href: 'about.html', f: 'About' }, { t: 'Хөтөлбөрүүд', href: 'programs.html', f: 'Programs' }, { t: 'Нийтлэлүүд', href: 'news.html', f: 'News' }, { t: 'Амжилтууд', href: 'wins.html', f: 'Wins' }, { t: 'Зургийн цомог', href: 'gallery.html', f: 'Gallery' }]
+};
+if (this.cms('nav')) {
+  var _ng = this.navData(), _hrefs = [];
+  _ng.forEach(function (g) { if (g.href) _hrefs.push(g.href); (g.cols || []).forEach(function (c) { c.items.forEach(function (it) { _hrefs.push(it.href || ''); }); }); });
+  var _fi = function (h) { return (h || '').split('#')[0].split('/').pop().split('.')[0].toLowerCase(); };
+  var _pos = function (x) { for (var q = 0; q < _hrefs.length; q++) if (_fi(_hrefs[q]) === _fi(x.href)) return q; return -1; };
+  Object.keys(SEC).forEach(function (k) { SEC[k] = SEC[k].filter(function (x) { return _pos(x) >= 0; }).sort(function (a, b) { return _pos(a) - _pos(b); }); });
+  var _gid = _ng.map(function (g) { return g.id; });
+  TB = TB.filter(function (t) { return !t.k || _gid.indexOf(t.k) >= 0; });
+}
+var file = '';
+try { file = (window.location.pathname.split('/').pop() || '').split('.')[0]; } catch (err) { file = ''; }
+var secs = (SEC[page] || []).map(function (x) { return { t: x.t, href: x.href, current: x.f.toLowerCase() === (self.fileKey || file).toLowerCase() ? 'page' : 'false' }; });
+var tabs = TB.map(function (t) { return { t: t.t, href: t.href, ic: t.ic, current: t.k === page ? 'page' : 'false' }; });
+return {
+  nav: nav, tabs: tabs, secs: secs, hasSecs: secs.length > 0,
+  menuOpen: (s.menu !== null && s.menu !== undefined) || !!s.a11yOpen,
+  mobileOpen: !!s.mobile, mobileClosed: !s.mobile,
+  mobileExpanded: s.mobile ? 'true' : 'false',
+  burgerLabel: s.mobile ? 'Цэс хаах' : 'Цэс нээх',
+  toggleMobile: function () { self.setState({ mobile: !s.mobile, menu: null, a11yOpen: false }); },
+  closeMenus: function () { self.setState({ menu: null, mobile: false, a11yOpen: false }); },
+  navKey: function (e) { if (e && e.key === 'Escape') self.setState({ menu: null, mobile: false, open: null, zoom: null, a11yOpen: false }); }
+};
+}
+pad(n) { return (n < 10 ? '0' : '') + n; }
+today() {
+var pv = this.props.previewDate;
+if (pv && /^\d{4}-\d{2}-\d{2}$/.test(pv)) return pv;
+var n = new Date();
+return n.getFullYear() + '-' + this.pad(n.getMonth() + 1) + '-' + this.pad(n.getDate());
+}
+parseD(s) { var p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+diffD(a, b) { return Math.round((this.parseD(b).getTime() - this.parseD(a).getTime()) / 86400000); }
+dow(s) { return (this.parseD(s).getUTCDay() + 6) % 7; }
+events() {
+var _c = this.cms('events'); if (_c) return _c;
+return [
+  { id: 'tr', title: 'Teen Researcher F26', short: 'Teen Researcher', start: '2026-10-31', end: '2026-11-15', time: '', aud: 'student', audLabel: 'Ахлах ангийн сурагчид', poster: 'images/5bacec50a887a57366f098fe3188748b.jpg', photo: true, prices: [], points: ['4 чиглэл: Технологи, Санхүү, Сэтгүүл зүй ба ОУ харилцаа, Өсвөр насныхны улс төрийн боловсрол', 'Чиглэл бүр ментортой, 2 төсөл хэрэгжүүлнэ'], note: '', reg: 'none', link: '' },
+  { id: 'sos', title: 'Application SOS', short: 'Application SOS', start: '2026-11-02', end: '2026-11-06', time: '5 өдрийн эрчимжүүлсэн сургалт', aud: 'student', audLabel: 'Өргөдлөө цаг тулгасан ахлах ангийн сурагчид', poster: 'images/539ebdb407978b56629893ef16eed549.jpg', prices: [{ k: 'Сургалтын төлбөр', v: '650,000₮' }, { k: 'Эсээ шалгах үйлчилгээ', v: '120,000₮ / цаг' }], points: ['Өргөдлөө цаг тулгасан сурагчдад зориулсан эрчимжүүлсэн 5 өдрийн сургалт', 'Нэг ангид 12 сурагч'], note: '', reg: 'none', link: '' },
+  { id: 'teachers', title: 'Анги удирдсан багш нарын сургалт', short: 'Багш нарын сургалт', start: '2026-11-03', end: '2026-11-03', time: '', aud: 'teacher', audLabel: 'Ахлах ангийн анги удирдсан багш нар', poster: 'images/04ba5c622cb14b95cc7a9a91e7441a07.jpg', prices: [{ k: 'Төлбөр', v: '50,000₮' }], points: ['Амжилттай дүүргэсэн багш нарт ур чадварын сертификат олгоно'], note: '', reg: 'closed', link: '' },
+  { id: 'parents', title: 'Эцэг эхийн эвент', short: 'Эцэг эхийн эвент', start: '2026-11-07', end: '2026-11-07', time: '10:00-13:00', aud: 'parent', audLabel: '8, 9-р ангийн хүүхэдтэй эцэг эхчүүд', poster: 'images/ca2891fcc860e830dd462a0ddf82027d.jpg', prices: [{ k: 'Эцэг эхийн аль нэг (1 хүн)', v: '79,000₮' }, { k: 'Хүүхэдтэйгээ хамт', v: '99,000₮' }], points: [], note: '', reg: 'open', link: 'https://forms.gle/bHuhAyehNEwBhjV58' },
+  { id: 'bestparents', title: 'Best Parents Community', short: 'Best Parents', start: '2026-11-07', end: '2026-11-07', time: '13:00-15:00', aud: 'parent', audLabel: 'Коммьюнити-д бүртгэлтэй эцэг эх, асран хамгаалагчид', poster: 'images/5a39aad698bb4731d191f50f05357927.jpg', prices: [], points: ['Зочин багш: Сэтгэл зүйч Ш.Батболд'], note: 'Зөвхөн коммьюнити гишүүдэд нээлттэй. Бүртгэлийн мэдээллийг холбогдох сувгаар өгнө.', reg: 'members', link: '' },
+  { id: 'plan', title: 'Plan with Us: Grad School Application Workshop', short: 'Plan with Us', start: '2026-11-14', end: '2026-11-14', time: '10:00-14:00', aud: 'grad', audLabel: 'Гадаадад магистраар суралцахаар зорьж буй хүмүүс', poster: 'images/1317ca519ea15d0fea98fc84c41625e4.jpg', prices: [{ k: 'Төлбөр', v: '125,000₮' }], points: ['Магистрын замналаа хамтдаа төлөвлөх воркшоп'], note: 'Бүртгэл хязгаартай.', reg: 'open', link: 'https://forms.gle/bQBTfqSFz36q2sSS8', bank: { name: 'Хаан банк', acc: 'MN390005005021749153', holder: 'Т.Энхнаран' } },
+  { id: 'cep', title: 'College Express Prep', short: 'College Express Prep', start: '2026-11-21', end: '2026-11-22', time: '2 өдрийн эрчимжүүлсэн сургалт', aud: 'student', audLabel: 'Их сургуульд богино хугацаанд бэлтгэх сурагчид', poster: 'images/94a26a8745cb2933b171234ee6ba7c98.jpg', prices: [{ k: 'Төлбөр', v: '290,000₮' }], points: ['Богино хугацаанд хурдан, үр дүнтэй бэлтгэл хийхийг хүсэгчдэд зориулсан эрчимжүүлсэн 2 өдрийн сургалт'], note: '', reg: 'open', link: 'https://forms.gle/VPvGCiv5vQ9pJodp8' },
+  { id: 'debate', title: 'Мэтгэлцээний үндэс 101', short: 'Мэтгэлцээний үндэс 101', start: '2026-12-01', end: '2026-12-24', days: 'Мягмар, Баасан', time: '17:00-19:00', aud: 'student', audLabel: '8, 9, 10-р ангийн сурагчид', poster: 'images/90c0b63ad2ab7a8d2fafe62c61888939.jpg', photo: true, prices: [], points: ['Танхимаар, Эдү Парк төвд', 'Долоо хоногт 2 удаа: Мягмар, Баасан гарагт'], note: '', reg: 'open', link: 'https://forms.gle/eWKZnCVx7o9JH35Y8' },
+  { id: 'essay', title: 'Admissions Essay Course', short: 'Admissions Essay Course', start: '2026-12-07', end: '2026-12-28', days: 'Даваа, Пүрэв', time: '', aud: 'student', audLabel: '11, 12-р ангийн сурагчид, төгсөгчид', poster: 'images/6fd5d2e30080808fcd35baecd4781971.jpg', photo: true, prices: [], points: ['Танхимаар, Эдү Парк төвд', 'Долоо хоногт 2 удаа: Даваа, Пүрэв гарагт'], note: '', reg: 'phone', contact: '+976 8607 0116', link: '' },
+  { id: 'par89', title: '8-9-р ангийн эцэг эхчүүдэд', short: '8-9-р ангийн эцэг эх', start: '2027-01-09', end: '2027-01-09', time: 'Онлайн, Zoom', aud: 'parent', audLabel: '8-9-р ангийн хүүхэдтэй эцэг эхчүүд', poster: 'images/220c8fe276a018f7af5f7770334623b4.jpg', photo: true, prices: [{ k: 'Төлбөр', v: '79,000₮' }], points: [], note: 'Цаг болон холбоосыг бүртгүүлсэн хүмүүст и-мэйлээр мэдэгдэнэ.', reg: 'open', link: 'https://forms.gle/E3JroFJ4iGCRVbQ97' },
+  { id: 'par17', title: '1-7-р ангийн эцэг эхчүүдэд', short: '1-7-р ангийн эцэг эх', start: '2027-01-10', end: '2027-01-10', time: 'Онлайн, Zoom', aud: 'parent', audLabel: '1-7-р ангийн хүүхэдтэй эцэг эхчүүд', poster: 'images/cfc96161e926f163df28aaaa5384bf89.jpg', photo: true, prices: [{ k: 'Төлбөр', v: '69,000₮' }], points: [], note: 'Цаг болон холбоосыг бүртгүүлсэн хүмүүст и-мэйлээр мэдэгдэнэ.', reg: 'open', link: 'https://forms.gle/jS4H8iwGvwSM161d6' },
+  { id: 'par1012', title: '10-12-р ангийн эцэг эхчүүдэд', short: '10-12-р ангийн эцэг эх', start: '2027-01-16', end: '2027-01-16', time: 'Онлайн, Zoom', aud: 'parent', audLabel: '10-12-р ангийн хүүхэдтэй эцэг эхчүүд', poster: 'images/914dd2886d3625c1498e5d185c1e2060.jpg', photo: true, prices: [{ k: 'Төлбөр', v: '79,000₮' }], points: [], note: 'Цаг болон холбоосыг бүртгүүлсэн хүмүүст и-мэйлээр мэдэгдэнэ.', reg: 'open', link: 'https://forms.gle/i1GJRS2jFMHxo3KN9' },
+  { id: 'grad', title: 'Grad School Workshop', short: 'Grad School Workshop', start: '2027-01-23', end: '2027-01-23', time: 'Онлайн, Zoom', aud: 'grad', audLabel: 'Гадаадад магистраар суралцахаар зорьж буй хүмүүс', poster: 'images/c6bbccc63031a113d322de8dd8f9e4cd.jpg', photo: true, prices: [{ k: 'Төлбөр', v: '125,000₮' }], points: ['Магистрын өргөдлөө төлөвлөх воркшоп'], note: 'Цаг болон холбоосыг бүртгүүлсэн хүмүүст и-мэйлээр мэдэгдэнэ.', reg: 'open', link: 'https://forms.gle/N8WgBDP6CRQ4Zi6A9', bank: { name: 'Хаан банк', acc: 'MN390005005021749153', holder: 'Т.Энхнаран' } }
+];
+}
+catList(k, def) { var c = this.cms('cats'); var L = c && c[k] && c[k].length ? c[k] : def; return (L || []).map(function (x) { return { id: x.id, name: x.name, show: x.show !== false }; }); }
+cms(k) { try { var C = window.ARC_CMS; var v = C && C.data ? C.data[k] : null; return v === undefined ? null : v; } catch (err) { return null; } }
+bank() { var _c = this.cms('bank'); if (_c && _c.acc) return _c; return { name: 'Голомт банк', acc: 'MN850015002705141445', holder: 'Сүндарь Энхтөгс' }; }
+evInfo(e, T) {
+var DOW = ['Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба', 'Ням'];
+var DS = ['Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя', 'Ня'];
+var a = e.start.split('-'), b = e.end.split('-');
+var am = +a[1], ad = +a[2], bm = +b[1], bd = +b[2];
+var multi = e.start !== e.end;
+var when;
+if (!multi) when = am + '-р сарын ' + ad + ', ' + DOW[this.dow(e.start)];
+else if (am === bm) when = am + '-р сарын ' + ad + '-' + bd + ', ' + DOW[this.dow(e.start)] + '-' + DOW[this.dow(e.end)];
+else when = am + '-р сарын ' + ad + ' - ' + bm + '-р сарын ' + bd;
+if (e.days) when = (am === bm ? am + '-р сарын ' + (multi ? ad + '-' + bd : ad) : am + '-р сарын ' + ad + ' - ' + bm + '-р сарын ' + bd) + ', ' + e.days;
+var st, label, cls;
+if (e.end < T) { st = 'past'; label = 'Дууссан'; cls = 'b-past'; }
+else if (e.start <= T) { st = 'live'; label = (e.start === T && e.end === T) ? 'Өнөөдөр' : 'Явагдаж байна'; cls = 'b-live'; }
+else {
+  var n = this.diffD(T, e.start);
+  if (n === 1) { st = 'soon'; label = 'Маргааш'; cls = 'b-soon'; }
+  else if (n <= 7) { st = 'soon'; label = n + ' хоногийн дараа'; cls = 'b-soon'; }
+  else { st = 'later'; label = n + ' хоногийн дараа'; cls = 'b-brand'; }
+}
+if (e.reg === 'full' && st !== 'past') { label = 'Суудал дүүрсэн'; cls = 'b-full'; }
+var AUD = { student: 'Сурагчдад', parent: 'Эцэг эхэд', teacher: 'Багш нарт', grad: 'Магистрт' };
+this.catList('events', []).forEach(function (c) { AUD[c.id] = c.name; });
+var price = e.prices.length ? e.prices[0].v : (e.reg === 'members' ? 'Гишүүдэд' : '');
+if (e.prices.length > 1) price = e.prices[0].v + '-аас';
+return {
+  when: when, whenFull: e.time ? when + ' · ' + e.time : when,
+  day: multi && am === bm ? ad + '-' + bd : (multi ? ad + '-' + bd : '' + ad),
+  mon: am === bm ? am + '-р сар' : am + '-' + bm + '-р сар',
+  dshort: DS[this.dow(e.start)] + (multi ? '-' + DS[this.dow(e.end)] : ''),
+  status: st, badge: label, badgeClass: 'badge ' + cls, isPast: st === 'past',
+  aud: AUD[e.aud], price: price,
+  canReg: st !== 'past' && e.reg === 'open' && !!e.link
+};
+}
+componentDidMount() {
+var self = this;
+this._onScroll = function () { var v = (window.scrollY || document.documentElement.scrollTop || 0) > 600; if (v !== !!self.state.topVis) self.setState({ topVis: v }); };
+window.addEventListener('scroll', this._onScroll, { passive: true });
+this._ts = function (e) { var v = e.target && e.target.closest ? e.target.closest('.views') : null;
+  for (var n = e.target; v && n && n !== v; n = n.parentElement) { var ox = window.getComputedStyle(n).overflowX; if ((ox === 'auto' || ox === 'scroll') && n.scrollWidth > n.clientWidth + 1) { v = null; } } self._sx = v && e.touches[0] ? e.touches[0].clientX : null; self._sy = v && e.touches[0] ? e.touches[0].clientY : null; };
+this._te = function (e) { if (self._sx === null || self._sx === undefined || !self.swipe) return; var t = e.changedTouches[0], dx = t.clientX - self._sx, dy = t.clientY - self._sy; self._sx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) self.swipe(dx < 0 ? 'left' : 'right'); };
+window.addEventListener('touchstart', this._ts, { passive: true });
+window.addEventListener('touchend', this._te, { passive: true });
+this._hc = function () { if (self.onHash) self.onHash(window.location.hash); };
+window.addEventListener('hashchange', this._hc);
+this._nav = function (e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+  var href = a.getAttribute('href') || '';
+  if (!/\.html/.test(href) || /^https?:/.test(href)) return;
+  var here = (window.location.pathname.split('/').pop() || ''), there = href.split('#')[0].split('/').pop();
+  if (!there || there === here) return;
+  if ('onpagereveal' in window) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var site = document.querySelector('.site'); if (!site) return;
+  e.preventDefault(); site.classList.add('is-leaving');
+  setTimeout(function () { window.location.href = href; }, 170);
+};
+this._ps = function () { var site = document.querySelector('.site'); if (site) site.classList.remove('is-leaving'); };
+document.addEventListener('click', this._nav);
+window.addEventListener('pageshow', this._ps);
+this._onScroll();
+this.syncFocus();
+this._cmsL = function (e) { self._D = null; var st = { _cms: Date.now() }; if (e && e.detail && e.detail.open !== undefined) st.open = e.detail.open; self.setState(st); };
+window.addEventListener('arc-cms', this._cmsL);
+try { if (window.ARC_CMS && window.ARC_CMS.ready) window.ARC_CMS.ready.then(function () { self._D = null; self.setState({ _cms: Date.now() }); }); } catch (err) { }
+this._mo = new MutationObserver(function () { if (self._busy) return; if (self._raf) return; self._raf = requestAnimationFrame(function () { self._raf = 0; self.applyLang(); }); });
+var root = document.querySelector('.site') || document.body;
+this._mo.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt', 'src'] });
+this.applyLang();
+}
+componentWillUnmount() { if (this._onScroll) window.removeEventListener('scroll', this._onScroll); if (this._ts) { window.removeEventListener('touchstart', this._ts); window.removeEventListener('touchend', this._te); window.removeEventListener('hashchange', this._hc); } }
+componentDidUpdate() { this.syncFocus(); this.applyLang(); }
+syncFocus() {
+var bgs = document.querySelectorAll('.modal-bg, .a11y');
+var top = bgs.length ? bgs[bgs.length - 1] : null;
+if (top && top !== this._topModal) {
+  if (!this._topModal) this._ret = document.activeElement;
+  var x = top.querySelector('.x');
+  if (x) x.focus();
+}
+if (!top && this._topModal && this._ret && this._ret.focus) { try { this._ret.focus(); } catch (err) { /* trigger gone */ } }
+this._topModal = top;
+}
+loadA11y() {
+var d = { fs: 1, dark: false, hc: false, easy: false };
+try {
+  var raw = window.localStorage.getItem('arc-a11y');
+  if (raw) { var o = JSON.parse(raw); for (var k in d) if (k in o) d[k] = o[k]; }
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) d.dark = true;
+} catch (err) { /* storage unavailable */ }
+return d;
+}
+setA11y(patch) {
+var a = {}, cur = this.state.a11y || this.loadA11y(), k;
+for (k in cur) a[k] = cur[k];
+for (k in patch) a[k] = patch[k];
+if (patch.hc) a.dark = false;
+if (patch.dark) a.hc = false;
+try { window.localStorage.setItem('arc-a11y', JSON.stringify(a)); } catch (err) { /* not saved */ }
+this.setState({ a11y: a });
+}
+a11yVals() {
+var self = this, a = this.state.a11y || { fs: 1, dark: false, hc: false, easy: false };
+var fs = Math.round(a.fs * 10) / 10;
+var sizes = [{ v: 0.9, l: 'Жижиг' }, { v: 1, l: 'Энгийн' }, { v: 1.2, l: 'Том' }, { v: 1.4, l: 'Маш том' }];
+var defs = [
+  { id: 'dark', label: 'Бараан горим', desc: 'Дэвсгэр нь нүдэнд зөөлөн бараан өнгөтэй болно' },
+  { id: 'hc', label: 'Өндөр контраст', desc: 'Текст тод хар, хүрээ тод, холбоос доогуур зураастай' },
+  { id: 'easy', label: 'Уншихад хялбар', desc: 'Энгийн фонт, мөр болон үсгийн зай нэмнэ' }
+];
+var reduce = false;
+try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { reduce = false; }
+return {
+  siteClass: 'site' + (a.dark ? ' t-dark' : '') + (a.hc ? ' t-hc' : '') + (a.easy ? ' t-easy' : ''),
+  siteStyle: fs === 1 ? '' : 'zoom: ' + fs,
+  a11yOpen: !!this.state.a11yOpen, a11yExpanded: this.state.a11yOpen ? 'true' : 'false',
+  toggleA11y: function () { self.setState({ a11yOpen: !self.state.a11yOpen, menu: null, mobile: false }); },
+  closeA11y: function () { self.setState({ a11yOpen: false }); },
+  fsLabel: Math.round(fs * 100) + '%',
+  fsDown: function () { self.setA11y({ fs: Math.max(0.9, Math.round((fs - 0.1) * 10) / 10) }); },
+  fsUp: function () { self.setA11y({ fs: Math.min(1.6, Math.round((fs + 0.1) * 10) / 10) }); },
+  sizes: sizes.map(function (z) { return { label: z.l, pressed: Math.abs(z.v - fs) < 0.01 ? 'true' : 'false', pick: function () { self.setA11y({ fs: z.v }); } }; }),
+  toggles: defs.map(function (t) { return { label: t.label, desc: t.desc, checked: a[t.id] ? 'true' : 'false', toggle: function () { var p = {}; p[t.id] = !a[t.id]; self.setA11y(p); } }; }),
+  resetA11y: function () { self.setA11y({ fs: 1, dark: false, hc: false, easy: false }); },
+  topVis: !!this.state.topVis,
+  toTop: function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var m = document.getElementById('main');
+    if (m) { try { m.focus({ preventScroll: true }); } catch (err) { m.focus(); } }
+  }
+};
+}
+payVals() {
+var self = this, live = false;
+var m = this.state.paym || (live ? 'qpay' : 'bank');
+return {
+  payQ: m === 'qpay', payB: m === 'bank', payQSel: m === 'qpay' ? 'true' : 'false', payBSel: m === 'bank' ? 'true' : 'false',
+  qpaySub: live ? 'Шууд баталгаажна' : 'Удахгүй', qpaySoon: !live,
+  confirmText: live ? 'QPay-ээр төлбөл бүртгэл шууд баталгаажна. Дансаар шилжүүлсэн бол 24-48 цагт мессеж ирнэ.' : 'Төлбөр төлмөгц бүртгэл баталгаажиж, 24-48 цагт мессеж ирнэ.',
+  pickQ: function () { self.setState({ paym: 'qpay' }); }, pickB: function () { self.setState({ paym: 'bank' }); }
+};
+}
+loadLang() {
+try { var v = window.localStorage.getItem('arc-lang'); if (v === 'en' || v === 'mn') return v; } catch (err) { }
+return 'mn';
+}
+tr(s) {
+if (!s) return null;
+var D = this._D || (this._D = this.dict()), key = s.trim();
+if (!key || !/[А-Яа-яЁёӨөҮү]/.test(key)) return null;
+var t = D[key];
+if (t === undefined) {
+  var R = this._R || (this._R = this.rules()), i, m;
+  for (i = 0; i < R.length; i++) { m = key.match(R[i][0]); if (m) { t = R[i][1].apply(null, m); break; } }
+}
+if (t === undefined || t === null) return null;
+return s.replace(key, t);
+}
+applyLang() {
+var en = this.state.lang === 'en', root = document.querySelector('.site');
+if (!root) return;
+this._busy = true;
+try {
+  document.documentElement.lang = en ? 'en' : 'mn';
+  if (this._mnTitle === undefined || (document.title !== this._enTitle && document.title !== this._mnTitle)) { this._mnTitle = document.title; this._enTitle = this.tr(document.title) || document.title; }
+  var wantT = en ? this._enTitle : this._mnTitle; if (document.title !== wantT) document.title = wantT;
+  var CM = window.ARC_CMS || null, OV = CM && CM.text ? CM.text : null, IM = CM && CM.images ? CM.images : null;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, v, t;
+  while ((n = w.nextNode())) {
+    v = n.nodeValue;
+    var fresh = n._out === undefined || v !== n._out;
+    if (fresh) n._orig = v;
+    if (fresh || n._ov !== OV) {
+      var o = n._orig, key = o.trim(), mo = OV && key && OV.mn[key], eo = OV && key && OV.en[key];
+      n._mnV = mo ? o.replace(key, mo) : o;
+      t = eo ? o.replace(key, eo) : this.tr(o);
+      n._enV = t !== null ? t : n._mnV;
+      n._ov = OV;
+    }
+    n._out = en ? n._enV : n._mnV;
+    if (v !== n._out) n.nodeValue = n._out;
+  }
+  var NV = this.cms('nav');
+  if (NV) {
+    var hs = [], fs = {}, fl = function (h) { return (h || '').split('#')[0].split('/').pop().split('.')[0].toLowerCase(); };
+    NV.forEach(function (g) { if (g.href) hs.push(g.href); (g.cols || []).forEach(function (c) { c.items.forEach(function (it) { hs.push(it.href || ''); }); }); });
+    hs.forEach(function (h) { fs[fl(h)] = 1; });
+    var fa = document.querySelectorAll('footer li > a[href]'), z, fh;
+    for (z = 0; z < fa.length; z++) { fh = fa[z].getAttribute('href'); if (/^(https?:|mailto:|tel:)/.test(fh)) continue; var ok = fh.indexOf('#') >= 0 ? hs.indexOf(fh) >= 0 : !!fs[fl(fh)]; fa[z].parentNode.style.display = ok ? '' : 'none'; }
+  }
+  if (IM) { var ims = root.querySelectorAll('img[src]'), q, sv; for (q = 0; q < ims.length; q++) { sv = ims[q].getAttribute('src'); var io = IM.hasOwnProperty(sv) ? sv : (ims[q]._o && (IM[ims[q]._o] === sv || ims[q]._prev === sv) ? ims[q]._o : sv); ims[q]._o = io; var want = IM[io] || io; ims[q]._prev = want; if (want !== sv) ims[q].setAttribute('src', want); } }
+  var els = root.querySelectorAll('[aria-label],[alt]'), i, a, k;
+  for (i = 0; i < els.length; i++) {
+    for (k = 0; k < 2; k++) {
+      a = k ? 'alt' : 'aria-label';
+      v = els[i].getAttribute(a); if (!v) continue;
+      var st = els[i]['_' + a] || (els[i]['_' + a] = {});
+      if (st.en !== undefined && v === st.en) { if (!en) els[i].setAttribute(a, st.mn); continue; }
+      if (st.mn !== undefined && v === st.mn) { if (en && st.en !== null) els[i].setAttribute(a, st.en); continue; }
+      t = (OV && OV.en[v.trim()]) ? v.replace(v.trim(), OV.en[v.trim()]) : this.tr(v); st.mn = v; st.en = t;
+      if (en && t !== null) els[i].setAttribute(a, t);
+    }
+  }
+} finally { var self = this; setTimeout(function () { self._busy = false; }, 0); }
+}
+langVals() {
+var self = this, en = this.state.lang === 'en';
+return {
+  langLabel: en ? 'МН' : 'EN', langTo: en ? 'mn' : 'en', langAria: en ? 'Монгол хэл рүү шилжих' : 'Switch to English',
+  toggleLang: function () { var l = en ? 'mn' : 'en'; try { window.localStorage.setItem('arc-lang', l); } catch (err) { } self.setState({ lang: l }); }
+};
+}
+
+dict() {
+return {
+'Суудал дүүрсэн': 'Fully booked', 'Суудал дүүрсэн. Бүртгэл хаагдлаа.': 'Fully booked. Registration is closed.',
+// chrome
+'Үндсэн агуулга руу шилжих': 'Skip to main content', 'Үндсэн цэс': 'Main menu', 'Үндсэн хэсгүүд': 'Main sections', 'Гар утасны цэс': 'Mobile menu',
+'Цэс нээх': 'Open menu', 'Цэс хаах': 'Close menu', 'ARC edu нүүр хуудас': 'ARC edu home', 'Энэ хэсгийн хуудсууд': 'Pages in this section',
+'(шинэ цонхонд нээгдэнэ)': '(opens in a new window)', 'Хаах': 'Close', 'Дээш, хуудасны эхэнд буцах': 'Back to top',
+'Нүүр': 'Home', 'Хөтөлбөр': 'Programs', 'Мэдээлэл': 'About', 'Бүртгүүлэх': 'Register', 'Хөтөлбөр, эвент': 'Programs & events',
+'Коммьюнитигийн хэсгүүд': 'Community sections', 'Нийтлэл': 'Feed', 'Хичээлүүд': 'Classroom', 'Тухай': 'About', 'Уулзалтууд': 'Meetups',
+'Жишээ хуудас: бодит платформ (Skool, Teachable г.м.) сонгосны дараа агуулгыг шилжүүлнэ.': 'Sample page: content will move to the chosen platform (Skool, Teachable, etc.).',
+'Асуулт, туршлагаа хуваалцаарай...': 'Share a question or experience...', 'Зарлал': 'Announcement', 'Хичээл': 'Lesson', 'Асуулт': 'Question', 'Тогтоосон': 'Pinned', 'Админ': 'Admin', 'Гишүүн': 'Member', 'Сэтгэгдэл': 'Comments',
+'11-р сарын 7-ны уулзалт: зочин багш Ш.Батболд': 'Nov 7 meetup: guest speaker Sh.Batbold',
+'Энэ бямба гарагт 13:00-15:00 цагт коммьюнитигийн уулзалт болно. Зочин багшаар сэтгэл зүйч Ш.Батболд оролцоно. Асуух асуултаа энэ нийтлэлийн доор үлдээгээрэй.': 'Our community meetup is this Saturday, 13:00-15:00, with psychologist Sh.Batbold as guest speaker. Leave your questions under this post.',
+'Шинэ хичээл: «Санхүүжилт ба тэтгэлэг»': 'New lesson: "Funding and scholarships"', 'Хичээлүүд хэсэгт «Элсэлтийн бэлтгэл: эхлэх цэг» курсийн 3-р хичээл нэмэгдлээ.': 'Lesson 3 of "Admissions prep: where to start" is now in the Classroom.',
+'[Гишүүний нэр]': '[Member name]', '[Огноо]': '[Date]', '[Гишүүний асуултын гарчиг]': '[Member question title]', '[Эцэг эхчүүд энд асуулт, туршлагаа хуваалцана. Жишээ нийтлэл.]': '[Parents share questions and experiences here. Sample post.]',
+'Хүүхдээ их сургууль, ирээдүйд нь эртнээс бэлтгэж буй эцэг эхчүүдийн хаалттай коммьюнити.': 'A private community for parents preparing their children early for university and the future.',
+'Видео хичээлүүд': 'Video lessons', 'Сар бүрийн уулзалт': 'Monthly meetups', 'Зөвлөхүүдээс асуух': 'Ask the advisors', 'Хичээлүүд үзэх': 'Go to Classroom',
+'Элсэлтийн бэлтгэл: эхлэх цэг': 'Admissions prep: where to start', 'Гадаадын их сургуульд хүүхдээ хэзээнээс, яаж бэлтгэх вэ.': 'When and how to prepare your child for universities abroad.',
+'Өсвөр насны хүүхэдтэйгээ ярилцах нь': 'Talking with your teenager', 'Сэтгэл зүйчтэй хамт өсвөр насны онцлог, харилцааны арга.': 'Teen development and communication, with a psychologist.',
+'Олимпиадчин хүүхдээ дэмжих нь': 'Supporting your olympiad student', 'Өндөр амжилттай хүүхдийн цаг, ачаалал, зорилгыг тэнцвэржүүлэх.': 'Balancing time, workload and goals for high achievers.',
+'Тэтгэлэг хайх гарын авлага': 'Scholarship search guide', 'Тэтгэлгийн жагсаалт, өргөдлийн загварууд, хуанли.': 'Scholarship lists, application templates and a calendar.', 'Удахгүй нээгдэнэ': 'Opening soon',
+'Өсвөр насны тархи, сэтгэл зүйн онцлог': 'The teenage brain and psychology', 'Сонсох ба асуух урлаг': 'The art of listening and asking', 'Стресс, халшралыг таних': 'Recognizing stress and burnout',
+'Олимпиад ба их сургуулийн өргөдөл': 'Olympiads and university applications', 'Ачаалал ба амралтын тэнцвэр': 'Balancing workload and rest',
+'Гадаадын их сургуулийн элсэлт хэрхэн явагддаг, юуг үнэлдэг талаар ерөнхий ойлголт.': 'An overview of how admissions abroad work and what universities look for.',
+'Дунд ангиас 12-р анги хүртэл жил бүр юунд анхаарах вэ.': 'What to focus on each year from middle school to grade 12.', 'Тэтгэлгийн төрлүүд, хугацаа, бэлтгэлийн алхмууд.': 'Types of scholarships, deadlines and preparation steps.',
+'Загвар хуудсаар хүүхдийнхээ хувийн төлөвлөгөөг гаргана.': 'Build your child\u2019s personal plan with a template.', '[Хичээлийн товч тайлбар]': '[Short lesson description]',
+'Бүх хичээл': 'All courses', 'Видео тоглуулагч (жишээ)': 'Video player (sample)', 'Дуусгасан гэж тэмдэглэх': 'Mark as complete', '✓ Дууссан': '✓ Completed', 'Дараагийн хичээл': 'Next lesson',
+'Best Parents Community бол ARC Education-ий эцэг эхийн сургалтад хамрагдсан эцэг эх, асран хамгаалагчдын хаалттай коммьюнити юм. Энд видео хичээл үзэж, сар бүрийн уулзалтад оролцож, зөвлөхүүдээс асуулт асууна.': 'Best Parents Community is a private community for parents and guardians who joined ARC Education\u2019s parent training. Members watch video lessons, join monthly meetups and ask our advisors questions.',
+'Гишүүнчлэлийн нөхцөл, төлбөрийн мэдээллийг ARC Education-д хандаж авна уу.': 'Contact ARC Education for membership terms and fees.', 'ARC Education-тэй холбогдох': 'Contact ARC Education', 'Сургалтууд': 'Courses', 'Сургалт': 'Courses', 'Эвент, хуанли': 'Events & calendar', 'Богино хугацааны сургалт, уулзалтууд': 'Short trainings and meetups',
+'Хөтөлбөрүүд': 'Programs', 'Эвентүүд': 'Events', 'Эвентүүд, хуанли': 'Events & calendar', 'Бүртгэл, холбоо барих': 'Register & contact',
+'Бидний тухай': 'About us', 'Нийтлэлүүд': 'Articles', 'Амжилтууд': 'Achievements', 'Зургийн цомог': 'Gallery', 'Холбоо барих': 'Contact',
+'Ганцаарчилсан уулзалт': '1:1 consultation', 'Зөвлөхтэй уулзах цагаа авах': 'Book a time with an advisor',
+'Ментортой судалгаа, бодит төсөл': 'Mentored research, real projects', 'АНУ, Японы их сургуулийн элсэлтийн зөвлөгөө': 'Admissions advising for the US and Japan',
+'Англи хэл дээрх мэтгэлцээн ба бусад': 'English debate and more', 'Хүүхдээ эртнээс, системтэй бэлтгэх': 'Prepare your child early and systematically',
+'Удахгүй болох сургалт, уулзалтууд': 'Upcoming trainings and meetups', 'Эрхэм зорилго, манай баг': 'Our mission and team',
+'Мэдээ, судалгаа, элсэлтийн зөвлөгөө': 'News, research, admissions advice', 'Тэнцсэн, шалгарсан сурагчид': 'Admitted and award-winning students',
+'Хичээл, судалгаа, төгсөлтийн мөчүүд': 'Classes, research and graduation moments',
+'Ур чадварын сургалт': 'Skills training', 'Эцэг эхийн сургалт': 'Parent training',
+'Судалгааны ур чадвар, бодит төсөл, ганцаарчилсан зөвлөгөөгөөр ахлах ангийн сурагчдыг их сургуульд бэлтгэнэ.': 'We prepare high school students for university through research skills, real projects and one-on-one advising.',
+'Эдү Парк төв, 2 давхар, 609 тоот': 'EduPark Center, 2nd floor, room 609', 'Утас': 'Phone', 'Хаяг': 'Address',
+// accessibility panel
+'Хүртээмж': 'Accessibility', 'Хүртээмжийн тохиргоо': 'Accessibility settings', 'Тохиргоо энэ төхөөрөмж дээр хадгалагдана.': 'Settings are saved on this device.',
+'Үсгийн хэмжээ': 'Text size', 'Үсэг жижигрүүлэх': 'Smaller text', 'Үсэг томруулах': 'Larger text', 'Хэмжээг шууд сонгох': 'Choose a size',
+'А−': 'A−', 'А+': 'A+', 'Жижиг': 'Small', 'Энгийн': 'Normal', 'Том': 'Large', 'Маш том': 'Extra large', 'Харагдах байдал': 'Display',
+'Бараан горим': 'Dark mode', 'Дэвсгэр нь нүдэнд зөөлөн бараан өнгөтэй болно': 'A soft dark background that is easy on the eyes',
+'Өндөр контраст': 'High contrast', 'Текст тод хар, хүрээ тод, холбоос доогуур зураастай': 'Bold black text, strong borders, underlined links',
+'Уншихад хялбар': 'Easy reading', 'Энгийн фонт, мөр болон үсгийн зай нэмнэ': 'Plain font with extra line and letter spacing',
+'Анхны байдалд нь оруулах': 'Reset to default', 'Монгол хэл рүү шилжих': 'Switch to Mongolian',
+// home
+'Ахлах ангийн сурагчдад зориулсан боловсролын төв': 'An education center for high school students',
+'Мөрөөдлийн их': 'Get into your', 'Дараагийн эвент:': 'Next event:', 'ARC Education · Ахлах ангийн сурагчдад': 'ARC Education · For high school students', 'Хөтөлбөр, зургууд': 'Programs and photos', 'Тоон үзүүлэлт': 'Key numbers', 'Гүйдэг туузыг зогсоох': 'Pause the moving strip', 'Гүйдэг туузыг үргэлжлүүлэх': 'Play the moving strip', 'Сурагч, эцэг эхэд зориулсан дөрвөн хөтөлбөр': 'Four programs for students and parents', 'сургуульдаа': 'dream university', 'ор': '',
+'Сонирхсон асуултаа судалгаа болго, судалгаагаа бодит төсөл болго. Мөрөөдлийн их сургууль руугаа бид хамт алхъя.': 'Turn your curiosity into research, and your research into real projects. We\u2019ll walk with you all the way to your dream university.',
+'Судалгааны ур чадвар, бодит төсөл, ганцаарчилсан зөвлөгөөгөөр сурагч бүрийг их сургуульд бэлтгэнэ.': 'We prepare every student for university through research skills, real projects and one-on-one advising.',
+'Хөтөлбөрүүдтэй танилцах': 'Explore programs', 'Сурагч': 'Students', 'сурагч': 'students', 'эцэг эх, асран хамгаалагч': 'parents and guardians', 'сурагчдын бодит төсөл': 'student projects', 'хамтарсан байгууллага': 'partner organizations', 'Эцэг эх, асран хамгаалагч': 'Parents and guardians',
+'Сурагчдын бодит төсөл': 'Student projects', 'Хамтарсан байгууллага': 'Partner organizations', '2026 оны 10-р сарын байдлаар': 'As of October 2026',
+'Удахгүй': 'Coming soon', 'Удахгүй болох эвентүүд': 'Upcoming events', 'Бүх эвентийг харах': 'See all events', 'Дэлгэрэнгүй': 'Details',
+'Танд тохирох хөтөлбөр': 'Find your program', 'Сурагч, эцэг эх хоёуланд нь зориулсан дөрвөн чиглэл.': 'Four tracks for students and parents.',
+'Мэргэжлийнхээ асуудлыг судалж, бодит төсөл хэрэгжүүлнэ.': 'Research a real problem in your future field and build a project.',
+'АНУ, Японы их сургуульд элсэх ганцаарчилсан зөвлөгөө.': 'One-on-one advising for US and Japanese admissions.',
+'Англи хэл дээрх мэтгэлцээн ба их сургуульд хэрэгтэй чадварууд.': 'English debate and the skills you need at university.',
+'Хүүхдээ их сургууль, тэтгэлэгт эртнээс бэлтгэх арга.': 'How to prepare your child early for university and scholarships.',
+'Сурагчдын бодит төсөл ': 'Student project', 'MentalZen: өсвөр насныхны халшралыг сурагчид өөрсдөө судалсан нь': 'MentalZen: students researching teen burnout themselves',
+'Teen Researcher хөтөлбөрийн «Нийгэм ба сайн сайхан байдал» чиглэлийн баг судалгааныхаа үр дүнгээр дэвтэр, стикер бүтээж, үе тэнгийнхэндээ хичээл заасан.': 'A team from the Teen Researcher "Society and wellbeing" track turned their findings into a booklet and stickers, and taught their peers.',
+'сурагчаас асуумж авсан': 'students surveyed', 'сурагчтай ярилцлага хийсэн': 'student interviews', 'сургуульд хичээл заасан': 'schools taught',
+'Teen Researcher хөтөлбөрийн тухай': 'About Teen Researcher', 'Манай баг': 'Our team', 'Таныг чиглүүлэх баг': 'The team that guides you',
+'Стэнфорд, Бирмингем, МУИС зэрэг сургуульд суралцсан боловсролын зөвлөх, сэтгэл судлаачид сурагч бүртэй ганцаарчлан ажиллана.': 'Advisors and psychologists trained at Stanford, Birmingham and the National University of Mongolia work one-on-one with every student.',
+'Багтай танилцах': 'Meet the team', 'Хүүхдийнхээ ирээдүйг хамтдаа төлөвлөе': 'Let’s plan your child’s future together',
+'Зөвлөхтэй 1:1 уулзаж, тохирох хөтөлбөрөө сонгоорой.': 'Meet an advisor 1:1 and choose the right program.', 'Уулзалтын цаг авах': 'Book a meeting',
+'Teen Researcher хөтөлбөрийн төгсөгчид их сургуулийн байрны өмнө зургаа авахуулж байна': 'Teen Researcher graduates in front of a university building',
+'MentalZen багийн гишүүд бүтээсэн дэвтрээ барьж зогсож байна': 'MentalZen team members holding the booklet they made',
+// programs
+'Асуулт тавьж, судалж, бодит төсөл хэрэгжүүлэх замаар их сургуульд бэлтгэнэ. Сурагч, эцэг эхэд зориулсан дөрвөн хөтөлбөрөөс сонгоорой.': 'Prepare for university by asking questions, doing research and building real projects. Choose from four programs for students and parents.',
+'Сонирхсон хөтөлбөрөө сонгоно уу': 'Choose a program', 'Ахлах ангийн сурагчдад': 'For high school students', 'Элсэлтийн зөвлөгөө': 'Admissions advising',
+'Мэтгэлцээн ба бусад': 'Debate and more', 'Эцэг эх, асран хамгаалагчид': 'Parents and guardians',
+'Ирээдүйн мэргэжлийнхээ тулгамдсан асуудлыг судалж сурах, улмаар түүндээ тулгуурлан бодит жишиг төсөл хэрэгжүүлдэг цогц хөтөлбөр.': 'A complete program where students research a pressing problem in their future field and build a real pilot project based on it.',
+'Чиглэл бүр өөрийн ментортой': 'Every track has its own mentor', 'Багаар бодит төсөл хэрэгжүүлнэ': 'Build a real project as a team', 'Төгсөлтийн өдөр олны өмнө хамгаална': 'Present it publicly on graduation day',
+'Дараагийн улирлыг харах': 'See the next season', 'Teen Researcher хөтөлбөрийн төгсөгчид': 'Teen Researcher graduates', 'Хөтөлбөр хэрхэн явагддаг вэ': 'How the program works',
+'Асуултаа ол': 'Find your question', 'Сонирхсон асуудлаа судалгааны асуулт болгоно.': 'Turn a problem you care about into a research question.',
+'Арга зүйгээ сонго': 'Choose your method', 'Ментортойгоо хамт судалгааны төлөвлөгөө гаргана.': 'Build a research plan with your mentor.',
+'Төсөл хэрэгжүүл': 'Build the project', 'Судалгаандаа тулгуурлан багаараа жишиг төсөл хийнэ.': 'Create a pilot project as a team, based on your research.',
+'Танилцуул': 'Present', 'Эцэг эх, хамтрагч байгууллагуудын өмнө хамгаална.': 'Present to parents and partner organizations.',
+'Өмнөх улирлын төсөл': 'Last season’s project', 'MentalZen багийн гишүүд': 'MentalZen team members',
+'Сурагчдын халшралыг судалж, 179 сурагчаас асуумж авч, 9 сурагчтай ярилцлага хийсэн. Үр дүнгээрээ дэвтэр, стикер бүтээж, 2 сургуулийн 11-р ангийнханд хичээл заасан.': 'They studied student burnout, surveyed 179 students and interviewed 9. They turned the results into a booklet and stickers and taught 11th graders at 2 schools.',
+'Сурагч, оюутнуудад': 'For students', 'АНУ болон Японд бакалавр, магистраар суралцах зорилготой хүмүүст элсэлтийн цогц зөвлөгөө, урт хугацааны ганцаарчилсан counseling үйлчилгээ.': 'Complete admissions advising and long-term one-on-one counseling for students aiming for bachelor’s or master’s study in the US or Japan.',
+'Их сургуулийн элсэлтийн стратеги': 'University admissions strategy', 'Эсээ, өргөдлийн бэлтгэл': 'Essays and application prep', 'Японд суралцах боломж, элсэлтийн зөвлөгөө': 'Study in Japan: options and admissions advice',
+'Японд сурах зөвлөгөө авах': 'Get Japan study advice', 'Их сургуулийн элсэлтийн лекц': 'University admissions lecture',
+'Англи хэл дээрх мэтгэлцээн болон бусад ур чадварын хичээлээр сурагчдын их сургуульд амжилттай суралцах суурийг тавина.': 'English debate and other skills classes build the foundation students need to succeed at university.',
+'Хуваарь асуух': 'Ask about the schedule', 'Ур чадварын хичээлд оролцсон сурагчид': 'Students at a skills class',
+'Элсэлтийн бэлтгэл 11-12-р ангид биш, дунд ангиас эхэлдэг. Хүүхдээ эртнээс, системтэй бэлтгэвэл цаг хугацаа, санхүүгээ үр ашигтай зарцуулна.': 'Admissions prep starts in middle school, not in grades 11-12. Preparing early and systematically saves both time and money.',
+'Их сургуулийн элсэлт: боломж ба бодит байдал': 'University admissions: opportunities and reality', 'Ангиар хуваасан бэлтгэлийн замын зураг': 'A grade-by-grade preparation roadmap',
+'Санхүүжилт ба тэтгэлэг': 'Funding and scholarships', 'Практик: хүүхдэдээ зориулсан хувийн төлөвлөгөө': 'Workshop: a personal plan for your child',
+'Байгууллагууд захиалж болно: 4 цаг, 20-25 оролцогч, танхим эсвэл Zoom. Удирдах багш: Э.Сүндарь, Т.Энхнаран.': 'Organizations can book it: 4 hours, 20-25 participants, in person or on Zoom. Led by E.Sundari and T.Enkhnaran.',
+'Эцэг эхийн эвентүүд': 'Events for parents', 'Байгууллагаар захиалах': 'Book for an organization', 'Эцэг эхийн сургалтад оролцогчид': 'Parent training participants',
+// events
+'Сурагч, эцэг эх, багш нарт зориулсан сургалт, уулзалтууд. Эвент дээр дарж дэлгэрэнгүй мэдээлэл, бүртгэлийн холбоосыг харна уу.': 'Trainings and meetups for students, parents and teachers. Tap an event for details and the registration link.',
+'Хуанли': 'Calendar', 'Хэнд зориулсан эвентийг харуулах': 'Show events for', 'Бүгд': 'All', 'Сурагчдад': 'Students', 'Эцэг эхэд': 'Parents', 'Багш нарт': 'Teachers', 'Магистрт': 'Grad school',
+'Энэ ангилалд удахгүй болох эвент алга. Өөр ангилал сонгоно уу.': 'No upcoming events in this category. Try another one.', 'Энэ сард удахгүй болох эвент алга. Шинэ хуваарь удахгүй нэмэгдэнэ.': 'No upcoming events this month. New dates are coming soon.',
+'Дууссан': 'Ended', 'Маргааш': 'Tomorrow', 'Өнөөдөр': 'Today', 'Явагдаж байна': 'Happening now', 'Гишүүдэд': 'Members',
+'Өмнөх сар': 'Previous month', 'Дараагийн сар': 'Next month', 'Да': 'Mo', 'Мя': 'Tu', 'Лх': 'We', 'Пү': 'Th', 'Ба': 'Fr', 'Бя': 'Sa', 'Ня': 'Su',
+'Даваа': 'Monday', 'Мягмар': 'Tuesday', 'Лхагва': 'Wednesday', 'Пүрэв': 'Thursday', 'Баасан': 'Friday', 'Бямба': 'Saturday', 'Ням': 'Sunday',
+'Энэ өдөр эвент алга.': 'No events on this day.', 'Огноо': 'Date', 'Хэнд': 'For', 'Төлбөр': 'Fee', 'Сургалтын төлбөр': 'Course fee', 'Эсээ шалгах үйлчилгээ': 'Essay review',
+'120,000₮ / цаг': '120,000₮ / hour', 'Хүүхэдтэйгээ хамт': 'With your child', 'Эцэг эхийн аль нэг (1 хүн)': 'One parent (1 person)',
+'Эцэг эхийн аль нэг (1 хүн) 89,000₮ | Хүүхэдтэйгээ хамт 129,000₮': 'One parent 89,000₮ | With your child 129,000₮',
+'Төлбөр, бүрэн мэдээлэл': 'Fees and full details', 'Постерыг томруулах': 'Enlarge poster', 'Зургийг томруулах': 'Enlarge photo', 'Постерыг томоор үзэх': 'View poster full size', 'Зургийг томоор үзэх': 'View photo full size', 'Постерыг хаах': 'Close poster',
+'Бүртгэлийн маягт бөглөх': 'Fill in the registration form', 'Маягт нээх': 'Open the form', 'Төлбөрөө төлөх': 'Pay the fee', 'Төлбөрийн хэлбэр сонгох': 'Choose a payment method',
+'Дансаар': 'Bank transfer', 'Шилжүүлгээр': 'By transfer', 'Шууд баталгаажна': 'Confirmed instantly',
+'Маягтаа илгээмэгц QPay нэхэмжлэх үүснэ. QR кодыг банкныхаа аппаар уншуулж төлөхөд бүртгэл': 'A QPay invoice is created as soon as you submit the form. Scan the QR code with your bank app and your registration is', 'шууд баталгаажна': 'confirmed instantly',
+'QPay удахгүй нээгдэнэ. Одоогоор дансаар шилжүүлнэ үү.': 'QPay is coming soon. For now, please pay by bank transfer.',
+'Банк': 'Bank', 'Данс': 'Account', 'Хүлээн авагч': 'Recipient', 'Гүйлгээний утга': 'Payment reference', 'Утасны дугаар, нэр': 'Phone number and name',
+'Голомт банк': 'Golomt Bank', 'Хаан банк': 'Khan Bank', 'Сүндарь Энхтөгс': 'Sundari Enkhtugs', 'Т.Энхнаран': 'T.Enkhnaran',
+'Баталгаажуулалт авах': 'Get confirmation', 'Баталгаажуулалт авна': 'Get confirmation', 'Төлбөр төлмөгц бүртгэл баталгаажиж, 24-48 цагт мессеж ирнэ.': 'Once paid, your registration is confirmed and you get a message within 24-48 hours.',
+'QPay-ээр төлбөл бүртгэл шууд баталгаажна. Дансаар шилжүүлсэн бол 24-48 цагт мессеж ирнэ.': 'QPay payments are confirmed instantly. For bank transfers you get a message within 24-48 hours.',
+'Энэ эвент дууссан.': 'This event has ended.', 'Бүртгэл хаагдсан.': 'Registration is closed.', 'Бүртгэлийн мэдээлэл удахгүй нэмэгдэнэ.': 'Registration details coming soon.',
+'Зөвхөн коммьюнити гишүүдэд нээлттэй. Бүртгэлийн мэдээллийг холбогдох сувгаар өгнө.': 'Open to community members only. Registration details are shared through member channels.',
+'Бүртгэл хязгаартай.': 'Limited spots.', 'Өмнөх эвент': 'Previous event', 'Дараагийн эвент': 'Next event', 'Өмнөх': 'Previous', 'Дараах': 'Next',
+'Анги удирдсан багш нарын сургалт': 'Training for homeroom teachers', 'Багш нарын сургалт': 'Teacher training', 'Эцэг эхийн эвент': 'Parents’ event',
+'Олимпиадчдын эцэг эхэд': 'For parents of olympiad students', 'Мэтгэлцээний үндэс 101': 'Debate Basics 101', '8, 9, 10-р ангийн сурагчид': 'Grades 8, 9 and 10', 'Танхимаар, Эдү Парк төвд': 'In person at Edu Park Center', 'Долоо хоногт 2 удаа: Мягмар, Баасан гарагт': 'Twice a week: Tuesdays and Fridays', '11, 12-р ангийн сурагчид, төгсөгчид': 'Grades 11, 12 and graduates', 'Долоо хоногт 2 удаа: Даваа, Пүрэв гарагт': 'Twice a week: Mondays and Thursdays', '8-9-р ангийн эцэг эхчүүдэд': 'For parents of grades 8-9', '8-9-р ангийн эцэг эх': 'Grade 8-9 parents', '8-9-р ангийн хүүхэдтэй эцэг эхчүүд': 'Parents of grade 8-9 students', '1-7-р ангийн эцэг эхчүүдэд': 'For parents of grades 1-7', '1-7-р ангийн эцэг эх': 'Grade 1-7 parents', '1-7-р ангийн хүүхэдтэй эцэг эхчүүд': 'Parents of grade 1-7 students', '10-12-р ангийн эцэг эхчүүдэд': 'For parents of grades 10-12', '10-12-р ангийн эцэг эх': 'Grade 10-12 parents', '10-12-р ангийн хүүхэдтэй эцэг эхчүүд': 'Parents of grade 10-12 students', 'Онлайн, Zoom': 'Online, Zoom', 'Цаг болон холбоосыг бүртгүүлсэн хүмүүст и-мэйлээр мэдэгдэнэ.': 'The time and Zoom link will be emailed to registered participants.', 'Магистрын өргөдлөө төлөвлөх воркшоп': 'A workshop to plan your graduate school application', 'Олимпиадчдын эцэг эх': 'Olympiad parents',
+'5 өдрийн эрчимжүүлсэн сургалт': '5-day intensive course', '2 өдрийн эрчимжүүлсэн сургалт': '2-day intensive course',
+'Ахлах ангийн сурагчид': 'High school students', 'Өргөдлөө цаг тулгасан ахлах ангийн сурагчид': 'High school students with application deadlines approaching',
+'Өргөдлөө цаг тулгасан сурагчдад зориулсан эрчимжүүлсэн 5 өдрийн сургалт': 'A 5-day intensive course for students with urgent application deadlines', 'Нэг ангид 12 сурагч': '12 students per class',
+'Ахлах ангийн анги удирдсан багш нар': 'High school homeroom teachers', 'Амжилттай дүүргэсэн багш нарт ур чадварын сертификат олгоно': 'Teachers who complete it receive a skills certificate',
+'8, 9-р ангийн хүүхэдтэй эцэг эхчүүд': 'Parents of 8th and 9th graders', 'Коммьюнити-д бүртгэлтэй эцэг эх, асран хамгаалагчид': 'Parents and guardians registered in the community',
+'Зочин багш: Сэтгэл зүйч Ш.Батболд': 'Guest speaker: psychologist Sh.Batbold', 'Гадаадад магистраар суралцахаар зорьж буй хүмүүс': 'People planning a master’s degree abroad',
+'Магистрын замналаа хамтдаа төлөвлөх воркшоп': 'A workshop to plan your master’s journey together', 'Их сургуульд богино хугацаанд бэлтгэх сурагчид': 'Students preparing for university on a short timeline',
+'Богино хугацаанд хурдан, үр дүнтэй бэлтгэл хийхийг хүсэгчдэд зориулсан эрчимжүүлсэн 2 өдрийн сургалт': 'A 2-day intensive for students who want fast, effective prep',
+'Олимпиад, тэмцээнд өндөр амжилт гаргадаг сурагчдын эцэг эх': 'Parents of high-achieving olympiad and competition students',
+'Олимпиад, тэмцээнд өндөр амжилт гаргадаг сурагчдын эцэг эхэд зориулсан уулзалт': 'A meetup for parents of high-achieving olympiad and competition students',
+'4 чиглэл: Технологи, Санхүү, Сэтгүүл зүй ба ОУ харилцаа, Өсвөр насныхны улс төрийн боловсрол': '4 tracks: Technology, Finance, Journalism and International Relations, Youth Civic Education',
+'Чиглэл бүр ментортой, 2 төсөл хэрэгжүүлнэ': 'Each track has a mentor and delivers 2 projects', '7 хоногт': 'This week',
+// news
+'Хөтөлбөрийн мэдээ, сурагчдын судалгаа, элсэлтийн зөвлөгөө.': 'Program news, student research and admissions advice.', 'Ангиллаар шүүх': 'Filter by category',
+'Мэдээ': 'News', 'Судалгаа': 'Research', 'Зөвлөгөө': 'Advice', 'Унших': 'Read', 'Дараагийн нийтлэл': 'Next article',
+'Teen Researcher F26 улирал өндөрлөлөө': 'Teen Researcher F26 season wraps up',
+'10-р сарын 31-нд эхэлсэн улирал дөрвөн чиглэлээр, дөрвөн ментортой явагдаж, сурагчид судалгаагаа бодит төсөл болгон хамгааллаа.': 'The season that began on October 31 ran four tracks with four mentors, and students presented their research as real projects.',
+'Teen Researcher хөтөлбөрийн F26 улирал 10-р сарын 31-нээс 11-р сарын 15-ны хооронд явагдлаа. Ахлах ангийн сурагчид ирээдүйн мэргэжлийнхээ тулгамдсан асуудлыг сонгож, судалгааны асуулт болгон томьёолсноор улирал эхэлсэн.': 'The F26 season of Teen Researcher ran from October 31 to November 15. It began with high school students choosing a pressing problem in their future field and framing it as a research question.',
+'Энэ улиралд Технологи (ментор Чингүүн), Санхүү (ментор Гандирмаа), Сэтгүүл зүй ба олон улсын харилцаа (ментор Nest), Өсвөр насныхны улс төрийн боловсрол (ментор Мөнхчимэг) гэсэн дөрвөн чиглэл нээгдсэн.': 'This season offered four tracks: Technology (mentor Chinguun), Finance (mentor Gandirmaa), Journalism and International Relations (mentor Nest), and Youth Civic Education (mentor Munkhchimeg).',
+'Сурагчид ментортойгоо хамт судалгааны төлөвлөгөө гаргаж, мэдээлэл цуглуулан, үр дүндээ тулгуурласан жишиг төслөө багаараа хэрэгжүүлсэн. Улирлын төгсгөлд эцэг эх, хамтрагч байгууллагуудын өмнө төслөө танилцуулсан.': 'Students made research plans with their mentors, collected data and built pilot projects as teams based on their findings. At the end of the season they presented to parents and partner organizations.',
+'Дараагийн улирлын бүртгэлийн мэдээллийг эвентийн хуудас болон сошиал сувгуудаараа зарлана.': 'Registration for the next season will be announced on the events page and our social channels.',
+'179 сурагчаас асуумж авч, 9 сурагчтай ярилцлага хийсэн баг үр дүнгээрээ дэвтэр, стикер бүтээж, хоёр сургуульд хичээл заажээ.': 'After surveying 179 students and interviewing 9, the team created a booklet and stickers and taught classes at two schools.',
+'Teen Researcher хөтөлбөрийн «Нийгэм ба сайн сайхан байдал» чиглэлийн MentalZen баг өсвөр насныхны халшрал (burnout) сэдвийг сонгосон.': 'The MentalZen team from the Teen Researcher "Society and wellbeing" track chose teen burnout as their topic.',
+'Баг 179 сурагчаас асуумж авч, 9 сурагчтай гүнзгийрүүлсэн ярилцлага хийжээ. Судалгааны үр дүнд тулгуурлан халшралыг ойлгох, түүнээс урьдчилан сэргийлэх жижиг дэвтэр болон стикер бүтээсэн.': 'The team surveyed 179 students and held in-depth interviews with 9. Based on the results, they created a small booklet and stickers to help understand and prevent burnout.',
+'Үүний дараа хоёр сургуулийн 11-р ангийнханд өөрсдийн судалгаан дээр суурилсан хичээл зааж, үе тэнгийнхэндээ мэдлэгээ түгээсэн.': 'They then taught 11th graders at two schools a class based on their own research, sharing what they learned with their peers.',
+'MentalZen бол сурагчид асуулт тавихаас эхлээд бодит нөлөө үзүүлэх хүртэл бүх замыг өөрсдөө туулж болдгийн жишээ юм.': 'MentalZen shows that students can go all the way from asking a question to making a real impact on their own.',
+'College Express Prep: 2 өдрийн эрчимжүүлсэн сургалт': 'College Express Prep: a 2-day intensive',
+'11-р сарын 21-22-нд богино хугацаанд их сургуулийн элсэлтэд үр дүнтэй бэлтгэх эрчимжүүлсэн сургалт болно.': 'An intensive course on November 21-22 for effective admissions prep on a short timeline.',
+'Их сургуульд богино хугацаанд бэлтгэх шаардлагатай сурагчдад зориулсан College Express Prep сургалт 11-р сарын 21-22-нд, Бямба, Ням гарагт болно.': 'College Express Prep, for students who need to prepare for university quickly, takes place on Saturday and Sunday, November 21-22.',
+'Сургалтаар элсэлтийн стратеги, өргөдлийн бүрдэл, эсээний бэлтгэлийн гол алхмуудыг хоёр өдөрт багтаан дамжуулна.': 'Over two days it covers admissions strategy, application materials and the key steps of essay writing.',
+'Төлбөр 290,000₮. Бүртгүүлэх холбоосыг эвентийн хуудаснаас авна уу.': 'Fee: 290,000₮. Find the registration link on the events page.',
+'Элсэлтийн бэлтгэлийг хэзээнээс эхлэх вэ?': 'When should admissions prep start?',
+'Гадаадын их сургуульд бэлтгэх ажил 11-12-р ангид биш, дунд ангиас эхэлдэг. Эцэг эхчүүдэд зориулсан товч заавар.': 'Preparing for universities abroad starts in middle school, not grades 11-12. A short guide for parents.',
+'Олон эцэг эх их сургуулийн элсэлтийн тухай 11-12-р ангид бодож эхэлдэг. Гэвч хичээлийн бус үйл ажиллагаа, судалгаа, төсөл, хэлний бэлтгэл зэрэг өргөдлийг хүчтэй болгодог зүйлс олон жилийн турш хуримтлагддаг.': 'Many parents start thinking about admissions in grades 11-12. But the things that make an application strong, such as activities, research, projects and language prep, build up over many years.',
+'Дунд ангид хүүхдийн сонирхлыг ажиглаж, олон зүйл туршиж үзэх боломж олгох нь чухал. 9-10-р ангид сонирхлоо тодорхойлж, түүнтэйгээ холбоотой гүнзгий туршлага хуримтлуулж эхэлнэ.': 'In middle school, watch your child’s interests and let them try many things. In grades 9-10 they narrow their interests and start building deeper experience around them.',
+'11-12-р ангид сургууль сонголт, шалгалт, эсээ, тэтгэлгийн өргөдөлд төвлөрнө. Энэ үед өмнө нь хуримтлуулсан туршлага хамгийн их хэрэг болно.': 'Grades 11-12 focus on choosing schools, exams, essays and scholarship applications. This is when earlier experience matters most.',
+'Хүүхэддээ тохирсон хувийн төлөвлөгөө гаргахыг хүсвэл манай эцэг эхийн сургалт эсвэл ганцаарчилсан уулзалтад хамрагдаарай.': 'To make a personal plan for your child, join our parent training or book a 1:1 consultation.',
+'Plan with Us: хүүхдийнхээ ирээдүйг хамтдаа төлөвлөх воркшоп': 'Plan with Us: a workshop to plan your future together',
+'11-р сарын 14-нд эцэг эх, хүүхэд хамтдаа хувийн төлөвлөгөөгөө гаргах воркшоп боллоо.': 'On November 14 we held a workshop where participants built their personal plans together.',
+'Plan with Us воркшоп 11-р сарын 14-нд 10:00-14:00 цагийн хооронд боллоо.': 'The Plan with Us workshop took place on November 14, 10:00-14:00.',
+'Оролцогчид хүүхдийнхээ сонирхол, зорилгод нийцсэн замын зургийг зөвлөхүүдтэй хамт гаргасан.': 'Participants mapped out a path that fits their interests and goals together with our advisors.',
+'Дараагийн воркшопын мэдээллийг эвентийн хуудаснаас харна уу.': 'See the events page for the next workshop.',
+'Японд суралцах: эхлэхэд юуг мэдэх вэ': 'Studying in Japan: what to know first',
+'Хэлний бэлтгэл, сургууль сонголт, тэтгэлэг. Японд бакалавр, магистраар суралцахыг зорьж буй хүмүүст зориулсан эхний алхмууд.': 'Language prep, choosing schools, scholarships. First steps for anyone aiming for a bachelor’s or master’s in Japan.',
+'Япон бол Монгол сурагчдын сонирхдог суралцах орнуудын нэг. Гэхдээ бэлтгэл эрт эхлэх тусам сонголт өргөн болдог.': 'Japan is one of the most popular study destinations for Mongolian students, and the earlier you prepare, the more options you have.',
+'Эхлээд суралцах хэлээ шийдээрэй: япон хэлээр эсвэл англи хэл дээрх хөтөлбөрөөр. Энэ сонголтоос хэлний бэлтгэл, шалгалт, сургуулийн жагсаалт шууд хамаарна.': 'First decide your language of study: Japanese, or an English-taught program. Your language prep, exams and school list all depend on this choice.',
+'Засгийн газрын болон сургуулийн тэтгэлгүүдийн шаардлага, хугацаа өөр өөр байдаг тул нэг жилийн өмнөөс төлөвлөх нь зүйтэй.': 'Government and university scholarships have different requirements and deadlines, so it is wise to plan a year ahead.',
+'ARC Education Японд суралцах ганцаарчилсан зөвлөгөө өгдөг. Бүртгэлийн холбоосыг бүртгэлийн хуудаснаас авна уу.': 'ARC Education offers one-on-one advising for studying in Japan. Find the sign-up link on the registration page.',
+// achievements
+'Манай сурагчдын': 'Our students’', 'амжилт': 'achievements', 'Гадаадын их сургуульд тэнцсэн, тэмцээнд шалгарсан, бодит төсөл хэрэгжүүлсэн сурагчид.': 'Students admitted to universities abroad, winners of competitions, and builders of real projects.',
+'Жишээ бүтэц:': 'Sample layout:', '«Жишээ» гэсэн картуудыг бодит сурагчдын зураг, мэдээллээр солино.': 'Cards marked "Sample" will be replaced with real student photos and details.',
+'Төрлөөр шүүх': 'Filter by type', 'Их сургууль': 'University', 'Тэмцээн': 'Competition', 'Бодит төсөл': 'Real project', 'Жишээ': 'Sample', 'Сурагчийн зураг': 'Student photo',
+'Тэнцсэн': 'Admitted', 'Шагналт': 'Award', 'Хэрэгжүүлсэн': 'Delivered', '2 сургуульд хичээл заасан': 'Taught classes at 2 schools', 'MentalZen баг': 'MentalZen team',
+'Өсвөр насныхны халшралыг судалж, 179 сурагчаас асуумж авч, 9 сурагчтай ярилцлага хийсэн.': 'Studied teen burnout, surveyed 179 students and interviewed 9.',
+'Үр дүнгээрээ дэвтэр, стикер бүтээж, хоёр сургуулийн 11-р ангийнханд хичээл заасан.': 'Turned the results into a booklet and stickers and taught 11th graders at two schools.',
+'[Их сургуулийн нэр]': '[University name]', '[Сурагчийн нэр]': '[Student name]', '[Сургууль], 12-р анги': '[School], grade 12', '[Сургууль], 11-р анги': '[School], grade 11', '[Сургууль]': '[School]',
+'АНУ · Тэтгэлэгтэй': 'USA · Scholarship', 'Япон · Бакалавр': 'Japan · Bachelor’s', '[Тэмцээний нэр]': '[Competition name]', 'Алтан медаль': 'Gold medal',
+'[Мэтгэлцээний тэмцээн]': '[Debate tournament]', '1-р байр': '1st place', '[Багийн нэр]': '[Team name]', '[Төслийн нэр]': '[Project name]',
+'[Сурагч ямар зорилготой ирж, ямар бэлтгэл хийсэн тухай 2-3 өгүүлбэр.]': '[2-3 sentences on the student’s goal and preparation.]', '[Сурагч эсвэл эцэг эхийн товч сэтгэгдэл.]': '[A short quote from the student or parent.]',
+'[Тэмцээний тухай, сурагчийн оролцоо, үр дүнгийн товч.]': '[Brief on the competition, participation and result.]', '[Сурагчийн бэлтгэл, элсэлтийн явцын товч.]': '[Brief on the student’s preparation and admission.]',
+'[Тэмцээний тухай товч.]': '[Brief on the competition.]', '[Төслийн зорилго, үр дүнгийн товч.]': '[Brief on the project goal and results.]',
+'Дараагийн амжилт таных байж болно': 'The next success story could be yours', 'Хүүхдийнхээ сонирхол, зорилгод тохирох хөтөлбөрийг зөвлөхтэй хамт сонгоорой.': 'Choose a program that fits your child’s interests and goals with an advisor.',
+// about
+'ARC Education нь ахлах ангийн сурагчдад судалгааны ур чадвар эзэмшүүлж, ирээдүйн мэргэжлээ оновчтой тодорхойлох, бодит төсөл хэрэгжүүлэх замаар мөрөөдлийн их сургуульдаа бэлтгэхэд нь чиглүүлэн хөтөлдөг боловсролын төв юм.': 'ARC Education is an education center that guides high school students to their dream universities by building research skills, helping them find the right career path and supporting them to deliver real projects.',
+'Гишүүн дээр дарж боловсрол, туршлагатай нь танилцаарай.': 'Tap a team member to see their education and experience.',
+'Боловсрол': 'Education', 'Ажлын туршлага': 'Work experience', 'Хариуцдаг': 'Responsibilities',
+'Боловсролын зөвлөх, үүсгэн байгуулагч': 'Education advisor, founder', 'Боловсролын зөвлөх': 'Education advisor', 'Контент менежер': 'Content manager', 'Хөтөлбөрийн ажилтан': 'Program officer',
+'Э.Сүндарь': 'E.Sundari', 'М.Номин': 'M.Nomin', 'Э.Намуундарь': 'E.Namuundari', 'М.Өүлэн': 'M.Uulen', 'Ж.Анужин': 'J.Anujin',
+'Бакалавр: МУИС, Хэрэглээний математик': 'BA: National University of Mongolia, Applied Mathematics', 'Магистр: Стэнфордын их сургууль, Боловсрол судлал': 'MA: Stanford University, Education',
+'Бакалавр: МУИС, Сэтгэл судлал': 'BA: National University of Mongolia, Psychology', 'Магистр: МУИС, Сэтгэл судлал': 'MA: National University of Mongolia, Psychology',
+'Магистр: University of Birmingham, Боловсрол судлал (Англи, Chevening)': 'MA: University of Birmingham, Education (UK, Chevening)',
+'Бакалавр: Ritsumeikan APU, ОУ харилцаа (Япон)': 'BA: Ritsumeikan APU, International Relations (Japan)', 'Бакалавр: Обирин их сургууль (Япон), Япон хэл, бизнес эдийн засаг': 'BA: J. F. Oberlin University (Japan), Japanese and Business Economics',
+'ARC Education, Үүсгэн байгуулагч': 'ARC Education, Founder', 'Loopy Code Academy, Үүсгэн байгуулагч': 'Loopy Code Academy, Founder', 'Ахлах сургуулийн сурагчдын зөвлөх багш': 'High school student advisor',
+'Залуу Сэтгэл Судлаачдын Хөгжлийн Үүр ТББ, Үүсгэн байгуулагч': 'Young Psychologists’ Development Hub NGO, Founder', 'Монголын Криминологичдын Холбоо, Гэрээт судлаач': 'Mongolian Criminologists’ Association, Contract researcher',
+'Цэцэглэх Ирээдүй ТББ, Сэтгэл зүйн зөвлөгч, орчуулагч': 'Tsetseglekh Ireedui NGO, Psychological counselor and translator', '«Цонхтой цаг» подкаст, Content Manager': '"Tsonkhtoi Tsag" podcast, Content Manager',
+'TsoilogsoZ, Хөтөлбөрийн зохицуулагч': 'TsoilogsoZ, Program coordinator', 'Шинэ Монгол сургууль, Карьер хөгжлийн зөвлөх (2024-2025)': 'New Mongol School, Career development advisor (2024-2025)',
+'Шинэ Монгол, Карьер хөгжлийн зөвлөх, Англи хэлний багш (2023-2024)': 'New Mongol, Career development advisor and English teacher (2023-2024)', 'Японы Ивакура хотын захиргаа, ОУ харилцааны зохицуулагч (2018-2021)': 'Iwakura City Hall (Japan), International relations coordinator (2018-2021)',
+'Их сургуулийн элсэлтийн стратеги ': 'University admissions strategy', 'Ганцаарчилсан зөвлөгөө': '1:1 advising', 'Судалгааны төслийн удирдлага': 'Research project supervision',
+'Teen Researcher хөтөлбөрт дэмжлэг, чиглүүлэг өгөх': 'Support and guidance for Teen Researcher', 'Хөтөлбөрийн багш': 'Program instructor', 'Англи хэл дээрх ур чадварын хичээлүүд': 'Skills classes in English',
+'Япон хэлний хичээл': 'Japanese classes', 'Японы их дээд сургуулийн элсэлт': 'Japanese university admissions', 'Багийн гишүүд': 'Team members',
+'Зөвлөхтэй уулзмаар байна уу?': 'Want to talk to an advisor?', 'Хүүхдийнхээ сонирхол, зорилгод тохирох замыг хамтдаа төлөвлөе.': 'Let’s plan a path that fits your child’s interests and goals.',
+// gallery
+'Хичээл, судалгаа, төгсөлтийн мөчүүд. Зураг дээр дарж томоор үзээрэй.': 'Classes, research and graduation moments. Tap a photo to view it full size.', 'Зургууд': 'Photos',
+'Төгсөлт': 'Graduation', 'Ур чадвар': 'Skills', 'Эцэг эх': 'Parents', 'Өмнөх зураг': 'Previous photo', 'Дараагийн зураг': 'Next photo',
+'Teen Researcher хөтөлбөрийн төгсөгчид': 'Teen Researcher graduates', 'MentalZen баг бүтээсэн дэвтрээ танилцуулж байна': 'The MentalZen team presenting their booklet',
+'Судалгааны асуултаа тодорхойлж буй мөч': 'Defining the research question', 'Өсвөр насны халшралыг ойлгох жижиг дэвтэр': 'A small booklet on understanding teen burnout',
+'11-р ангийнханд халшралын тухай хичээл орох үеэр': 'Teaching 11th graders about burnout', 'Сурагчид дэвтэртэйгээ танилцаж байна': 'Students reading the booklet',
+'MentalZen баг төгсөлтийн ёслол дээр': 'The MentalZen team at graduation', 'Их сургуулийн элсэлтийн лекц ': 'University admissions lecture',
+'Ур чадварын хичээлийн дараа': 'After a skills class',
+// apply
+'Бүртгүүлэх, холбогдох': 'Register and get in touch', 'Нээлттэй бүртгэлээс сонгоод маягтаа бөглөнө үү. Асуух зүйл байвал доорх сувгуудаар холбогдоорой.': 'Pick an open registration and fill in the form. Questions? Reach us through the channels below.',
+'Бүртгэл нээлттэй': 'Open registrations', 'Байнга нээлттэй': 'Always open', 'Японд сурах ганцаарчилсан зөвлөгөө': '1:1 advice on studying in Japan', 'Ганцаарчилсан уулзалтын цаг авах': 'Book a 1:1 consultation', 'Цаг авах': 'Book',
+'Японд сурах зөвлөгөөнд (шинэ цонхонд нээгдэнэ)': 'for Japan study advice (opens in a new window)', 'Бүртгэл хэрхэн баталгаажих вэ': 'How registration is confirmed',
+'Маягтаа бөглөнө': 'Fill in the form', 'Сонгосон эвентийн «Бүртгүүлэх» товчоор маягт нээгдэнэ.': 'The "Register" button on each event opens its form.',
+'Одоогоор нээлттэй эвент алга. Шинэ хуваарийг': 'No open registrations right now. See new dates in the', 'эвент календариас': 'events calendar', 'харна уу.': '.'
+};
+}
+rules() {
+var self = this;
+var MO = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var MF = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var DW = { 'Даваа': 'Mon', 'Мягмар': 'Tue', 'Лхагва': 'Wed', 'Пүрэв': 'Thu', 'Баасан': 'Fri', 'Бямба': 'Sat', 'Ням': 'Sun' };
+function T(s) { var t = self.tr(s); return t === null ? s : t; }
+var D = '(Даваа|Мягмар|Лхагва|Пүрэв|Баасан|Бямба|Ням)';
+return [
+  [/^(\d+)-р сарын (\d+), (Даваа|Мягмар|Лхагва|Пүрэв|Баасан|Бямба|Ням): (?:(\d+) эвент|эвентгүй)( \(өнөөдөр\))?$/, function (m, mo, d, dw, n, td) { return MO[+mo] + ' ' + d + ', ' + DW[dw] + ': ' + (n ? n + (n === '1' ? ' event' : ' events') : 'no events') + (td ? ' (today)' : ''); }],
+  [new RegExp('^(\\d+)-р сарын (\\d+)(?:-(\\d+))?, ' + D + '(?:-' + D + ')?(?: · (.+))?$'), function (m, mo, a, b, d1, d2, rest) { return MO[+mo] + ' ' + a + (b ? '-' + b : '') + ', ' + DW[d1] + (d2 ? '-' + DW[d2] : '') + (rest ? ' · ' + T(rest) : ''); }],
+  [/^(\d+)-р сарын (\d+) - (\d+)-р сарын (\d+)$/, function (m, a, b, c, d) { return MO[+a] + ' ' + b + ' - ' + MO[+c] + ' ' + d; }],
+  [/^(\d+)-р сарын (\d+)$/, function (m, a, b) { return MO[+a] + ' ' + b; }],
+  [/^(\d{4}) оны (\d+)-р сар$/, function (m, y, mo) { return MF[+mo] + ' ' + y; }],
+  [/^(\d+)-(\d+)-р сар$/, function (m, a, b) { return MO[+a] + '-' + MO[+b]; }],
+  [/^(\d+)-р сар$/, function (m, a) { return MO[+a]; }],
+  [/^(\d+) хоногийн дараа$/, function (m, n) { return 'In ' + n + ' days'; }],
+  [/^(\d+) эвент удахгүй болно$/, function (m, n) { return n + (n === '1' ? ' upcoming event' : ' upcoming events'); }],
+  [/^Дууссан эвентүүд \((\d+)\)$/, function (m, n) { return 'Past events (' + n + ')'; }],
+  [/^(\d+) хичээл$/, function (m, n) { return n + ' lessons'; }],
+  [/^(\d+%) дууссан$/, function (m, n) { return n + ' complete'; }],
+  [/^Хичээл (\d+ \/ \d+)$/, function (m, n) { return 'Lesson ' + n; }],
+  [/^Сэтгэгдэл (\d+)$/, function (m, n) { return 'Comments ' + n; }],
+  [/^(.+) · (Зарлал|Хичээл|Асуулт)$/, function (m, a, b) { return T(a) + ' · ' + T(b); }],
+  [/^(\d+) мин унших$/, function (m, n) { return n + ' min read'; }],
+  [/^([\d,]+₮)-аас$/, function (m, p) { return 'from ' + p; }],
+  [/^Дараагийн эвент · (\d+)\/(\d+)$/, function (m, a, b) { return 'Next event · ' + MO[+a] + ' ' + b; }],
+  [/^Дараагийн эвент: (\d+)\/(\d+) · (.+)$/, function (m, a, b, t) { return 'Next event: ' + MO[+a] + ' ' + b + ' · ' + T(t); }],
+  [new RegExp('^' + D + ' · Өнөөдөр$'), function (m, d) { return T(d) + ' · Today'; }],
+  [/^(.+): (дэлгэрэнгүй|унших|бүрэн мэдээлэл|томоор үзэх|намтар үзэх|бүртгүүлэх \(шинэ цонхонд нээгдэнэ\))$/, function (m, a, k) {
+    var K = { 'дэлгэрэнгүй': 'details', 'унших': 'read', 'бүрэн мэдээлэл': 'full details', 'томоор үзэх': 'view full size', 'намтар үзэх': 'view bio', 'бүртгүүлэх (шинэ цонхонд нээгдэнэ)': 'register (opens in a new window)' };
+    if (self.tr(a) !== null) return T(a) + ': ' + K[k];
+    var i = a.indexOf(', ');
+    if (i < 0) return a + ': ' + K[k];
+    return T(a.slice(0, i)) + ', ' + T(a.slice(i + 2)) + ': ' + K[k];
+  }],
+  [/^(.+) \(шинэ цонхонд нээгдэнэ\)$/, function (m, a) { return T(a) + ' (opens in a new window)'; }],
+  [/^ARC Education \| (.+)$/, function (m, a) { return 'ARC Education | ' + T(a); }],
+  [/^(.+) · (\d+ \/ \d+|\d{4})$/, function (m, a, b) { return T(a) + ' · ' + b; }]
+];
+}
+
+initial() { return { filter: 'all', open: null }; }
+articles() {
+var _c = this.cms('articles'); if (_c) return _c;
+return [
+  { id: 'tr-f26', cat: 'Мэдээ', date: '2026-11-16', read: 3, img: 'images/5bacec50a887a57366f098fe3188748b.jpg', pos: 'center',
+    title: 'Teen Researcher F26 улирал өндөрлөлөө',
+    excerpt: '10-р сарын 31-нд эхэлсэн улирал дөрвөн чиглэлээр, дөрвөн ментортой явагдаж, сурагчид судалгаагаа бодит төсөл болгон хамгааллаа.',
+    body: [
+      'Teen Researcher хөтөлбөрийн F26 улирал 10-р сарын 31-нээс 11-р сарын 15-ны хооронд явагдлаа. Ахлах ангийн сурагчид ирээдүйн мэргэжлийнхээ тулгамдсан асуудлыг сонгож, судалгааны асуулт болгон томьёолсноор улирал эхэлсэн.',
+      'Энэ улиралд Технологи (ментор Чингүүн), Санхүү (ментор Гандирмаа), Сэтгүүл зүй ба олон улсын харилцаа (ментор Nest), Өсвөр насныхны улс төрийн боловсрол (ментор Мөнхчимэг) гэсэн дөрвөн чиглэл нээгдсэн.',
+      'Сурагчид ментортойгоо хамт судалгааны төлөвлөгөө гаргаж, мэдээлэл цуглуулан, үр дүндээ тулгуурласан жишиг төслөө багаараа хэрэгжүүлсэн. Улирлын төгсгөлд эцэг эх, хамтрагч байгууллагуудын өмнө төслөө танилцуулсан.',
+      'Дараагийн улирлын бүртгэлийн мэдээллийг эвентийн хуудас болон сошиал сувгуудаараа зарлана.'
+    ] },
+  { id: 'mentalzen', cat: 'Судалгаа', date: '2026-10-20', read: 4, img: 'images/509cb11945dbfa5a83c4c6afde5ff7f7.jpg', pos: 'center',
+    title: 'MentalZen: өсвөр насныхны халшралыг сурагчид өөрсдөө судалсан нь',
+    excerpt: '179 сурагчаас асуумж авч, 9 сурагчтай ярилцлага хийсэн баг үр дүнгээрээ дэвтэр, стикер бүтээж, хоёр сургуульд хичээл заажээ.',
+    body: [
+      'Teen Researcher хөтөлбөрийн «Нийгэм ба сайн сайхан байдал» чиглэлийн MentalZen баг өсвөр насныхны халшрал (burnout) сэдвийг сонгосон.',
+      'Баг 179 сурагчаас асуумж авч, 9 сурагчтай гүнзгийрүүлсэн ярилцлага хийжээ. Судалгааны үр дүнд тулгуурлан халшралыг ойлгох, түүнээс урьдчилан сэргийлэх жижиг дэвтэр болон стикер бүтээсэн.',
+      'Үүний дараа хоёр сургуулийн 11-р ангийнханд өөрсдийн судалгаан дээр суурилсан хичээл зааж, үе тэнгийнхэндээ мэдлэгээ түгээсэн.',
+      'MentalZen бол сурагчид асуулт тавихаас эхлээд бодит нөлөө үзүүлэх хүртэл бүх замыг өөрсдөө туулж болдгийн жишээ юм.'
+    ] },
+  { id: 'cep', cat: 'Мэдээ', date: '2026-11-10', read: 2, img: 'images/914dd2886d3625c1498e5d185c1e2060.jpg', pos: 'center',
+    title: 'College Express Prep: 2 өдрийн эрчимжүүлсэн сургалт',
+    excerpt: '11-р сарын 21-22-нд богино хугацаанд их сургуулийн элсэлтэд үр дүнтэй бэлтгэх эрчимжүүлсэн сургалт болно.',
+    body: [
+      'Их сургуульд богино хугацаанд бэлтгэх шаардлагатай сурагчдад зориулсан College Express Prep сургалт 11-р сарын 21-22-нд, Бямба, Ням гарагт болно.',
+      'Сургалтаар элсэлтийн стратеги, өргөдлийн бүрдэл, эсээний бэлтгэлийн гол алхмуудыг хоёр өдөрт багтаан дамжуулна.',
+      'Төлбөр 290,000₮. Бүртгүүлэх холбоосыг эвентийн хуудаснаас авна уу.'
+    ] },
+  { id: 'when-start', cat: 'Зөвлөгөө', date: '2026-11-05', read: 5, img: 'images/220c8fe276a018f7af5f7770334623b4.jpg', pos: 'center',
+    title: 'Элсэлтийн бэлтгэлийг хэзээнээс эхлэх вэ?',
+    excerpt: 'Гадаадын их сургуульд бэлтгэх ажил 11-12-р ангид биш, дунд ангиас эхэлдэг. Эцэг эхчүүдэд зориулсан товч заавар.',
+    body: [
+      'Олон эцэг эх их сургуулийн элсэлтийн тухай 11-12-р ангид бодож эхэлдэг. Гэвч хичээлийн бус үйл ажиллагаа, судалгаа, төсөл, хэлний бэлтгэл зэрэг өргөдлийг хүчтэй болгодог зүйлс олон жилийн турш хуримтлагддаг.',
+      'Дунд ангид хүүхдийн сонирхлыг ажиглаж, олон зүйл туршиж үзэх боломж олгох нь чухал. 9-10-р ангид сонирхлоо тодорхойлж, түүнтэйгээ холбоотой гүнзгий туршлага хуримтлуулж эхэлнэ.',
+      '11-12-р ангид сургууль сонголт, шалгалт, эсээ, тэтгэлгийн өргөдөлд төвлөрнө. Энэ үед өмнө нь хуримтлуулсан туршлага хамгийн их хэрэг болно.',
+      'Хүүхэддээ тохирсон хувийн төлөвлөгөө гаргахыг хүсвэл манай эцэг эхийн сургалт эсвэл ганцаарчилсан уулзалтад хамрагдаарай.'
+    ] },
+  { id: 'plan', cat: 'Мэдээ', date: '2026-11-03', read: 2, img: 'images/1317ca519ea15d0fea98fc84c41625e4.jpg', pos: 'top',
+    title: 'Plan with Us: хүүхдийнхээ ирээдүйг хамтдаа төлөвлөх воркшоп',
+    excerpt: '11-р сарын 14-нд эцэг эх, хүүхэд хамтдаа хувийн төлөвлөгөөгөө гаргах воркшоп боллоо.',
+    body: [
+      'Plan with Us воркшоп 11-р сарын 14-нд 10:00-14:00 цагийн хооронд боллоо.',
+      'Оролцогчид хүүхдийнхээ сонирхол, зорилгод нийцсэн замын зургийг зөвлөхүүдтэй хамт гаргасан.',
+      'Дараагийн воркшопын мэдээллийг эвентийн хуудаснаас харна уу.'
+    ] },
+  { id: 'japan', cat: 'Зөвлөгөө', date: '2026-10-28', read: 4, img: 'images/90c0b63ad2ab7a8d2fafe62c61888939.jpg', pos: 'center',
+    title: 'Японд суралцах: эхлэхэд юуг мэдэх вэ',
+    excerpt: 'Хэлний бэлтгэл, сургууль сонголт, тэтгэлэг. Японд бакалавр, магистраар суралцахыг зорьж буй хүмүүст зориулсан эхний алхмууд.',
+    body: [
+      'Япон бол Монгол сурагчдын сонирхдог суралцах орнуудын нэг. Гэхдээ бэлтгэл эрт эхлэх тусам сонголт өргөн болдог.',
+      'Эхлээд суралцах хэлээ шийдээрэй: япон хэлээр эсвэл англи хэл дээрх хөтөлбөрөөр. Энэ сонголтоос хэлний бэлтгэл, шалгалт, сургуулийн жагсаалт шууд хамаарна.',
+      'Засгийн газрын болон сургуулийн тэтгэлгүүдийн шаардлага, хугацаа өөр өөр байдаг тул нэг жилийн өмнөөс төлөвлөх нь зүйтэй.',
+      'ARC Education Японд суралцах ганцаарчилсан зөвлөгөө өгдөг. Бүртгэлийн холбоосыг бүртгэлийн хуудаснаас авна уу.'
+    ] }
+];
+}
+blocks(body) {
+var L = { 'бүтэн': 'full', 'голд': 'center', 'зүүн': 'left', 'баруун': 'right', full: 'full', center: 'center', left: 'left', right: 'right' };
+return (body || []).map(function (p) {
+  p = String(p || '').trim(); var m;
+  if ((m = p.match(/^\[\s*зураг\s*:?\s*([^|\]]+?)\s*(?:\|\s*([^|\]]*?)\s*)?(?:\|\s*([^\]]*?)\s*)?\]$/i))) {
+    var src = m[1], d = src.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || src.match(/[?&]id=([\w-]+)/);
+    if (d && /google\.com/.test(src)) src = 'https://lh3.googleusercontent.com/d/' + d[1] + '=w1600';
+    var lay = L[(m[2] || '').toLowerCase()] || 'full', cap = m[3] || '';
+    return { isImg: true, src: src, cap: cap, hasCap: !!cap, cls: 'rd-fig f-' + lay };
+  }
+  if (/^##\s+/.test(p)) return { isH: true, text: p.replace(/^##\s+/, '') };
+  if (/^>\s*/.test(p)) return { isQ: true, text: p.replace(/^>\s*/, '') };
+  return { isP: true, text: p };
+});
+}
+pageVals() {
+var self = this, s = this.state;
+var MON = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+function fd(d) { return (+d.slice(5, 7)) + '-р сарын ' + (+d.slice(8, 10)); }
+var all = this.articles().slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+var f = s.filter || 'all';
+var _nc = this.catList('news', [{ id: 'news', name: 'Мэдээ' }, { id: 'research', name: 'Судалгаа' }, { id: 'advice', name: 'Зөвлөгөө' }]);
+var catAll = _nc.map(function (c) { return c.name; }), cats = _nc.filter(function (c) { return c.show; }).map(function (c) { return c.name; });
+var ci = function (c) { var i = catAll.indexOf(c); return i < 0 ? 0 : i % 6; };
+var filters = [{ id: 'all', label: 'Бүгд' }].concat(cats.map(function (c) { return { id: c, label: c }; })).map(function (d) {
+  return { label: d.label, pressed: d.id === f ? 'true' : 'false', pick: function () { self.setState({ filter: d.id }); } };
+});
+function card(a) {
+  return { id: a.id, cat: a.cat, catCls: 'cat cat-' + ci(a.cat), date: fd(a.date), read: a.read + ' мин унших', img: a.img, imgStyle: 'object-position: ' + a.pos,
+    title: a.title, excerpt: a.excerpt, aria: a.title + ': унших', open: function () { self.setState({ open: a.id }); } };
+}
+var list = all.filter(function (a) { return f === 'all' || a.cat === f; }).map(card);
+var feat = list[0] || null, rest = list.slice(1);
+var cur = null, idx = -1;
+all.forEach(function (a, i) { if (a.id === s.open) { cur = a; idx = i; } });
+var nx = cur ? all[(idx + 1) % all.length] : null;
+return {
+  filters: filters, hasFeat: !!feat, feat: feat || {}, rest: rest, hasRest: rest.length > 0,
+  hasOpen: !!cur,
+  cur: cur ? { title: cur.title, cat: cur.cat, catCls: 'cat cat-' + ci(cur.cat), date: fd(cur.date), read: cur.read + ' мин унших', img: cur.img, imgStyle: 'object-position: ' + cur.pos, body: cur.body, blocks: this.blocks(cur.body) } : { body: [], blocks: [] },
+  nextTitle: nx ? nx.title : '', goNext: function () { if (nx) self.setState({ open: nx.id }); var m = document.querySelector('.reader'); if (m) m.scrollTop = 0; },
+  close: function () { self.setState({ open: null }); },
+  stop: function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); }
+};
+}
+
+renderVals() { var v = this.navVals('info'); var p = this.pageVals(); var a = this.a11yVals(); var q = this.payVals(); var L = this.langVals(); var k; for (k in q) v[k] = q[k]; for (k in L) v[k] = L[k]; for (k in p) v[k] = p[k]; for (k in a) v[k] = a[k]; return v; }
+}
+</script>
+</body>
+</html>

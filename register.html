@@ -41,6 +41,9 @@ input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--
 .opts{display:flex;flex-direction:column;gap:8px}
 .o{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px solid var(--line2);border-radius:14px;cursor:pointer;background:var(--bg)}
 .o input{position:absolute;opacity:0}
+.oth{margin-top:2px}
+.o input[type=checkbox]+.dot{border-radius:6px}
+.o.on input[type=checkbox]+.dot::after{border-radius:3px}
 .o .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center}
 .o .k{flex:1;font-weight:600}
 .o .v{font-weight:800}
@@ -138,11 +141,17 @@ function form(E) {
   h += '<div class="f"><label for="n">Овог, нэр</label><input type="text" id="n" autocomplete="name" required placeholder="Жишээ: Б.Солонго"></div>';
   h += '<div class="f"><label for="p">Утасны дугаар</label><input type="tel" id="p" inputmode="tel" autocomplete="tel" required placeholder="9911 2233"></div>';
   var online = /онлайн|zoom/i.test([E.time, E.note, E.title].join(' '));
-  if (online) h += '<div class="f"><label for="m">И-мэйл <span class="opt">(Zoom холбоос энэ хаягаар очно)</span></label><input type="email" id="m" autocomplete="email" placeholder="name@gmail.com" required></div>';
+  h += '<div class="f"><label for="m">И-мэйл' + (online ? ' <span class="opt">(Zoom холбоос энэ хаягаар очно)</span>' : '') + '</label><input type="email" id="m" autocomplete="email" placeholder="name@gmail.com" required></div>';
   if (prices.length > 1) {
     h += '<div class="f"><label>Сонголт</label><div class="opts" role="radiogroup">' + prices.map(function (p, i) { return '<label class="o' + (i ? '' : ' on') + '"><input type="radio" name="o" value="' + esc(p.k) + '"' + (i ? '' : ' checked') + '><span class="dot"></span><span class="k">' + esc(p.k) + '</span><span class="v">' + esc(p.v) + '</span></label>'; }).join('') + '</div></div>';
   }
-  qs.forEach(function (x, i) { h += '<div class="f"><label for="q' + i + '">' + esc(x) + '</label><input type="text" id="q' + i + '"></div>'; });
+  qs = qs.map(parseQ);
+  qs.forEach(function (x, i) {
+    h += '<div class="f" data-q="' + i + '"><label' + (x.type === 'text' ? ' for="q' + i + '"' : '') + '>' + esc(x.q) + (x.req ? '' : ' <span class="opt">(заавал биш)</span>') + (x.type === 'many' ? ' <span class="opt">· олныг сонгож болно</span>' : '') + '</label>';
+    if (x.type === 'text') h += '<input type="text" id="q' + i + '">';
+    else { var t = x.type === 'many' ? 'checkbox' : 'radio'; h += '<div class="opts">' + x.opts.map(function (o) { return '<label class="o"><input type="' + t + '" name="q' + i + '" value="' + esc(o) + '"><span class="dot"></span><span class="k">' + esc(o) + '</span></label>'; }).join('') + (x.other ? '<label class="o"><input type="' + t + '" name="q' + i + '" value="__other"><span class="dot"></span><span class="k">' + esc(x.other) + '</span></label><input type="text" class="oth hide" data-for="q' + i + '" placeholder="Бичнэ үү">' : '') + '</div>'; }
+    h += '</div>';
+  });
   h += '<div class="f"><label for="nt">Нэмэлт мэдээлэл <span class="opt">(заавал биш)</span></label><textarea id="nt" placeholder="Асуух зүйл, хүүхдийн нэр, анги г.м."></textarea></div>';
   h += '<div class="hp" aria-hidden="true"><input type="text" id="web" tabindex="-1" autocomplete="off"></div>';
   h += '<div class="err hide" id="er" role="alert"></div><button class="btn" type="submit" id="go"></button>';
@@ -152,16 +161,19 @@ function form(E) {
   function label() { var v = ((prices.filter(function (p) { return p.k === sel; })[0] || prices[0] || {}).v) || ''; return 'Бүртгүүлэх' + (v ? ' · ' + v : ''); }
   function upd() { $('go').textContent = label(); }
   upd();
-  [].forEach.call(document.querySelectorAll('.o input'), function (r) { r.addEventListener('change', function () { sel = r.value; [].forEach.call(document.querySelectorAll('.o'), function (o) { o.classList.toggle('on', o.querySelector('input') === r); }); upd(); }); });
+  [].forEach.call(document.querySelectorAll('.o input'), function (r) { r.addEventListener('change', function () { var g = r.closest('.opts'); [].forEach.call(g.querySelectorAll('.o'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); }); var ot = g.querySelector('.oth'); if (ot) ot.classList.toggle('hide', !g.querySelector('input[value="__other"]:checked')); if (r.name === 'o') { sel = r.value; upd(); } }); });
+  function ans(i, x) { if (x.type === 'text') return (($('q' + i) || {}).value || '').trim(); return [].map.call(document.querySelectorAll('input[name="q' + i + '"]:checked'), function (c) { if (c.value !== '__other') return c.value; var t = (document.querySelector('.oth[data-for="q' + i + '"]').value || '').trim(); return t ? x.other + ': ' + t : ''; }).filter(Boolean).join(', '); }
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = $('n').value.trim(), phone = $('p').value.trim(), er = $('er'), go = $('go');
     var em = $('m') ? $('m').value.trim() : '', needEm = !!$('m');
-    var bad = name.length < 2 ? 'Овог, нэрээ бичнэ үү.' : phone.replace(/\D/g, '').length < 8 ? 'Утасны дугаараа зөв бичнэ үү.' : (needEm && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) ? 'Zoom холбоос илгээх и-мэйл хаягаа бичнэ үү.' : '';
-    if (bad) { er.textContent = bad; er.classList.remove('hide'); (name.length < 2 ? $('n') : phone.replace(/\D/g, '').length < 8 ? $('p') : $('m')).focus(); return; }
+    var A = qs.map(function (x, i) { return { q: x.q, a: ans(i, x) }; }), miss = -1;
+    qs.forEach(function (x, i) { if (miss < 0 && x.req && !A[i].a) miss = i; });
+    var bad = name.length < 2 ? 'Овог, нэрээ бичнэ үү.' : phone.replace(/\D/g, '').length < 8 ? 'Утасны дугаараа зөв бичнэ үү.' : (needEm && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) ? 'И-мэйл хаягаа зөв бичнэ үү.' : miss >= 0 ? '"' + qs[miss].q + '" асуултад хариулна уу.' : '';
+    if (bad) { er.textContent = bad; er.classList.remove('hide'); var fo = name.length < 2 ? $('n') : phone.replace(/\D/g, '').length < 8 ? $('p') : bad.indexOf('И-мэйл') === 0 ? $('m') : document.querySelector('[data-q="' + miss + '"] input'); if (fo) fo.focus(); return; }
     er.classList.add('hide'); go.disabled = true; go.innerHTML = '<span class="spin"></span> Илгээж байна...';
     var body = { action: 'register', event: E.id, name: name, phone: phone, email: ($('m') || {}).value ? $('m').value.trim() : '', option: sel, note: $('nt').value.trim(), website: $('web').value,
-      extra: qs.map(function (x, i) { return { q: x, a: ($('q' + i) || {}).value || '' }; }) };
+      extra: A };
     if (!API) { er.textContent = 'Бүртгэлийн холболт тохируулагдаагүй байна.'; er.classList.remove('hide'); go.disabled = false; go.textContent = label(); return; }
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.ok) { done(E, body, j); return; }
@@ -169,6 +181,13 @@ function form(E) {
       er.textContent = m; er.classList.remove('hide'); go.disabled = false; go.textContent = label();
     }).catch(function () { er.textContent = 'Интернэт холболтоо шалгаад дахин оролдоно уу.'; er.classList.remove('hide'); go.disabled = false; go.textContent = label(); });
   });
+}
+function parseQ(l) {
+  l = String(l || '').trim(); var req = /^\*/.test(l); l = l.replace(/^\*\s*/, '');
+  var m = l.match(/^(.*?)\s*\[(нэг|олон)(?:\s*сонголт)?\]\s*:?\s*(.*)$/i);
+  if (!m) return { q: l, type: 'text', req: req, opts: [], other: '' };
+  var other = '', opts = m[3].split(/\s+\/\s+/).filter(Boolean).filter(function (o) { if (/(\.\.\.|…)$/.test(o)) { other = o.replace(/(\.\.\.|…)$/, '').trim() || 'Бусад'; return false; } return true; });
+  return { q: m[1], type: /^нэг/i.test(m[2]) ? 'one' : 'many', req: req, opts: opts, other: other };
 }
 function row(k, v, copy, big) { return '<div class="r"><span class="k">' + k + '</span><span class="v' + (big ? ' big' : '') + '">' + esc(v) + '</span>' + (copy ? '<button type="button" class="cp" data-v="' + esc(v) + '">Хуулах</button>' : '') + '</div>'; }
 function bankOf(E) { return (E.bank && E.bank.acc) ? E.bank : ((C.data || {}).bank && C.data.bank.acc ? C.data.bank : BANK); }

@@ -663,13 +663,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 .wins{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .win{--acc:var(--brand);--acc-soft:var(--brand-soft);appearance:none;width:100%;height:100%;padding:0;text-align:left;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:44% minmax(0,1fr);box-shadow:var(--elev);position:relative;transition:transform .2s,border-color .2s}
 .win:hover{transform:translateY(-3px);border-color:var(--brand-line)}
-.win-comp{--acc:#B7791F;--acc-soft:#FBEFD5}
+.win-comp{--acc:#8F5B0E;--acc-soft:#FBEFD5}
 .win-proj{--acc:#1C6E46;--acc-soft:#E1F0E6}
 .t-dark .win-comp{--acc:#E8C65A;--acc-soft:#3A3220}
 .t-dark .win-proj{--acc:#7FD3A3;--acc-soft:#1F3A2B}
 .win-photo{position:relative;display:block;min-height:250px;background:var(--acc-soft)}
 .win-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.win-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--acc);font-size:12px;font-weight:700;opacity:.75}
+.win-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--acc);font-size:13px;font-weight:700}
 .win-type{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:#2F2C38;font-size:12px;font-weight:700}
 .win-type svg{color:var(--acc)}
 .t-dark .win-type svg{color:#4A3A9C}
@@ -825,7 +825,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cols4>div:last-child{border-right:0;margin-right:0}
 .cols4 dd{margin:0;font-size:clamp(44px,5.4vw,72px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
 .cols4 dt{margin-top:10px;font-size:15px;color:var(--muted);line-height:1.4;max-width:18ch}
-.cols4-note{margin-top:16px;font-size:13px;color:var(--faint)}
+.cols4-note{margin-top:16px;font-size:13px;color:var(--muted)}
 .cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cols2>div:nth-child(2n){border-right:0;margin-right:0}
 .cols2>div:nth-child(n+3){border-top:1px solid var(--line-2);margin-top:18px}
@@ -1009,16 +1009,17 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
   html .ecards,html .ecards-past{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   html .ecards .ecard{position:relative;flex-direction:column}
   html .ecards .ecard-img{width:100%;align-self:auto}
-  html .ecards .ecard-date{display:flex;left:8px;top:8px;min-width:40px;padding:4px 6px}
-  html .ecards .ecard-date b{font-size:14px}html .ecards .ecard-date span{font-size:10px}
-  html .ecards .ecard-badge{position:static;align-self:flex-start;max-width:100%;margin-bottom:2px;font-size:11px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  html .ecards .ecard-date{display:flex;left:8px;top:8px;min-width:44px;padding:5px 7px}
+  html .ecards .ecard-date b{font-size:16px}html .ecards .ecard-date span{font-size:12px}
+  html .ecards .ecard-badge{position:static;align-self:flex-start;max-width:100%;margin-bottom:2px;font-size:12px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.15)}
   html .ecards .ecard-body{padding:10px 10px 12px;gap:4px}
-  html .ecards .ecard-tag{font-size:10.5px}
+  html .ecards .ecard-tag{font-size:12px}
   html .ecards .ecard-t{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  html .ecards .ecard-meta{font-size:12px;line-height:1.35}html .ecards .ecard-meta svg{display:none}
-  html .ecards .ecard-foot{padding-top:8px}html .ecards .ecard-more{display:none}html .ecards .ecard-price{font-size:14px}
+  html .ecards .ecard-meta{font-size:13.5px;line-height:1.4}html .ecards .ecard-meta svg{display:none}
+  html .ecards .ecard-foot{padding-top:8px}html .ecards .ecard-more{display:none}html .ecards .ecard-price{font-size:15px}
   html .ecards-past .ecard-img{width:100%}
 }
+@media (min-width:761px){.ftr ul{gap:4px}.ftr li a{display:inline-flex;align-items:center;min-height:30px}}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">
@@ -1103,7 +1104,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <div class="glass">
 <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
 <span class="glass-t"><span class="glass-dot" aria-hidden="true"></span><span>Дараагийн эвент:</span> <b>{{ nextTitle }}</b> <span class="glass-d">{{ nextDate }}</span></span>
-<a class="btn btn-dark" href="events.html">Бүртгүүлэх<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn btn-dark" href="{{ nextHref }}">Бүртгүүлэх<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </sc-if>
 <sc-if value="{{ noNext }}" hint-placeholder-val="{{ false }}">
 <span class="glass-t">Сурагч, эцэг эхэд зориулсан дөрвөн хөтөлбөр</span>
@@ -1272,7 +1273,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <div>
 <h2>Холбоо барих</h2>
 <ul>
-<li><a href="apply.html">Холбоо барих</a></li>
+<li><a href="apply.html">Холбоо барих хуудас</a></li>
 <li><a href="tel:+97699006033">9900-6033</a></li>
 <li class="muted">Эдү Парк төв, 2 давхар, 609 тоот</li>
 <li><a href="mailto:admin@arcedu.net">admin@arcedu.net</a></li>
@@ -1363,6 +1364,12 @@ return [
 }
 navVals(page) {
 var self = this, s = this.state, T0 = this.today();
+var _gk = function (h) { return (h || '').split('#')[0].split('/').pop().split('.')[0].toLowerCase(); };
+var _grpOf = {};
+this.navData().forEach(function (g) { (g.cols || []).forEach(function (c) { c.items.forEach(function (it) { var k = _gk(it.href); if (k && !_grpOf[k]) _grpOf[k] = g.id; }); }); });
+var _myF = '';
+try { _myF = (self.fileKey || (window.location.pathname.split('/').pop() || '').split('.')[0] || '').toLowerCase(); } catch (err) { _myF = ''; }
+if ((page === 'info' || page === 'programs') && _grpOf[_myF]) page = _grpOf[_myF];
 var nx = this.events().filter(function (e) { return e.start > T0; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
 var nav = this.navData().map(function (g) {
   var open = s.menu === g.id, cur = g.id === page;
@@ -1373,7 +1380,7 @@ var nav = this.navData().map(function (g) {
     panelClass: 'panel' + ((g.cols || []).length > 1 ? ' panel-wide' : '') + (open ? ' is-open' : ''),
     cols: (g.cols || []).map(function (c) {
       return { h: c.h, hasH: !!c.h, items: c.items.map(function (it) {
-        if (it.t === 'NEXT') { it = { t: nx ? nx.short : 'Эвент, хуанли', d: nx ? 'Дараагийн эвент · ' + (+nx.start.slice(5, 7)) + '/' + (+nx.start.slice(8, 10)) : '', href: it.href, icon: it.icon }; }
+        if (it.t === 'NEXT') { it = { t: nx ? nx.short : 'Эвент, хуанли', d: nx ? 'Дараагийн эвент · ' + (+nx.start.slice(5, 7)) + '-р сарын ' + (+nx.start.slice(8, 10)) : '', href: nx ? 'events.html#ev-' + encodeURIComponent(nx.id) : it.href, icon: it.icon }; }
         return { t: it.t, d: it.d, href: it.href, icon: it.icon, ext: !!it.ext, target: it.ext ? '_blank' : '_self', rel: it.ext ? 'noopener' : '' };
       }) };
     }),
@@ -1386,10 +1393,9 @@ var TB = [
   { k: 'info', t: 'Мэдээлэл', href: 'about.html', ic: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3' },
   { k: 'contact', t: 'Холбоо барих', href: 'apply.html', ic: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' }
 ];
-var SEC = {
-  programs: [],
-  info: [{ t: 'Бидний тухай', href: 'about.html', f: 'About' }, { t: 'Хөтөлбөрүүд', href: 'programs.html', f: 'Programs' }, { t: 'Нийтлэлүүд', href: 'news.html', f: 'News' }, { t: 'Амжилтууд', href: 'wins.html', f: 'Wins' }, { t: 'Зургийн цомог', href: 'gallery.html', f: 'Gallery' }]
-};
+var _ALL = [{ t: 'Хөтөлбөрүүд', href: 'programs.html', f: 'Programs' }, { t: 'Эвентүүд', href: 'events.html', f: 'Events' }, { t: 'Бидний тухай', href: 'about.html', f: 'About' }, { t: 'Нийтлэлүүд', href: 'news.html', f: 'News' }, { t: 'Амжилтууд', href: 'wins.html', f: 'Wins' }, { t: 'Зургийн цомог', href: 'gallery.html', f: 'Gallery' }];
+var SEC = { programs: [], info: [] };
+_ALL.forEach(function (x) { var g = _grpOf[x.f.toLowerCase()] || (x.f === 'Programs' || x.f === 'Events' ? 'programs' : 'info'); (SEC[g] = SEC[g] || []).push(x); });
 if (this.cms('nav')) {
   var _ng = this.navData(), _hrefs = [];
   _ng.forEach(function (g) { if (g.href) _hrefs.push(g.href); (g.cols || []).forEach(function (c) { c.items.forEach(function (it) { _hrefs.push(it.href || ''); }); }); });
@@ -1404,7 +1410,7 @@ try { file = (window.location.pathname.split('/').pop() || '').split('.')[0]; } 
 var secs = (SEC[page] || []).map(function (x) { return { t: x.t, href: x.href, current: x.f.toLowerCase() === (self.fileKey || file).toLowerCase() ? 'page' : 'false' }; });
 var tabs = TB.map(function (t) { return { t: t.t, href: t.href, ic: t.ic, current: t.k === page ? 'page' : 'false' }; });
 return {
-  nav: nav, tabs: tabs, secs: secs, hasSecs: secs.length > 0,
+  nav: nav, tabs: tabs, secs: secs, hasSecs: secs.length > 1,
   menuOpen: (s.menu !== null && s.menu !== undefined) || !!s.a11yOpen,
   mobileOpen: !!s.mobile, mobileClosed: !s.mobile,
   mobileExpanded: s.mobile ? 'true' : 'false',
@@ -1727,7 +1733,7 @@ return {
 'Best Parents Community бол ARC Education-ий эцэг эхийн сургалтад хамрагдсан эцэг эх, асран хамгаалагчдын хаалттай коммьюнити юм. Энд видео хичээл үзэж, сар бүрийн уулзалтад оролцож, зөвлөхүүдээс асуулт асууна.': 'Best Parents Community is a private community for parents and guardians who joined ARC Education\u2019s parent training. Members watch video lessons, join monthly meetups and ask our advisors questions.',
 'Гишүүнчлэлийн нөхцөл, төлбөрийн мэдээллийг ARC Education-д хандаж авна уу.': 'Contact ARC Education for membership terms and fees.', 'ARC Education-тэй холбогдох': 'Contact ARC Education', 'Сургалтууд': 'Courses', 'Сургалт': 'Courses', 'Эвент, хуанли': 'Events & calendar', 'Богино хугацааны сургалт, уулзалтууд': 'Short trainings and meetups',
 'Хөтөлбөрүүд': 'Programs', 'Эвентүүд': 'Events', 'Эвентүүд, хуанли': 'Events & calendar', 'Бүртгэл, холбоо барих': 'Register & contact',
-'Бидний тухай': 'About us', 'Нийтлэлүүд': 'Articles', 'Амжилтууд': 'Achievements', 'Зургийн цомог': 'Gallery', 'Холбоо барих': 'Contact',
+'Бидний тухай': 'About us', 'Нийтлэлүүд': 'Articles', 'Амжилтууд': 'Achievements', 'Зургийн цомог': 'Gallery', 'Холбоо барих': 'Contact', 'Холбоо барих хуудас': 'Contact page',
 'Ганцаарчилсан уулзалт': '1:1 consultation', 'Зөвлөхтэй уулзах цагаа авах': 'Book a time with an advisor',
 'Ментортой судалгаа, бодит төсөл': 'Mentored research, real projects', 'АНУ, Японы их сургуулийн элсэлтийн зөвлөгөө': 'Admissions advising for the US and Japan',
 'Англи хэл дээрх мэтгэлцээн ба бусад': 'English debate and more', 'Хүүхдээ эртнээс, системтэй бэлтгэх': 'Prepare your child early and systematically',
@@ -1791,7 +1797,7 @@ return {
 'Байгууллагууд захиалж болно: 4 цаг, 20-25 оролцогч, танхим эсвэл Zoom. Удирдах багш: Э.Сүндарь, Т.Энхнаран.': 'Organizations can book it: 4 hours, 20-25 participants, in person or on Zoom. Led by E.Sundari and T.Enkhnaran.',
 'Эцэг эхийн эвентүүд': 'Events for parents', 'Байгууллагаар захиалах': 'Book for an organization', 'Эцэг эхийн сургалтад оролцогчид': 'Parent training participants',
 // events
-'Сурагч, эцэг эх, багш нарт зориулсан сургалт, уулзалтууд. Эвент дээр дарж дэлгэрэнгүй мэдээлэл, бүртгэлийн холбоосыг харна уу.': 'Trainings and meetups for students, parents and teachers. Tap an event for details and the registration link.',
+'Сурагч, эцэг эх, багш нарт зориулсан сургалт, уулзалтууд. Эвентээ сонгоод эндээс шууд бүртгүүлээрэй.': 'Trainings and meetups for students, parents and teachers. Pick an event and register right here.',
 'Хуанли': 'Calendar', 'Хэнд зориулсан эвентийг харуулах': 'Show events for', 'Бүгд': 'All', 'Сурагчдад': 'Students', 'Эцэг эхэд': 'Parents', 'Багш нарт': 'Teachers', 'Магистрт': 'Grad school',
 'Энэ ангилалд удахгүй болох эвент алга. Өөр ангилал сонгоно уу.': 'No upcoming events in this category. Try another one.', 'Энэ сард удахгүй болох эвент алга. Шинэ хуваарь удахгүй нэмэгдэнэ.': 'No upcoming events this month. New dates are coming soon.',
 'Дууссан': 'Ended', 'Маргааш': 'Tomorrow', 'Өнөөдөр': 'Today', 'Явагдаж байна': 'Happening now', 'Гишүүдэд': 'Members',
@@ -1936,8 +1942,8 @@ return [
   [/^(.+) · (Зарлал|Хичээл|Асуулт)$/, function (m, a, b) { return T(a) + ' · ' + T(b); }],
   [/^(\d+) мин унших$/, function (m, n) { return n + ' min read'; }],
   [/^([\d,]+₮)-аас$/, function (m, p) { return 'from ' + p; }],
-  [/^Дараагийн эвент · (\d+)\/(\d+)$/, function (m, a, b) { return 'Next event · ' + MO[+a] + ' ' + b; }],
-  [/^Дараагийн эвент: (\d+)\/(\d+) · (.+)$/, function (m, a, b, t) { return 'Next event: ' + MO[+a] + ' ' + b + ' · ' + T(t); }],
+  [/^Дараагийн эвент · (\d+)-р сарын (\d+)$/, function (m, a, b) { return 'Next event · ' + MO[+a] + ' ' + b; }],
+  [/^Дараагийн эвент: (\d+)-р сарын (\d+) · (.+)$/, function (m, a, b, t) { return 'Next event: ' + MO[+a] + ' ' + b + ' · ' + T(t); }],
   [new RegExp('^' + D + ' · Өнөөдөр$'), function (m, d) { return T(d) + ' · Today'; }],
   [/^(.+): (дэлгэрэнгүй|унших|бүрэн мэдээлэл|томоор үзэх|намтар үзэх|бүртгүүлэх \(шинэ цонхонд нээгдэнэ\))$/, function (m, a, k) {
     var K = { 'дэлгэрэнгүй': 'details', 'унших': 'read', 'бүрэн мэдээлэл': 'full details', 'томоор үзэх': 'view full size', 'намтар үзэх': 'view bio', 'бүртгүүлэх (шинэ цонхонд нээгдэнэ)': 'register (opens in a new window)' };
@@ -1981,7 +1987,7 @@ var paused = !!this.state.mqPaused;
 var _tm = this.cms('team');
 var crew = (_tm ? _tm.map(function (m) { return { name: m.name, photo: m.photo }; }) : [{ name: 'Э.Сүндарь', photo: 'images/2dedb9fabcc234f98cac00959b34669c.jpg' }, { name: 'Т.Энхнаран', photo: 'images/a98c8af944aeeae4ee117324ba92d4f6.jpg' }, { name: 'Э.Намуундарь', photo: 'images/4644a6490d8737afa9d30725dc967762.jpg' }, { name: 'М.Өүлэн', photo: 'images/5bb37860de05bbf82cfd1d072de72750.jpg' }, { name: 'М.Номин', photo: 'images/aa211ac7fb1ae048006b882af44c8756.jpg' }, { name: 'Ж.Анужин', photo: 'images/0cb81cb8db3b88a017aae09fe061b73c.jpg' }]).map(function (c) { return { name: c.name, photo: c.photo || 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#ECE6DA"/><circle cx="150" cy="120" r="52" fill="#D6CCBA"/><path d="M50 300c0-60 45-104 100-104s100 44 100 104z" fill="#D6CCBA"/></svg>') }; });
 return { crew: crew, up: up, hasUp: up.length > 0, noUp: up.length === 0,
-  hasNext: !!nx, noNext: !nx, nextTitle: nx ? nx.short : '', nextDate: nx ? (+nx.start.slice(5, 7)) + '/' + (+nx.start.slice(8, 10)) : '',
+  hasNext: !!nx, noNext: !nx, nextTitle: nx ? nx.short : '', nextDate: nx ? (+nx.start.slice(5, 7)) + '-р сарын ' + (+nx.start.slice(8, 10)) : '', nextHref: nx ? 'events.html#ev-' + encodeURIComponent(nx.id) : 'events.html',
   mq: mq, mqClass: 'mq-track' + (paused ? ' is-paused' : ''), mqRunning: !paused, mqStopped: paused, mqPressed: paused ? 'true' : 'false',
   mqLabel: paused ? 'Гүйдэг туузыг үргэлжлүүлэх' : 'Гүйдэг туузыг зогсоох',
   toggleMq: function () { self.setState({ mqPaused: !paused }); } };

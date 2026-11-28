@@ -156,9 +156,9 @@ function form(E) {
   var qs = E.questions || [];
   var h = '<form class="card fade" id="f" novalidate><div><h1>Бүртгүүлэх</h1></div><p class="sub">Нэр, утсаа үлдээгээрэй. Төлбөрийн мэдээлэл дараагийн алхамд гарна.</p>';
   h += '<div class="f"><label for="n">Овог, нэр</label><input type="text" id="n" autocomplete="name" required placeholder="Жишээ: Б.Солонго"></div>';
-  h += '<div class="f"><label for="p">Утасны дугаар</label><input type="tel" id="p" inputmode="tel" autocomplete="tel" required placeholder="9911 2233"></div>';
+  h += '<div class="f"><label for="p">Утасны дугаар</label><input type="tel" id="p" inputmode="tel" autocomplete="tel" required placeholder="Жишээ нь: 9911 2233"></div>';
   var online = /онлайн|zoom/i.test([E.time, E.note, E.title].join(' '));
-  h += '<div class="f"><label for="m">И-мэйл' + (online ? ' <span class="opt">(Zoom холбоос энэ хаягаар очно)</span>' : '') + '</label><input type="email" id="m" autocomplete="email" placeholder="name@gmail.com" required></div>';
+  h += '<div class="f"><label for="m">И-мэйл' + (online ? ' <span class="opt">(Zoom холбоос энэ хаягаар очно)</span>' : '') + '</label><input type="email" id="m" autocomplete="email" placeholder="Жишээ нь: name@gmail.com" required></div>';
   if (prices.length > 1) {
     h += '<div class="f"><label>Сонголт</label><div class="opts" role="radiogroup">' + prices.map(function (p, i) { return '<label class="o' + (i ? '' : ' on') + '"><input type="radio" name="o" value="' + esc(p.k) + '"' + (i ? '' : ' checked') + '><span class="dot"></span><span class="k">' + esc(p.k) + '</span><span class="v">' + esc(p.v) + '</span></label>'; }).join('') + '</div></div>';
   }

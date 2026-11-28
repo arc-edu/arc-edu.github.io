@@ -33,9 +33,23 @@
 @view-transition{navigation:auto}
 html{background:#F2EDE4;color-scheme:light dark}
 @media (prefers-color-scheme:dark){html{background:#1B1920}}
+::view-transition-group(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-fill-mode:both}
+::view-transition-old(root){animation:arcOut .16s ease both}
+::view-transition-new(root){animation:arcIn .32s cubic-bezier(.2,.75,.2,1) .08s both}
+::view-transition-group(arc-hdr),::view-transition-group(arc-tabbar),::view-transition-group(arc-sec){animation:none}
+::view-transition-old(arc-hdr),::view-transition-old(arc-tabbar),::view-transition-old(arc-sec){display:none}
+::view-transition-new(arc-hdr),::view-transition-new(arc-tabbar),::view-transition-new(arc-sec){animation:none}
+html[data-vtlate]::view-transition-old(arc-hdr),html[data-vtlate]::view-transition-old(arc-tabbar),html[data-vtlate]::view-transition-old(arc-sec){display:block;animation:arcOut .2s ease .12s both}
+html[data-vtlate]::view-transition-new(root){animation:arcFadeIn .26s ease both}
+@keyframes arcOut{to{opacity:0}}
+@keyframes arcIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes arcFadeIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 <script>(function(){var O=['index','events','programs','about','news','wins','gallery','community','apply'];function ix(u){var n=String(u||'').split('#')[0].split('?')[0].split('/').pop().toLowerCase().replace(/\.dc\.html$|\.html$/,'');if(!n||n==='main')n='index';var i=O.indexOf(n);return i<0?50:i;}window.__arcVTnav=true;
 addEventListener('pageswap',function(){try{sessionStorage.setItem('arc-vt-from',String(ix(location.href)))}catch(x){}});
+addEventListener('pagereveal',function(e){var vt=e.viewTransition;if(!vt)return;var d=document.documentElement;var ok=function(){return !!document.querySelector('.hdr,.bp-top')};if(ok()||!/(^|\/)([a-z]+\.html)?$/.test(location.pathname)||/register|staff/.test(location.pathname))return;d.dataset.vtlate='1';var clr=function(){delete d.dataset.vtlate};vt.finished.then(clr,clr);vt.ready.then(function(){var an=document.getAnimations().filter(function(a){return a.effect&&a.effect.pseudoElement&&a.effect.pseudoElement.indexOf('::view-transition')===0});an.forEach(function(a){a.pause()});var gone=false,mo=null,go=function(){if(gone)return;gone=true;if(mo)mo.disconnect();requestAnimationFrame(function(){requestAnimationFrame(function(){an.forEach(function(a){try{a.play()}catch(x){}})})})};if(ok())return go();mo=new MutationObserver(function(){if(ok())go()});mo.observe(d,{childList:true,subtree:true});setTimeout(go,1800)},clr)});
 addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var f=null;try{f=sessionStorage.getItem('arc-vt-from')}catch(x){}var d=document.documentElement;d.dataset.vtdir=f!==null&&+f>ix(location.href)?'back':'fwd';var c=function(){delete d.dataset.vtdir};e.viewTransition.finished.then(c,c);});})();</script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/staff*"}},{"not":{"href_matches":"/register*"}}]},"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/staff*"}},{"not":{"href_matches":"/register*"}}]},"eagerness":"moderate"}]}</script>
 <script>(function(){var d=document.documentElement;if(!('onpagereveal' in window))d.classList.add('no-vt');
@@ -964,12 +978,14 @@ html[data-vt=chip] .ppick{view-transition-name:arc-pp}
 ::view-transition-old(arc-hdr),::view-transition-old(arc-tabbar),::view-transition-old(arc-chips),::view-transition-old(arc-ph),::view-transition-old(arc-sec),::view-transition-old(arc-bpt),::view-transition-old(arc-pp){display:none}
 ::view-transition-new(arc-hdr),::view-transition-new(arc-tabbar),::view-transition-new(arc-chips),::view-transition-new(arc-ph),::view-transition-new(arc-sec),::view-transition-new(arc-bpt),::view-transition-new(arc-pp){animation:none}
 ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-fill-mode:both}
-::view-transition-group(root){animation-duration:.15s}
-::view-transition-old(root){animation:none}
-::view-transition-new(root){animation:arcFade .15s ease-out both}
-html[data-vt=chip]::view-transition-old(root){animation:arcFade .14s ease-out reverse both}
-html[data-vt=chip]::view-transition-new(root){animation:arcFade .2s ease-out both}
+::view-transition-group(root){animation:none}
+::view-transition-old(root){animation:arcOut .16s ease both}
+::view-transition-new(root){animation:arcIn .32s cubic-bezier(.2,.75,.2,1) .08s both}
+html[data-vt=chip]::view-transition-old(root){animation:arcOut .12s ease both}
+html[data-vt=chip]::view-transition-new(root){animation:arcIn .28s cubic-bezier(.2,.75,.2,1) .06s both}
 @keyframes arcFade{from{opacity:0}}
+@keyframes arcOut{to{opacity:0}}
+@keyframes arcIn{from{opacity:0;transform:translateY(12px)}}
 @keyframes arcOutL{to{opacity:0;transform:translateX(calc(var(--vtx) * -1))}}
 @keyframes arcInR{from{opacity:0;transform:translateX(var(--vtx))}}
 @keyframes arcOutR{to{opacity:0;transform:translateX(var(--vtx))}}
@@ -987,6 +1003,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
   .chips{scroll-snap-type:x proximity;scroll-padding-inline:16px}.chips .chip{scroll-snap-align:start}
 }
 @media (min-width:761px){.ftr ul{gap:4px}.ftr li a{display:inline-flex;align-items:center;min-height:30px}}
+.tabbar{-webkit-backdrop-filter:none;backdrop-filter:none}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">

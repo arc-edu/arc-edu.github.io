@@ -1,7 +1,7 @@
 /* ARC edu: reads site content from the staff Google Sheet. If the sheet can't be read, the site keeps its built-in content. */
 (function () {
   var SHEET_ID = window.ARC_SHEET_ID || '10hpiBR2KcKB9ZFnhtqNGhf2bFK7iEY6U8dlHyKzVsdY';
-  var TTL = 60 * 1000, WAIT = 3000, KEY = 'arc-cms-v1';
+  var TTL = 5 * 60 * 1000, WAIT = 3000, KEY = 'arc-cms-v1';
   var TABS = ['Цэс', 'Эвент', 'Нийтлэл', 'Амжилт', 'Баг', 'Зургийн цомог', 'Нүүр тууз', 'Хөтөлбөр', 'BP курс', 'BP хичээл', 'BP нийтлэл', 'Текст', 'Зураг солих', 'Тохиргоо', 'Ангилал'];
   var ICON = {
     research: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',

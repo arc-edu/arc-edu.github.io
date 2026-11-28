@@ -787,7 +787,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .t-dark .btn-dark{background:#F9D35A;color:#1B1920;border-color:#F9D35A}
 .mq{position:relative;margin-top:56px;padding-bottom:40px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .mq-track{display:flex;gap:16px;width:max-content;animation:mq 55s linear infinite}
-.mq:hover .mq-track,.mq:focus-within .mq-track,.mq-track.is-paused{animation-play-state:paused}
+.mq-track{will-change:transform;backface-visibility:hidden}.mq-track.is-paused{animation-play-state:paused}@media (hover:hover) and (pointer:fine){.mq:hover .mq-track,.mq:focus-visible .mq-track,.mq:has(:focus-visible) .mq-track{animation-play-state:paused}}
 @keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
 .mq-item{flex:none;height:220px;border-radius:24px;overflow:hidden}
 .mq-img img{height:100%;width:300px;object-fit:cover}

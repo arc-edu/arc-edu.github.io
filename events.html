@@ -989,6 +989,9 @@ html.arc-tall .modal{max-height:var(--evm-h,760px)}
   .modal.evm .evm-poster img{object-fit:contain}
 }
 @media (max-width:760px){.modal.evm{max-width:none;height:90vh;height:90dvh}}
+/* Posters are always 4:5: the image keeps its shape, the column behind it fills the card height */
+.ecards .ecard-img{min-height:0!important;aspect-ratio:auto;align-self:stretch;background:var(--soft)}
+.ecards .ecard-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 /* Phone polish */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -997,6 +1000,21 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
   .more{min-height:44px}
   .ftr li a{display:inline-flex;align-items:center;min-height:40px}
   .chips{scroll-snap-type:x proximity;scroll-padding-inline:16px}.chips .chip{scroll-snap-align:start}
+}
+/* Phone: event cards become a 2-up grid with the full 4:5 poster on top */
+@media (max-width:600px){
+  html .ecards,html .ecards-past{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  html .ecards .ecard{position:relative;flex-direction:column}
+  html .ecards .ecard-img{width:100%;align-self:auto}
+  html .ecards .ecard-date{display:flex;left:8px;top:8px;min-width:40px;padding:4px 6px}
+  html .ecards .ecard-date b{font-size:14px}html .ecards .ecard-date span{font-size:10px}
+  html .ecards .ecard-badge{position:static;align-self:flex-start;max-width:100%;margin-bottom:2px;font-size:11px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  html .ecards .ecard-body{padding:10px 10px 12px;gap:4px}
+  html .ecards .ecard-tag{font-size:10.5px}
+  html .ecards .ecard-t{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  html .ecards .ecard-meta{font-size:12px;line-height:1.35}html .ecards .ecard-meta svg{display:none}
+  html .ecards .ecard-foot{padding-top:8px}html .ecards .ecard-more{display:none}html .ecards .ecard-price{font-size:14px}
+  html .ecards-past .ecard-img{width:100%}
 }
 </style>
 </helmet>
@@ -1584,6 +1602,8 @@ window.addEventListener('touchstart', this._ts, { passive: true });
 window.addEventListener('touchend', this._te, { passive: true });
 this._hc = function () { if (self.onHash) self.onHash(window.location.hash); };
 window.addEventListener('hashchange', this._hc);
+if (!this.onHash) this.onHash = function (h) { var m = /^#ev-(.+)$/.exec(h || ''); if (m) self.setState({ open: decodeURIComponent(m[1]) }); };
+this.onHash(window.location.hash);
 this._nav = function (e) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;

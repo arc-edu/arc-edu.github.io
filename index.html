@@ -966,6 +966,20 @@ html[data-vt=chip]::view-transition-new(root){animation:arcFade .2s ease-out bot
 .site{animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media (max-width:860px){.bp-lv{order:-1}}
+/* Home: upcoming events as horizontal poster cards, two per row */
+.home-ec{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.home-ec .ecard{flex-direction:row;align-items:stretch;text-decoration:none}
+.home-ec .ecard-img{flex:none;width:190px;aspect-ratio:auto;min-height:238px}
+.home-ec .ecard-date{left:10px;top:10px;min-width:50px;padding:6px 8px}
+.home-ec .ecard-date b{font-size:17px}
+.home-ec .ecard-badge{position:static;align-self:flex-start;box-shadow:none}
+.home-ec .ecard-body{padding:18px 20px;gap:7px;min-width:0}
+.home-ec .ecard-t{font-size:18px}
+@media (max-width:900px){.home-ec{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.home-ec .ecard-img{width:118px;min-height:170px}.home-ec .ecard-body{padding:14px 14px 14px 16px}.home-ec .ecard-t{font-size:16px}.home-ec .ecard-meta{font-size:13px}.home-ec .ecard-date{display:none}}
+/* Posters are always 4:5: the image keeps its shape, the column behind it fills the card height */
+.ecards .ecard-img{min-height:0!important;aspect-ratio:auto;align-self:stretch;background:var(--soft)}
+.ecards .ecard-img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 /* Phone polish */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -974,6 +988,21 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
   .more{min-height:44px}
   .ftr li a{display:inline-flex;align-items:center;min-height:40px}
   .chips{scroll-snap-type:x proximity;scroll-padding-inline:16px}.chips .chip{scroll-snap-align:start}
+}
+/* Phone: event cards become a 2-up grid with the full 4:5 poster on top */
+@media (max-width:600px){
+  html .ecards,html .ecards-past{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  html .ecards .ecard{position:relative;flex-direction:column}
+  html .ecards .ecard-img{width:100%;align-self:auto}
+  html .ecards .ecard-date{display:flex;left:8px;top:8px;min-width:40px;padding:4px 6px}
+  html .ecards .ecard-date b{font-size:14px}html .ecards .ecard-date span{font-size:10px}
+  html .ecards .ecard-badge{position:static;align-self:flex-start;max-width:100%;margin-bottom:2px;font-size:11px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  html .ecards .ecard-body{padding:10px 10px 12px;gap:4px}
+  html .ecards .ecard-tag{font-size:10.5px}
+  html .ecards .ecard-t{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  html .ecards .ecard-meta{font-size:12px;line-height:1.35}html .ecards .ecard-meta svg{display:none}
+  html .ecards .ecard-foot{padding-top:8px}html .ecards .ecard-more{display:none}html .ecards .ecard-price{font-size:14px}
+  html .ecards-past .ecard-img{width:100%}
 }
 </style>
 </helmet>
@@ -1103,19 +1132,21 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <a class="more" href="events.html">Бүх эвентийг харах<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
 <sc-if value="{{ hasUp }}" hint-placeholder-val="{{ true }}">
-<ul class="evlist">
-<sc-for list="{{ up }}" as="e" hint-placeholder-count="3">
-<li class="ev">
-<div class="ev-date" aria-hidden="true"><b>{{ e.day }}</b><span>{{ e.mon }}</span></div>
-<div class="ev-main">
-<div class="row" style="gap: 8px"><span class="{{ e.badgeClass }}">{{ e.badge }}</span><span class="badge">{{ e.aud }}</span></div>
-<h3 class="ev-title">{{ e.title }}</h3>
-<p class="ev-meta">{{ e.whenFull }}</p>
-</div>
-<div class="ev-side">
-<span class="ev-price">{{ e.price }}</span>
-<a class="btn btn-ghost btn-sm" href="events.html" aria-label="{{ e.aria }}">Дэлгэрэнгүй</a>
-</div>
+<ul class="ecards home-ec">
+<sc-for list="{{ up }}" as="e" hint-placeholder-count="4">
+<li>
+<a class="ecard" href="{{ e.href }}" aria-label="{{ e.aria }}">
+<span class="ecard-img"><img src="{{ e.poster }}" alt="" loading="lazy">
+<span class="ecard-date" aria-hidden="true"><b>{{ e.day }}</b><span>{{ e.mon }}</span></span>
+</span>
+<span class="ecard-body">
+<span class="{{ e.badgeClass }} ecard-badge">{{ e.badge }}</span>
+<span class="ecard-tag">{{ e.aud }}</span>
+<span class="ecard-t">{{ e.title }}</span>
+<span class="ecard-meta"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{ e.whenFull }}</span>
+<span class="ecard-foot"><span class="ecard-price">{{ e.price }}</span><span class="ecard-more">Дэлгэрэнгүй<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+</span>
+</a>
 </li>
 </sc-for>
 </ul>
@@ -1908,9 +1939,9 @@ return [
 
 pageVals() {
 var self = this, T = this.today();
-var up = this.events().filter(function (e) { return e.end >= T; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }).slice(0, 3).map(function (e) {
+var up = this.events().filter(function (e) { return e.end >= T; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }).slice(0, 4).map(function (e) {
   var i = self.evInfo(e, T);
-  return { title: e.title, day: i.day, mon: i.mon, whenFull: i.whenFull, badge: i.badge, badgeClass: i.badgeClass, aud: i.aud, price: i.price, aria: e.title + ': дэлгэрэнгүй' };
+  return { title: e.title, day: i.day, mon: i.mon, whenFull: i.whenFull, badge: i.badge, badgeClass: i.badgeClass, aud: i.aud, price: i.price, aria: e.title + ': дэлгэрэнгүй', poster: e.poster || '', href: 'events.html#ev-' + encodeURIComponent(e.id) };
 });
 var nx = this.events().filter(function (e) { return e.start > T && e.reg === 'open'; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
 var M = [

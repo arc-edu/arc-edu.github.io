@@ -1133,7 +1133,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 </div>
 <sc-if value="{{ hasUp }}" hint-placeholder-val="{{ true }}">
 <ul class="ecards home-ec">
-<sc-for list="{{ up }}" as="e" hint-placeholder-count="4">
+<sc-for list="{{ up }}" as="e" hint-placeholder-count="2">
 <li>
 <a class="ecard" href="{{ e.href }}" aria-label="{{ e.aria }}">
 <span class="ecard-img"><img src="{{ e.poster }}" alt="" loading="lazy">
@@ -1939,7 +1939,7 @@ return [
 
 pageVals() {
 var self = this, T = this.today();
-var up = this.events().filter(function (e) { return e.end >= T; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }).slice(0, 4).map(function (e) {
+var up = this.events().filter(function (e) { return e.end >= T; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }).slice(0, 2).map(function (e) {
   var i = self.evInfo(e, T);
   return { title: e.title, day: i.day, mon: i.mon, whenFull: i.whenFull, badge: i.badge, badgeClass: i.badgeClass, aud: i.aud, price: i.price, aria: e.title + ': дэлгэрэнгүй', poster: e.poster || '', href: 'events.html#ev-' + encodeURIComponent(e.id) };
 });

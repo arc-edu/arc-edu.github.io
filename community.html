@@ -1361,6 +1361,7 @@ return {
   day: multi && am === bm ? ad + '-' + bd : (multi ? ad + '-' + bd : '' + ad),
   mon: am === bm ? am + '-р сар' : am + '-' + bm + '-р сар',
   dshort: DS[this.dow(e.start)] + (multi ? '-' + DS[this.dow(e.end)] : ''),
+  dpill: (function () { var f = function (s) { s = String(s || ''); return s.slice(5, 7) + '/' + s.slice(8, 10); }; return e.end && e.end !== e.start ? f(e.start) + '-' + f(e.end) : f(e.start); })(),
   status: st, badge: label, badgeClass: 'badge ' + cls, isPast: st === 'past',
   aud: AUD[e.aud], price: price,
   canReg: st !== 'past' && e.reg === 'open' && !!e.link

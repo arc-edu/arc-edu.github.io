@@ -1040,6 +1040,8 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 .subd-cta{position:sticky;top:96px}
 .sc-card{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
 .pick-one{display:none}
+.ses{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ses li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.ses b{display:block;font-size:15.5px}.ses small{font-size:13.5px;color:var(--muted)}
+.ses-st{flex:none;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}.ses-st.s-open{background:var(--ok-soft,#E3F4EA);color:var(--ok,#1F7A4D)}.ses-st.s-full{background:#FDE7E7;color:#B42318}.ses-st.s-soon{background:var(--soft);color:var(--ink)}
 .sc-soon{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2,#6b5f52)}
 .sc-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sc-when{font-size:13.5px;font-weight:700;color:var(--muted)}
@@ -1244,6 +1246,14 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <div class="sf"><dt><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.ic }}"></path></svg>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>
 </sc-for>
 </dl>
+<sc-if value="{{ sd.hasSessions }}" hint-placeholder-val="{{ false }}">
+<div class="stack-s">
+<h4 class="h3">Ангиуд</h4>
+<ul class="ses">
+<sc-for list="{{ sd.sessions }}" as="q" hint-placeholder-count="2"><li><div><b>{{ q.when }}</b><small>{{ q.place }} {{ q.time }}</small></div><span class="{{ q.cls }}">{{ q.st }}</span></li></sc-for>
+</ul>
+</div>
+</sc-if>
 <sc-if value="{{ sd.hasPoints }}" hint-placeholder-val="{{ true }}">
 <div class="stack-s">
 <h4 class="h3">Сургалтаас юу авах вэ?</h4>
@@ -2424,8 +2434,12 @@ var MON = function (d) { return (+d.slice(5, 7)) + '-р сарын ' + (+d.slice
 function range(e) { if (!e) return ''; if (e.start === e.end) return MON(e.start); if (e.start.slice(0, 7) === e.end.slice(0, 7)) return MON(e.start) + '-' + (+e.end.slice(8, 10)); return MON(e.start) + ' - ' + MON(e.end); }
 var PHONE = '9900-6033';
 function plan(x) {
-  var ev = x.ev ? EV.filter(function (e) { return e.id === x.ev; })[0] : null, live = ev && ev.end >= T0;
+  var _ids = String(x.ev || '').split(/[\s,;]+/).filter(Boolean);
+  var _evs = EV.filter(function (e) { return _ids.indexOf(e.id) >= 0 && e.end >= T0; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  var ev = _evs.filter(function (e) { return e.reg === 'open'; })[0] || _evs[0] || null, live = !!ev;
+  var SL = { open: ['Бүртгэл нээлттэй', 's-open'], full: ['Суудал дүүрсэн', 's-full'], soon: ['Удахгүй', 's-soon'], phone: ['Утсаар', 's-soon'], closed: ['Хаагдсан', 's-full'] };
   var m = { mode: 'none', id: x.id, prices: x.prices || [], questions: x.questions || [], when: '', wait: false, href: '', bank: null, priceNote: x.priceNote || '', priceShort: x.priceShort || '' };
+  m.sessions = _evs.map(function (e) { var sl = SL[e.reg] || ['Удахгүй', 's-soon']; return { when: range(e) + (e.days ? ', ' + e.days : ''), time: /\d/.test(e.time || '') ? e.time : '', place: /zoom|онлайн/i.test([e.time, e.note].join(' ')) ? 'Онлайн' : 'Танхимаар', st: sl[0], cls: 'ses-st ' + sl[1], on: e === ev }; });
   if (live) {
     m.priceNote = ev.priceNote || ''; m.priceShort = ev.priceShort || '';
     m.when = range(ev) + (ev.days ? ', ' + ev.days : '');
@@ -2461,6 +2475,7 @@ if (sx) {
     badge: badge, badgeCls: 'badge ' + (m.wait ? 'b-wait' : (m.mode === 'reg' || m.mode === 'link' ? 'b-live' : 'b-past')), when: m.when, hasWhen: !!m.when,
     hasPrice: !!pr, priceK: pr ? pr.k : '', priceV: pr ? pr.v : '', isBtn: isBtn || m.mode === 'phone' ? isBtn : false, isLink: m.mode === 'link' || m.mode === 'phone', href: m.href, target: m.mode === 'link' ? '_blank' : '_self',
     isNone: m.mode === 'none' || m.mode === 'soon', noText: m.mode === 'soon' ? 'Бүртгэл удахгүй нээгдэнэ.' : 'Одоогоор бүртгэл хаалттай. Утсаар лавлана уу: ' + PHONE,
+    sessions: m.sessions || [], hasSessions: (m.sessions || []).length > 1,
     goLabel: goLabel, ctaNote: note, hasSoon: !!(pr && m.priceShort && !m.wait && !sx.payLater), priceSoon: m.priceShort,
     go: function (e) {
       var y = e && e.clientY;

@@ -244,6 +244,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.55}
   .scroll{padding:12px}
   .bar,.pv-bar{padding:10px 12px}
 }
+.evpick{display:grid;gap:6px;max-height:240px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px}.evpick-i{display:flex;gap:8px;align-items:center;font-size:14px}
 </style>
 </head>
 <body>
@@ -1205,8 +1206,16 @@ function rProgSub(body, t, r) {
   bar(r['Нэр'] || 'Сургалт', function () { go(t, P ? R.indexOf(P) : null); }, h('a', { class: 'btn sm', href: '/programs.html#' + encodeURIComponent(r['ID'] || ''), target: '_blank', rel: 'noopener' }, 'Сайт дээр харах'));
   var evIds = ['(холбоогүй)'].concat((rows('Эвент') || []).map(function (e) { return String(e['ID'] || '').trim(); }).filter(Boolean));
   if (!r['Эвент ID']) r['Эвент ID'] = '';
-  var evSel = h('select'); evIds.forEach(function (o) { var e = (rows('Эвент') || []).filter(function (x) { return String(x['ID'] || '').trim() === o; })[0]; evSel.appendChild(h('option', { value: o === '(холбоогүй)' ? '' : o, text: e ? (e['Нэр'] + ' · ' + (e['Эхлэх'] || '')) : o })); });
-  evSel.value = r['Эвент ID'] || ''; evSel.addEventListener('change', function () { r['Эвент ID'] = evSel.value; touch(t); });
+  var evSel = h('div', { class: 'evpick' });
+  (function () {
+    var cur = String(r['Эвент ID'] || '').split(/[\s,;]+/).filter(Boolean);
+    evIds.filter(function (o) { return o !== '(холбоогүй)'; }).forEach(function (o) {
+      var e = (rows('Эвент') || []).filter(function (x) { return String(x['ID'] || '').trim() === o; })[0];
+      var cb = h('input', { type: 'checkbox' }); cb.checked = cur.indexOf(o) >= 0;
+      cb.addEventListener('change', function () { var c = String(r['Эвент ID'] || '').split(/[\s,;]+/).filter(Boolean).filter(function (x) { return x !== o; }); if (cb.checked) c.push(o); r['Эвент ID'] = c.join(', '); touch(t); });
+      evSel.appendChild(h('label', { class: 'evpick-i' }, cb, h('span', { text: e ? (e['Нэр'] + ' · ' + (e['Эхлэх'] || '')) : o })));
+    });
+  })();
   var f = h('div', { class: 'form' },
     showSw(t, r),
     fld('Нэр', txt(t, r, 'Нэр', 'Жишээ: Японы их сургууль')),
@@ -1221,7 +1230,7 @@ function rProgSub(body, t, r) {
     fld('Сургалтаас юу авах вэ', listEd(t, r, 'Агуулга', 'Нэг давуу тал')),
     fld('Анхаарах зүйл', listEd(t, r, 'Шаардлага', 'Шаардлага, нөхцөл')),
     fld('Багш', txt(t, r, 'Багш', 'Нэр, товч танилцуулга')),
-    fld('Холбоотой эвент', evSel, 'Сонговол дараагийн ангийн огноо, үнэ, бүртгэл тэр эвентээс автоматаар авна. Эвент дуусмагц доорх бүртгэлийн төлөв хэрэглэгдэнэ.'),
+    fld('Холбоотой эвентүүд (анги)', evSel, 'Олныг сонгож болно. Сайт дээр "Ангиуд" жагсаалтаар огноо, төлөвтэй нь харагдана. Сонговол дараагийн ангийн огноо, үнэ, бүртгэл тэр эвентээс автоматаар авна. Эвент дуусмагц доорх бүртгэлийн төлөв хэрэглэгдэнэ.'),
     fld('Бүртгэл', sel(t, r, 'Бүртгэл', ['Нээлттэй', 'Хүлээлгийн жагсаалт', 'Утсаар', 'Хаагдсан']), 'Хүлээлгийн жагсаалт: дараагийн анги зарлагдахад мэдэгдэх хүмүүсийг бүртгэнэ, төлбөр авахгүй.'),
     fld('Зарлал', txt(t, r, 'Зарлал', 'Жишээ: 2-р сараас зарлагдана'), 'Хүлээлгийн жагсаалттай үед картан дээр "Хүлээлгийн жагсаалт"-ын оронд энэ бичиг гарна. Хоосон байж болно.'),
     fld('Төлбөр', sel(t, r, 'Төлбөр', ['Бүртгэлийн дараа', 'Гэрээгээр']), 'Гэрээгээр: бүртгүүлэгчид дансны мэдээлэл гаргахгүй, та холбогдож тохирно.'),

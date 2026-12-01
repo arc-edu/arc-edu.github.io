@@ -781,7 +781,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:760px){.stats{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr)) !important}.stat{padding:16px 10px 14px;border-radius:16px}.stat dd{font-size:30px}.stat dt{font-size:13px}}
 @media (max-width:760px){.stats[style*="repeat(3"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.stats[style*="repeat(3"] .stat dd{font-size:24px}.stats[style*="repeat(3"] .stat dt{font-size:12px}}
 .stats+.caption{margin-top:10px;text-align:right;font-size:12px;color:var(--muted)}
-@media (max-width:760px){.tabbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.tabbar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 
 /* Hero: pastel light, sticker headline, glass bar, moving strip */
 .hero{position:relative;overflow:hidden;padding:76px 0 0;background:linear-gradient(120deg,#ECE6FB 0%,#F6F1EA 48%,#FCE8CF 100%);isolation:isolate}
@@ -1004,6 +1004,78 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 }
 @media (min-width:761px){.ftr ul{gap:4px}.ftr li a{display:inline-flex;align-items:center;min-height:30px}}
 .tabbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Compact program switcher: the other programs stay small */
+.pick-wrap{padding-top:28px}
+.psw{display:flex;gap:8px;scroll-padding-inline:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px;margin:-2px}
+.psw::-webkit-scrollbar{display:none}
+.psw-b{appearance:none;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;scroll-snap-align:start;transition:border-color .15s,background .15s,color .15s}
+.psw-b:hover{border-color:var(--ink)}
+.psw-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none}
+.psw-b.is-on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.psw-b.is-on .psw-ic{background:rgba(255,255,255,.18);color:var(--on-brand)}
+.pg-wrap{gap:28px}
+.pg-head{max-width:760px}
+.ppick.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.ppick.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp-tag{position:absolute;left:12px;top:12px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pp-tag.t-open{background:var(--ok-soft,#E3F4EA);color:var(--ok,#1F7A4D)}
+.pp-tag.t-wait{background:var(--sun,#F9D35A);color:#2F2C38}
+/* Sub-program detail */
+.subd{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;outline:none;scroll-margin-top:84px;padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--surface);animation:fadeUp .3s ease}
+.subd-main{display:flex;flex-direction:column;gap:24px;min-width:0}
+.subd-h{font-size:clamp(24px,3vw,32px)}
+.subd-lead{font-size:16.5px;line-height:1.6}
+.subd-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.sf{padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.sf dt{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sf dt svg{color:var(--brand)}
+.sf dd{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.subd-checks li{font-size:15.5px;line-height:1.5}
+.subd-req{padding:14px 16px;border-radius:14px;background:var(--soft);border-left:4px solid var(--brand)}
+.subd-req h4{margin:0 0 6px;font-size:14px;font-weight:800}
+.subd-req ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14.5px;line-height:1.5}
+.subd-teacher{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.subd-teacher b{color:var(--ink)}
+.subd-cta{position:sticky;top:96px}
+.sc-card{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.sc-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sc-when{font-size:13.5px;font-weight:700;color:var(--muted)}
+.sc-price{margin:0;display:flex;flex-direction:column;gap:2px}
+.sc-price small{font-size:13px;color:var(--muted);font-weight:600}
+.sc-price b{font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.sc-go{width:100%;min-height:52px;justify-content:center;gap:8px;font-size:16px}
+.sc-none{margin:0;font-size:14.5px;font-weight:600}
+.sc-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.b-wait{background:var(--sun,#F9D35A);color:#2F2C38}
+@media (max-width:980px){.subd{grid-template-columns:minmax(0,1fr);gap:22px}.ppick.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .pick-wrap{padding-top:16px}
+  .psw{margin:0 -16px;padding:2px 16px;scroll-padding-inline:16px}
+  .site:has(.subd-cta) .to-top{display:none}
+  .psw-b{min-height:42px;font-size:14px;padding-right:14px}
+  .psw-ic{width:30px;height:30px}
+  .prog-sec{padding-top:24px}
+  .pg-wrap{gap:20px}
+  .ppick.n2,.ppick.n3,.ppick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ppick.n3 .pp:last-child:nth-child(odd){grid-column:1/-1}
+  .ppick.n3 .pp:last-child:nth-child(odd) .pp-img{aspect-ratio:21/9}
+  .pp-tag{left:8px;top:8px;font-size:10.5px;padding:2px 7px}
+  .subd{padding:18px 16px;border-radius:20px;margin:0 -4px}
+  .subd-facts{grid-template-columns:minmax(0,1fr)}
+  .sf{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 13px}
+  .sf dt{margin:0;flex:none}
+  .sf dd{text-align:right;font-size:14.5px}
+  .subd-cta{position:sticky;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));z-index:15;margin:0 -8px}
+  .sc-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:0 10px 30px rgba(30,20,10,.18);border-color:var(--line-2)}
+  .sc-top{order:0;flex:1 1 100%;gap:6px}
+  .sc-price{order:1;flex:1;min-width:0}
+  .sc-price b{font-size:19px}
+  .sc-price small{font-size:12px}
+  .sc-go,.sc-none{order:2;width:auto;flex:1.4;min-height:50px;padding:0 14px}
+  .sc-none{font-size:13.5px}
+  .sc-note{display:none}
+}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">
@@ -1090,17 +1162,9 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 </div>
 
 <div class="wrap pick-wrap">
-<p class="pick-label" id="pick-l">Сонирхсон хөтөлбөрөө сонгоно уу</p>
-<div class="ppick" role="tablist" aria-labelledby="pick-l">
+<div class="psw" role="tablist" aria-label="Хөтөлбөрүүд">
 <sc-for list="{{ progs }}" as="p" hint-placeholder-count="4">
-<button type="button" role="tab" id="{{ p.tabId }}" class="{{ p.cls }}" aria-selected="{{ p.sel }}" tabindex="{{ p.tab }}" aria-controls="prog-panel" onClick="{{ p.pick }}" onKeyDown="{{ pkey }}">
-<span class="pp-img"><img src="{{ p.img }}" alt=""></span>
-<span class="pp-body">
-<span class="pp-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.ic }}"></path></svg></span>
-<span class="pp-txt"><b>{{ p.t }}</b><span>{{ p.aud }}</span></span>
-</span>
-<span class="pp-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
-</button>
+<button type="button" role="tab" id="{{ p.tabId }}" class="{{ p.cls }}" aria-selected="{{ p.sel }}" tabindex="{{ p.tab }}" aria-controls="prog-panel" onClick="{{ p.pick }}" onKeyDown="{{ pkey }}"><span class="psw-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.ic }}"></path></svg></span><span class="psw-t">{{ p.t }}</span></button>
 </sc-for>
 </div>
 </div>
@@ -1146,62 +1210,70 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 </section>
 </sc-if>
 
-<sc-if value="{{ isPrep }}" hint-placeholder-val="{{ false }}">
-<section class="sec prog-sec" id="prep" aria-labelledby="prep-h">
-<div class="wrap split">
-<div class="stack">
-<p class="eyebrow">Сурагч, оюутнуудад</p>
-<h2 class="h2" id="prep-h">College Prep</h2>
-<p class="muted">АНУ болон Японд бакалавр, магистраар суралцах зорилготой хүмүүст элсэлтийн цогц зөвлөгөө, урт хугацааны ганцаарчилсан counseling үйлчилгээ.</p>
-<ul class="checks">
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Их сургуулийн элсэлтийн стратеги</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Эсээ, өргөдлийн бэлтгэл</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Японд суралцах боломж, элсэлтийн зөвлөгөө</li>
+<sc-if value="{{ hasSubs }}" hint-placeholder-val="{{ false }}">
+<section class="sec prog-sec" id="{{ curId }}" aria-labelledby="pg-h">
+<div class="wrap stack pg-wrap">
+<div class="stack-s pg-head">
+<p class="eyebrow">{{ curAud }}</p>
+<h2 class="h2" id="pg-h">{{ curT }}</h2>
+<p class="muted">{{ curDesc }}</p>
+</div>
+<div class="stack-s">
+<p class="pick-label" id="sub-l">Сургалтын төрлөө сонгоно уу</p>
+<div class="{{ subGrid }}" role="tablist" aria-labelledby="sub-l">
+<sc-for list="{{ subs }}" as="x" hint-placeholder-count="4">
+<button type="button" role="tab" id="{{ x.tabId }}" class="{{ x.cls }}" aria-selected="{{ x.sel }}" tabindex="{{ x.tab }}" aria-controls="sub-panel" onClick="{{ x.pick }}">
+<span class="pp-img"><img src="{{ x.img }}" alt="" loading="lazy"></span>
+<span class="pp-body"><span class="pp-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ x.ic }}"></path></svg></span><span class="pp-txt"><b>{{ x.t }}</b><span>{{ x.aud }}</span></span></span>
+<span class="{{ x.tagCls }}">{{ x.tag }}</span>
+<span class="pp-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div id="sub-panel" class="subd" role="tabpanel" aria-labelledby="{{ subBy }}" tabindex="-1">
+<div class="subd-main">
+<div class="stack-s">
+<h3 class="h2 subd-h">{{ sd.t }}</h3>
+<p class="muted subd-lead">{{ sd.desc }}</p>
+</div>
+<dl class="subd-facts">
+<sc-for list="{{ sd.facts }}" as="f" hint-placeholder-count="4">
+<div class="sf"><dt><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.ic }}"></path></svg>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>
+</sc-for>
+</dl>
+<sc-if value="{{ sd.hasPoints }}" hint-placeholder-val="{{ true }}">
+<div class="stack-s">
+<h4 class="h3">Сургалтаас юу авах вэ?</h4>
+<ul class="checks subd-checks">
+<sc-for list="{{ sd.points }}" as="pt" hint-placeholder-count="4"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{ pt }}</li></sc-for>
 </ul>
-<div class="row">
-<a class="btn btn-primary" href="https://forms.gle/8BCjsk6d5no1txeC8" target="_blank" rel="noopener">Японд сурах зөвлөгөө авах<span class="sr"> (шинэ цонхонд нээгдэнэ)</span></a>
-<a class="btn btn-ghost" href="https://forms.gle/xFEuccdg2pSCs7T1A" target="_blank" rel="noopener">Уулзалтын цаг авах<span class="sr"> (шинэ цонхонд нээгдэнэ)</span></a>
 </div>
-</div>
-<figure class="media r43"><img src="images/914dd2886d3625c1498e5d185c1e2060.jpg" alt="Их сургуулийн элсэлтийн лекц"></figure>
-</div>
-</section>
 </sc-if>
-
-<sc-if value="{{ isSkills }}" hint-placeholder-val="{{ false }}">
-<section class="sec prog-sec" id="skills" aria-labelledby="sk-h">
-<div class="wrap split">
-<div class="stack">
-<p class="eyebrow">Ахлах ангийн сурагчдад</p>
-<h2 class="h2" id="sk-h">Ур чадварын сургалт</h2>
-<p class="muted">Англи хэл дээрх мэтгэлцээн болон бусад ур чадварын хичээлээр сурагчдын их сургуульд амжилттай суралцах суурийг тавина.</p>
-<div class="row"><a class="btn btn-ghost" href="apply.html">Хуваарь асуух</a></div>
+<sc-if value="{{ sd.hasReq }}" hint-placeholder-val="{{ true }}">
+<div class="subd-req">
+<h4>Анхаарах зүйл</h4>
+<ul><sc-for list="{{ sd.req }}" as="rq" hint-placeholder-count="2"><li>{{ rq }}</li></sc-for></ul>
 </div>
-<figure class="media r43"><img src="images/90c0b63ad2ab7a8d2fafe62c61888939.jpg" alt="Ур чадварын хичээлд оролцсон сурагчид"></figure>
-</div>
-</section>
 </sc-if>
-
-<sc-if value="{{ isParents }}" hint-placeholder-val="{{ false }}">
-<section class="sec prog-sec" id="parents" aria-labelledby="pa-h">
-<div class="wrap split">
-<div class="stack">
-<p class="eyebrow">Эцэг эх, асран хамгаалагчид</p>
-<h2 class="h2" id="pa-h">Эцэг эхийн сургалт</h2>
-<p class="muted">Элсэлтийн бэлтгэл 11-12-р ангид биш, дунд ангиас эхэлдэг. Хүүхдээ эртнээс, системтэй бэлтгэвэл цаг хугацаа, санхүүгээ үр ашигтай зарцуулна.</p>
-<ul class="checks">
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Их сургуулийн элсэлт: боломж ба бодит байдал</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Ангиар хуваасан бэлтгэлийн замын зураг</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Санхүүжилт ба тэтгэлэг</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Практик: хүүхдэдээ зориулсан хувийн төлөвлөгөө</li>
-</ul>
-<p class="small muted">Байгууллагууд захиалж болно: 4 цаг, 20-25 оролцогч, танхим эсвэл Zoom. Удирдах багш: Э.Сүндарь, Т.Энхнаран.</p>
-<div class="row">
-<a class="btn btn-primary" href="events.html">Эцэг эхийн эвентүүд</a>
-<a class="btn btn-ghost" href="apply.html">Байгууллагаар захиалах</a>
+<sc-if value="{{ sd.hasTeacher }}" hint-placeholder-val="{{ false }}">
+<p class="subd-teacher"><b>Багш:</b> {{ sd.teacher }}</p>
+</sc-if>
 </div>
+<aside class="subd-cta" aria-label="Бүртгэл">
+<div class="sc-card">
+<div class="sc-top">
+<span class="{{ sd.badgeCls }}">{{ sd.badge }}</span>
+<sc-if value="{{ sd.hasWhen }}" hint-placeholder-val="{{ true }}"><span class="sc-when">{{ sd.when }}</span></sc-if>
 </div>
-<figure class="media r43"><img src="images/220c8fe276a018f7af5f7770334623b4.jpg" alt="Эцэг эхийн сургалтад оролцогчид"></figure>
+<sc-if value="{{ sd.hasPrice }}" hint-placeholder-val="{{ true }}"><p class="sc-price"><small>{{ sd.priceK }}</small><b>{{ sd.priceV }}</b></p></sc-if>
+<sc-if value="{{ sd.isBtn }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-primary sc-go" onClick="{{ sd.go }}">{{ sd.goLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></sc-if>
+<sc-if value="{{ sd.isLink }}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary sc-go" href="{{ sd.href }}" target="{{ sd.target }}" rel="noopener">{{ sd.goLabel }}</a></sc-if>
+<sc-if value="{{ sd.isNone }}" hint-placeholder-val="{{ false }}"><p class="sc-none">{{ sd.noText }}</p></sc-if>
+<p class="sc-note">{{ sd.ctaNote }}</p>
+</div>
+</aside>
+</div>
 </div>
 </section>
 </sc-if>
@@ -1233,10 +1305,9 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <h2>Мэдээлэл</h2>
 <ul>
 <li><a href="about.html">Бидний тухай</a></li>
-<li><a href="news.html">Нийтлэлүүд</a></li>
 <li><a href="wins.html">Амжилтууд</a></li>
+<li><a href="news.html">Нийтлэлүүд</a></li>
 <li><a href="gallery.html">Зургийн цомог</a></li>
-<li><a href="community.html">Best Parents Community</a></li>
 </ul>
 </nav>
 <div>
@@ -1308,26 +1379,23 @@ var I = {
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01'
 };
 return [
+  { id: 'about', label: 'Бидний тухай', href: 'about.html' },
   { id: 'programs', label: 'Сургалтууд', cols: [
+    { h: 'Хөтөлбөрүүд', items: [
+      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research },
+      { t: 'College Prep', d: 'АНУ, Японы их сургуулийн элсэлт, эрчимжүүлсэн сургалт', href: 'programs.html#prep', icon: I.cap },
+      { t: 'Ур чадварын сургалт', d: 'Илтгэл, мэтгэлцээн, эсээ бичих', href: 'programs.html#skills', icon: I.talk },
+      { t: 'Эцэг эхийн сургалт', d: '1-7, 8-9, 10-12-р ангийн хүүхэдтэй эцэг эхэд', href: 'programs.html#parents', icon: I.family }
+    ] },
     { h: 'Эвентүүд', items: [
-      { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal },
-      { t: 'NEXT', href: 'events.html', icon: I.clock }
+      { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal }
     ] }
   ] },
   { id: 'info', label: 'Мэдээлэл', cols: [{ h: '', items: [
-    { t: 'Бидний тухай', d: 'Эрхэм зорилго, манай баг', href: 'about.html', icon: I.info },
-    { t: 'Нийтлэлүүд', d: 'Мэдээ, судалгаа, элсэлтийн зөвлөгөө', href: 'news.html', icon: I.news },
     { t: 'Амжилтууд', d: 'Тэнцсэн, шалгарсан сурагчид', href: 'wins.html', icon: I.trophy },
+    { t: 'Нийтлэлүүд', d: 'Мэдээ, судалгаа, элсэлтийн зөвлөгөө', href: 'news.html', icon: I.news },
     { t: 'Зургийн цомог', d: 'Хичээл, судалгаа, төгсөлтийн мөчүүд', href: 'gallery.html', icon: I.photo }
-  ] },
-    { h: 'Хөтөлбөрүүд', items: [
-      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research },
-      { t: 'College Prep', d: 'АНУ, Японы их сургуулийн элсэлтийн зөвлөгөө', href: 'programs.html#prep', icon: I.cap },
-      { t: 'Ур чадварын сургалт', d: 'Англи хэл дээрх мэтгэлцээн ба бусад', href: 'programs.html#skills', icon: I.talk },
-      { t: 'Эцэг эхийн сургалт', d: 'Хүүхдээ эртнээс, системтэй бэлтгэх', href: 'programs.html#parents', icon: I.family }
-    ] }
-  ] },
-  { id: 'community', label: 'Best Parents', href: 'community.html' },
+  ] }] },
   { id: 'contact', label: 'Холбоо барих', href: 'apply.html' }
 ];
 }
@@ -1339,6 +1407,8 @@ this.navData().forEach(function (g) { (g.cols || []).forEach(function (c) { c.it
 var _myF = '';
 try { _myF = (self.fileKey || (window.location.pathname.split('/').pop() || '').split('.')[0] || '').toLowerCase(); } catch (err) { _myF = ''; }
 if ((page === 'info' || page === 'programs') && _grpOf[_myF]) page = _grpOf[_myF];
+var _topOf = {}; this.navData().forEach(function (g) { if (!g.cols && g.href) { var k = _gk(g.href); if (k) _topOf[k] = g.id; } });
+if ((page === 'info' || page === 'programs') && !_grpOf[_myF] && _topOf[_myF]) page = _topOf[_myF];
 var nx = this.events().filter(function (e) { return e.start > T0; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
 var nav = this.navData().map(function (g) {
   var open = s.menu === g.id, cur = g.id === page;
@@ -1358,13 +1428,14 @@ var nav = this.navData().map(function (g) {
 });
 var TB = [
   { k: '', t: 'Нүүр', href: 'index.html', ic: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
-  { k: 'programs', t: 'Сургалт', href: 'events.html', ic: 'M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8' },
-  { k: 'info', t: 'Мэдээлэл', href: 'about.html', ic: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3' },
+  { k: 'about', t: 'Бидний тухай', href: 'about.html', ic: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5' },
+  { k: 'programs', t: 'Сургалт', href: 'programs.html', ic: 'M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8' },
+  { k: 'info', t: 'Мэдээлэл', href: 'wins.html', ic: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3' },
   { k: 'contact', t: 'Холбоо барих', href: 'apply.html', ic: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' }
 ];
 var _ALL = [{ t: 'Хөтөлбөрүүд', href: 'programs.html', f: 'Programs' }, { t: 'Эвентүүд', href: 'events.html', f: 'Events' }, { t: 'Бидний тухай', href: 'about.html', f: 'About' }, { t: 'Нийтлэлүүд', href: 'news.html', f: 'News' }, { t: 'Амжилтууд', href: 'wins.html', f: 'Wins' }, { t: 'Зургийн цомог', href: 'gallery.html', f: 'Gallery' }];
 var SEC = { programs: [], info: [] };
-_ALL.forEach(function (x) { var g = _grpOf[x.f.toLowerCase()] || (x.f === 'Programs' || x.f === 'Events' ? 'programs' : 'info'); (SEC[g] = SEC[g] || []).push(x); });
+_ALL.forEach(function (x) { var fk = x.f.toLowerCase(); if (_topOf[fk] && !_grpOf[fk]) return; var g = _grpOf[fk] || (x.f === 'Programs' || x.f === 'Events' ? 'programs' : 'info'); (SEC[g] = SEC[g] || []).push(x); });
 if (this.cms('nav')) {
   var _ng = this.navData(), _hrefs = [];
   _ng.forEach(function (g) { if (g.href) _hrefs.push(g.href); (g.cols || []).forEach(function (c) { c.items.forEach(function (it) { _hrefs.push(it.href || ''); }); }); });
@@ -1374,6 +1445,7 @@ if (this.cms('nav')) {
   var _gid = _ng.map(function (g) { return g.id; });
   TB = TB.filter(function (t) { return !t.k || _gid.indexOf(t.k) >= 0; });
 }
+TB.forEach(function (t) { if (t.k !== 'info') return; var g = self.navData().filter(function (x) { return x.id === 'info'; })[0]; var it = g && g.cols && g.cols[0] && g.cols[0].items[0]; if (it && it.href) t.href = it.href; });
 var file = '';
 try { file = (window.location.pathname.split('/').pop() || '').split('.')[0]; } catch (err) { file = ''; }
 var secs = (SEC[page] || []).map(function (x) { return { t: x.t, href: x.href, current: x.f.toLowerCase() === (self.fileKey || file).toLowerCase() ? 'page' : 'false' }; });
@@ -1930,48 +2002,396 @@ return [
 initial() {
 var h = '';
 try { h = window.location.hash.slice(1); } catch (err) { h = ''; }
-return { prog: ['tr', 'prep', 'skills', 'parents'].indexOf(h) >= 0 ? h : 'tr' };
+var top = ['tr', 'prep', 'skills', 'parents'], p = h.split('-')[0], o = { prog: top.indexOf(p) >= 0 ? p : 'tr', subSel: {} };
+if (h.indexOf('-') > 0 && top.indexOf(p) >= 0) o.subSel[p] = h;
+return o;
 }
 onHash(h) {
-var k = (h || '').slice(1);
-if (['tr', 'prep', 'skills', 'parents'].indexOf(k) >= 0) {
-  this.setState({ prog: k, menu: null, mobile: false });
-  setTimeout(function () { var el = document.querySelector('.pick-wrap'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+var k = (h || '').slice(1), p = k.split('-')[0];
+if (['tr', 'prep', 'skills', 'parents'].indexOf(p) >= 0) {
+  var ss = Object.assign({}, this.state.subSel || {}); if (k !== p) ss[p] = k;
+  this.setState({ prog: p, subSel: ss, menu: null, mobile: false });
+  setTimeout(function () { var el = document.getElementById(k !== p ? 'sub-panel' : 'prog-panel') || document.querySelector('.pick-wrap'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
 }
 }
-pageVals() {
-var self = this, cur = this.state.prog || 'tr';
+progData() {
+var IC = {
+  research: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3', cap: 'M3 9l9-5 9 5-9 5-9-5zM7 11v5c3 2 7 2 10 0v-5', talk: 'M4 5h16v11H8l-4 4V5z',
+  family: 'M9 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 21v-2a6 6 0 0 1 12 0v2M17 11a2.5 2.5 0 1 0 0-5M21 21v-2a4 4 0 0 0-3-3.8',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', life: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
+  pen: 'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4', seed: 'M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 13c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5',
+  map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01'
+};
 var P = [
-  { id: 'tr', t: 'Teen Researcher', aud: 'Ахлах ангийн сурагчдад', img: 'images/5bacec50a887a57366f098fe3188748b.jpg', ic: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3' },
-  { id: 'prep', t: 'College Prep', aud: 'Элсэлтийн зөвлөгөө', img: 'images/914dd2886d3625c1498e5d185c1e2060.jpg', ic: 'M3 9l9-5 9 5-9 5-9-5zM7 11v5c3 2 7 2 10 0v-5' },
-  { id: 'skills', t: 'Ур чадварын сургалт', aud: 'Мэтгэлцээн ба бусад', img: 'images/90c0b63ad2ab7a8d2fafe62c61888939.jpg', ic: 'M4 5h16v11H8l-4 4V5z' },
-  { id: 'parents', t: 'Эцэг эхийн сургалт', aud: 'Эцэг эх, асран хамгаалагчид', img: 'images/220c8fe276a018f7af5f7770334623b4.jpg', ic: 'M9 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 21v-2a6 6 0 0 1 12 0v2M17 11a2.5 2.5 0 1 0 0-5M21 21v-2a4 4 0 0 0-3-3.8' }
+  { id: 'tr', t: 'Teen Researcher', aud: 'Ахлах ангийн сурагчдад', img: 'images/5bacec50a887a57366f098fe3188748b.jpg', ic: IC.research },
+  { id: 'prep', t: 'College Prep', aud: "Элсэлтийн зөвлөгөө", desc: "АНУ, Ази болон бусад орны их сургуульд элсэх зорилготой сурагчдад зориулсан элсэлтийн зөвлөгөө, эрчимжүүлсэн сургалтууд. Өөрт тохирох хэлбэрээ сонгоорой.", img: 'images/914dd2886d3625c1498e5d185c1e2060.jpg', ic: IC.cap },
+  { id: 'skills', t: 'Ур чадварын сургалт', aud: "Илтгэл, мэтгэлцээн, эсээ", desc: "Их сургуульд болон амьдралд хамгийн их хэрэгтэй ур чадвар болох англи хэл дээр илтгэх, мэтгэлцэх, эсээ бичих чадварыг танхимын сургалтаар хөгжүүлнэ.", img: 'images/90c0b63ad2ab7a8d2fafe62c61888939.jpg', ic: IC.talk },
+  { id: 'parents', t: 'Эцэг эхийн сургалт', aud: "Хүүхдийн ангиар", desc: "Их сургуулийн бэлтгэл 11-12-р ангид биш, дунд ангиас эхэлдэг. Хүүхдийнхээ ангид тохирсон сургалтаа сонгоорой. Онлайн (Zoom), нэг удаагийн сургалт.", img: 'images/220c8fe276a018f7af5f7770334623b4.jpg', ic: IC.family }
 ];
-var _cp = this.cms('programs'); if (_cp) P = P.map(function (p) { var o = _cp.filter(function (x) { return x.id === p.id; })[0]; if (!o) return p; var r = Object.assign({}, p); ['t', 'aud', 'img'].forEach(function (k) { if (o[k]) r[k] = o[k]; }); return r; });
-if (_cp) { var _ord = _cp.map(function (x) { return x.id; }); P = P.filter(function (p) { var o = _cp.filter(function (x) { return x.id === p.id; })[0]; return !o || o.show !== false; }).sort(function (a, b) { var ia = _ord.indexOf(a.id), ib = _ord.indexOf(b.id); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); if (P.length && !P.some(function (p) { return p.id === cur; })) cur = P[0].id; }
+var S = [{"id": "prep-us", "parent": "prep", "t": "АНУ болон бусад улсын их сургууль", "aud": "Ганцаарчилсан зөвлөгөө · 8 сар", "img": "images/914dd2886d3625c1498e5d185c1e2060.jpg", "ic": "globe", "desc": "АНУ болон бусад орны их сургуульд өргөдөл гаргах бүх үе шатыг зөвлөх багштайгаа хамт 8 сарын турш, ачааллаа зөв хуваарилан бэлтгэх ганцаарчилсан зөвлөх үйлчилгээ.", "who": "2027, 2028 онд төгсөх сурагчид", "dur": "8 сар", "sched": "Багадаа 15 удаагийн уулзалт (цахим эсвэл биечлэн)", "place": "Эдү Парк төв, онлайн", "prices": [{"k": "Үйлчилгээний төлбөр", "v": "5,500,000₮-6,500,000₮"}], "points": ["20 хүртэлх сургууль руу өргөдөл илгээхэд туслана", "Өргөдөл гаргах стратеги, сургууль сонголт", "Бүх сургууль, тэтгэлгийн эсээг бичих, хянах, сайжруулах", "11 сарын 1-нээс өмнө Early Decision өргөдөл гаргахад туслана", "9, 10 сард тэтгэлгүүдэд материал илгээхэд туслана", "Багшийн захиа, тодорхойлолтод чиглүүлэг өгнө", "Зуны 1.5-2 сард байгууллагад сайн дурын ажил хийхэд зуучилна", "CSS бөглөх чиглүүлэг, эцэг эхэд зориулсан цахим хичээл"], "req": ["Нэг жилд 20 хүртэлх сурагчтай ажиллана, намраас шинээр нэмж авахгүй", "Төлбөр нь хүүхэд бүрийн бэлтгэл, материалаас хамаарна. Эцэг эхийн сургалтад хамрагдсан бол 150,000₮ хасагдана"], "teacher": "", "ev": "", "reg": "open", "payLater": true, "questions": ["* Сургууль төгсөх он [нэг сонголт]: 2027 он / 2028 он", "* Төгсөх сургуулийн нэр", "* Хичээлээс гадуурх ажлын товч танилцуулга (спорт, урлаг, олимпиад, сайн дурын ажил) [урт]", "Өргөдөл гаргахаар төлөвлөж буй их сургуулиуд", "* Шалгалтын дүн ба төлөвлөгөө (IELTS, TOEFL, SAT, ACT)", "* Early Decision буюу 11 сарын 1 гэхэд өргөдөл гаргах уу? [нэг сонголт]: Тийм / Үгүй, зөвхөн Regular Decision / ED2-оор гаргана", "* АНУ-аас гадна өөр улс, тэтгэлэгт өргөдөл гаргах уу? [нэг сонголт]: Тийм / Үгүй", "* Эцэг эх, асран хамгаалагчийн утас", "* Эцэг эх, асран хамгаалагчийн и-мэйл"]},
+  {"id": "prep-jp", "parent": "prep", "t": "Японы их сургууль", "aud": "Англи хэлтэй хөтөлбөр · 3-5 сар", "img": "images/102e8c5c59cd988f6c69bf3c7dcb33d9.jpg", "ic": "cap", "desc": "Мэргэжил, академик зорилго, сонирхолд тулгуурлан Японы их сургуулийн англи хэл дээр суралцах 1-5 бакалаврын хөтөлбөрийг сонгож, элсэлтийн материал, шалгалтад бэлтгэх зөвлөх үйлчилгээ.", "who": "12-р анги, жилийн чөлөө (gap year) авсан сурагчид", "dur": "3-5 сар (бүрдүүлэх материалаас хамаарна)", "sched": "", "place": "Эдү Парк төв, онлайн", "prices": [{"k": "Зөвлөх үйлчилгээ", "v": "4,000,000₮"}], "points": ["Өөрт тохирох сургууль, хөтөлбөрөө хамт сонгоно", "1-5 их сургуулийн материалыг бүрэн бүрдүүлнэ", "Багшийн тодорхойлолтыг англи хэл дээр бэлтгэнэ", "Элсэлтийн эсээ бичнэ (нэг сургуульд 2-3 эсээ)", "Англи хэлний ярилцлагад бэлтгэнэ", "CV болон бусад материалаа зөв бэлтгэнэ"], "req": ["IELTS эсвэл TOEFL iBT оноотой байх", "Сургалтын гэрээ байгуулж ажиллана"], "teacher": "", "ev": "", "reg": "open", "payLater": true, "questions": ["* Нас, анги", "* Одоо сурч буй эсвэл төгссөн сургууль", "* IELTS, TOEFL оноо", "* Сонирхож буй сургуулиуд", "* Сонгосон мэргэжил, хөтөлбөр", "* Хичээлээс гадуурх ажлын товч танилцуулга (спорт, урлаг, олимпиад, сайн дурын ажил) [урт]", "* Эцэг эх, асран хамгаалагчийн утас", "* Эцэг эх, асран хамгаалагчийн и-мэйл"]},
+  {"id": "prep-express", "parent": "prep", "t": "College Prep: Express", "aud": "2 өдрийн эрчимжүүлсэн сургалт", "img": "images/6fd5d2e30080808fcd35baecd4781971.jpg", "ic": "bolt", "desc": "Гадаадын их сургуульд өргөдөл гаргах хүсэлтэй ч хаанаас эхлэхээ мэдэхгүй байгаа 10, 11-р ангийнханд өргөдөлд шаардлагатай бүх материалыг эртнээс бэлдэж сурах богино хугацааны сургалт.", "who": "10, 11-р ангийн сурагчид", "dur": "2 өдөр (Бямба, Ням)", "sched": "10:00-16:00", "place": "Эдү Парк төв", "prices": [{"k": "Төлбөр", "v": "290,000₮"}], "points": ["Гадаадын их сургуульд өргөдөл гаргах процесстой дэлгэрэнгүй танилцана", "АНУ, Канад, Азийн их сургуулиудын шаардлагыг судалж тодорхой болгоно", "Элсэлтийн шалгалтын хуваарь, бэлтгэлийн төлөвлөгөө гаргана", "Эсээ бичих арга зүй, дараалал, сэдэв сонголт", "Бусад шаардлагатай материалаа бэлдэнэ"], "req": ["2 өдөр бүтэн оролцох. Чөлөө авсан, ирээгүй тохиолдолд төлбөр буцаахгүй"], "teacher": "", "ev": "cep", "reg": "wait", "payLater": false, "questions": ["* Сурч буй сургууль", "* Анги [нэг сонголт]: 10-р анги / 11-р анги", "* Аль их сургууль руу өргөдөл гаргахаар төлөвлөж байна вэ? (хамгийн чухлаас нь эхлэн)", "* College prep-ийн аль хэсэгт хамгийн их тусламж хэрэгтэй вэ? [олон сонголт]: Эсээгээ хянуулах / Өргөдлөө эхлүүлэх, бөглөж дуусгах / Багшийн захиа авах / Сургуулийн жагсаалт гаргах / Өргөдлийн алдаа хянуулах / Хичээлээс гадуурх ажлаа оруулах / Бусад материалаа бэлдэж дуусгах"]},
+  {"id": "prep-sos", "parent": "prep", "t": "Application SOS", "aud": "4 өдрийн эрчимжүүлсэн сургалт", "img": "images/ee0f5c13d6800934b2dcff61976d2da4.jpg", "ic": "life", "desc": "АНУ-ын Regular Decision болон Азийн сургуулиудын өргөдлөө бэлдэж амжаагүй, гацсан төгсөх ангийнханд зориулсан практик воркшоп. Өргөдлөө эхнээс нь дуустал хамтдаа бөглөнө.", "who": "Төгсөх ангийн сурагчид", "dur": "4 өдөр (сурагчдын амралтаар)", "sched": "10:00-13:00", "place": "Эдү Парк төв", "prices": [{"k": "Төлбөр", "v": "800,000₮"}], "points": ["CommonApp болон нэг Азийн сургуулийн өргөдлөө эхнээс дуустал хамтдаа бөглөнө", "Эсээгээ мэргэжлийн багшийн чиглүүлгээр бичнэ, бичсэн бол шалгуулна", "Хичээлээс гадуурх ажил, бусад материалаа богино хугацаанд бэлдэж дуусгана", "Өргөдөл гаргах сургуулиудынхаа жагсаалтыг гаргана", "Багшийн захиа авахад хэрэгтэй зүйлсээ боловсруулна"], "req": ["SAT, IELTS/TOEFL зэрэг шалгалтаа өгсөн эсвэл өгөхөөр бэлдсэн байх", "4 өдөр бүтэн хамрагдах. Чөлөө авсан, ирээгүй тохиолдолд төлбөр буцаахгүй"], "teacher": "", "ev": "sos", "reg": "wait", "payLater": false, "questions": ["* Өргөдөл гаргах орон [нэг сонголт]: АНУ - CommonApp / Азийн сургуулиуд", "* Өргөдөл гаргах сургуулиуд (багадаа нэгийг бичнэ үү)", "* Сурч буй сургууль", "* Өргөдлийн аль хэсэгт яаралтай тусламж хэрэгтэй вэ? [олон сонголт]: Эсээгээ хянуулах / Өргөдлөө эхлүүлэх, бөглөж дуусгах / Багшийн захиа авах / Сургуулийн жагсаалт гаргах / Өргөдлийн алдаа хянуулах / Хичээлээс гадуурх ажлаа оруулах / Бусад материалаа бэлдэж дуусгах / Бусад…", "* SAT өгсөн огноо, дүн", "* IELTS/TOEFL эсвэл HSK, JLPT, TOPIK өгсөн огноо, дүн"]},
+  {"id": "skills-debate", "parent": "skills", "t": "Илтгэл, мэтгэлцээн", "aud": "Мэтгэлцээний үндэс 101 · 1 сар", "img": "images/90c0b63ad2ab7a8d2fafe62c61888939.jpg", "ic": "talk", "desc": "Судалгаа хийх, аргумент боловсруулах, өөрийгөө зөв илэрхийлэх, олны өмнө итгэлтэй ярих чадварыг англи хэл дээрх мэтгэлцээнээр хөгжүүлнэ.", "who": "8, 9, 10-р ангийн сурагчид", "dur": "1 сар, нийт 8 удаа (нэг удаа 120 минут)", "sched": "Мягмар, Баасан 17:00-19:00", "place": "Эдү Парк төв", "prices": [{"k": "Сургалтын төлбөр", "v": "450,000₮"}], "points": ["Англи хэл дээр судалгаа хийж, мэтгэлцэж сурна", "Багаар ажиллаж, ялгаатай үзэл бодлыг хүндэтгэн няцаалт хийж сурна", "Шүүмжлэлт сэтгэлгээ (critical thinking) хөгжинө", "Мэдээлэл боловсруулах, үнэлэх, дүгнэх чадвар сайжирна", "Өөртөө итгэлтэй болж, шинэ хамт олонтой болно", "Төгсгөлд сертификат олгоно", "MUN, мэтгэлцээний тэмцээнд оролцох суурийг тавина"], "req": ["Англи хэлний B1-ээс дээш түвшин"], "teacher": "", "ev": "debate", "reg": "wait", "payLater": false, "questions": ["* Нас, анги", "* Сурч буй сургууль", "* Англи хэлний түвшин", "* Эцэг, эх, асран хамгаалагчийн утас", "* Эцэг, эх, асран хамгаалагчийн и-мэйл"]},
+  {"id": "skills-essay", "parent": "skills", "t": "Эсээ бичих", "aud": "Admissions Essay Course · 1 сар", "img": "images/59fc706569d0337cfb5e7e522736fc9e.jpg", "ic": "pen", "desc": "Гадаадын их сургуулийн элсэлтийн эсээг англи хэл дээр зөв бүтэцтэй, өөрийн өвөрмөц түүх, зорилгоо тодорхой илэрхийлж бичиж сурна. Сургалтын төгсгөлд элсэлтийн эсээгээ бүрэн бэлдэж дуусгана.", "who": "11, 12-р ангийн сурагчид, төгсөгчид", "dur": "1 сар, нийт 7 удаа (нэг удаа 120 минут)", "sched": "Даваа, Пүрэв 17:00-19:00", "place": "Эдү Парк төв", "prices": [{"k": "Сургалтын төлбөр", "v": "750,000₮"}], "points": ["\"Яагаад энэ сургууль?\", \"Юу сурах вэ?\" зэрэг асуултад өвөрмөц эсээ бичнэ", "Англи хэл дээр эсээ бичих арга зүй, бүтцийг ойлгоно", "Бичгийн чадвар сайжирна", "Төгсгөлд элсэлтийн эсээгээ бэлэн болгоно"], "req": ["Англи хэлний B2-оос дээш түвшин (IELTS оноотой бол илүү сайн)", "Суралцах мэргэжлийн тодорхой чиг баримжаатай байх", "Өөрийн зөөврийн компьютертэй байх"], "teacher": "Т.Энхнаран. Японы Рицүмэйкан Ази Номхон Далайн их сургуулийг 100% тэтгэлэгтэй, Английн Бирмингемийн их сургуулийн магистрыг Чевенинг тэтгэлэгтэй төгссөн.", "ev": "essay", "reg": "wait", "payLater": false, "questions": ["* Анги", "* Суралцаж буй сургууль", "* Эцэг эх, асран хамгаалагчийн утас"]},
+  {"id": "parents-17", "parent": "parents", "t": "1-7-р ангийн хүүхэдтэй эцэг эх", "aud": "Эртнээс бага багаар", "img": "images/cfc96161e926f163df28aaaa5384bf89.jpg", "ic": "seed", "desc": "Хүүхдээ гадаадад сургах бодолтой ч хаанаас эхлэхээ мэдэхгүй байгаа 1-7-р ангийн хүүхэдтэй эцэг эхчүүдэд хүүхдийнхээ замыг эхнээс нь төлөвлөхөд хэрэгтэй мэдээллийг нэг дор өгнө.", "who": "1-7-р ангийн хүүхэдтэй эцэг эх", "dur": "Нэг удаагийн сургалт", "sched": "", "place": "Онлайн (Zoom)", "prices": [{"k": "Төлбөр", "v": "69,000₮"}], "points": ["АНУ-ын их сургуульд өргөдөл гаргах үйл явц, стратеги", "Азийн их сургуулиудад анхаарах зүйлс, Японд англи хэлээр суралцах боломж", "Тэтгэлэг, санхүүгийн бэлтгэл", "Эсээ бичих, мэргэжил сонголт", "Ур чадварыг үе шаттай хөгжүүлэх", "Монгол гэр бүлүүдийн гаргадаг түгээмэл алдаа", "Олон улсын шалгалт, хөтөлбөртэй ба хөтөлбөргүй сургуулийн ялгаа", "Хичээлээс гадуурх үйл ажиллагаа"], "req": ["Нэг төхөөрөмжөөс гэр бүлээрээ оролцож болно", "Best Parents Community гишүүд дахин хамрагдах шаардлагагүй"], "teacher": "", "ev": "par17", "reg": "wait", "payLater": false, "questions": ["* Хүүхдийн хэн болох вэ? [олон сонголт]: Аав / Ээж / Бусад асран хамгаалагч", "* Таны хүүхэд хэд дүгээр анги вэ? [нэг сонголт]: 1-р анги / 2-р анги / 3-р анги / 4-р анги / 5-р анги / 6-р анги / 7-р анги / Бусад", "* Хүүхэдтэйгээ хамт оролцох уу? [нэг сонголт]: Тийм / Үгүй"]},
+  {"id": "parents-89", "parent": "parents", "t": "8-9-р ангийн хүүхэдтэй эцэг эх", "aud": "Бэлтгэлээ эхлүүлэх үе", "img": "images/220c8fe276a018f7af5f7770334623b4.jpg", "ic": "map", "desc": "Хүүхэд нь 8, 9-р ангид сурдаг, гадаадын их сургуульд өргөдөл гаргахаар бодож буй эцэг эхчүүдэд 8-11-р ангийн бэлтгэлийн төлөвлөгөөг тодорхой болгоно.", "who": "8-9-р ангийн хүүхэдтэй эцэг эх", "dur": "Нэг удаагийн сургалт", "sched": "", "place": "Онлайн (Zoom)", "prices": [{"k": "Төлбөр", "v": "79,000₮"}], "points": ["АНУ-ын их сургуульд өргөдөл гаргах үйл явц, стратеги", "Азийн их сургуулиудад анхаарах зүйлс, Японд англи хэлээр суралцах боломж", "Тэтгэлэг, санхүүгийн бэлтгэл", "Эсээ бичих, мэргэжил сонголт", "8-11-р ангидаа ажиллах төлөвлөгөө", "Монгол гэр бүлүүдийн гаргадаг түгээмэл алдаа", "Олон улсын шалгалт, хичээлээс гадуурх үйл ажиллагаа"], "req": ["Нэг төхөөрөмжөөс гэр бүлээрээ оролцож болно", "Best Parents Community гишүүд дахин хамрагдах шаардлагагүй"], "teacher": "", "ev": "par89", "reg": "wait", "payLater": false, "questions": ["* Хүүхдийн хэн болох вэ? [олон сонголт]: Аав / Ээж / Бусад асран хамгаалагч", "* Таны хүүхэд хэд дүгээр анги вэ? [нэг сонголт]: 8-р анги / 9-р анги / Бусад", "* Хүүхэдтэйгээ хамт оролцох уу? [нэг сонголт]: Тийм / Үгүй"]},
+  {"id": "parents-1012", "parent": "parents", "t": "10-12-р ангийн хүүхэдтэй эцэг эх", "aud": "Хамгийн чухал үе", "img": "images/5a39aad698bb4731d191f50f05357927.jpg", "ic": "target", "desc": "10-12-р анги бол бэлтгэлийг эхлүүлэх хамгийн чухал үе. Хүүхдээ их сургуульд системтэй бэлтгэх төлөвлөгөө, найдвартай суурь мэдлэгийг нэг дор өгнө.", "who": "10-12-р ангийн хүүхэдтэй эцэг эх", "dur": "Нэг удаагийн сургалт", "sched": "", "place": "Онлайн (Zoom)", "prices": [{"k": "Төлбөр", "v": "79,000₮"}], "points": ["Их сургуульд бэлдэх системтэй төлөвлөгөө, хаанаас эхлэхээ мэдэх", "Санамсаргүй мэдээллийн оронд найдвартай суурь мэдлэг", "АНУ, Канад, Австрали, Азийн их сургуулиудын шаардлагыг харьцуулах", "Хүүхдээ зорилгоо тодорхойлоход нь зөв дэмжих", "Бодит, аль нэг талыг бариагүй мэдээлэл"], "req": ["Нэг төхөөрөмжөөс гэр бүлээрээ оролцож болно"], "teacher": "", "ev": "par1012", "reg": "wait", "payLater": false, "questions": ["* Хүүхдийн хэн болох вэ? [нэг сонголт]: Аав / Ээж / Бусад асран хамгаалагч", "* Хүүхдийн анги [олон сонголт]: 10-р анги / 11-р анги / 12-р анги", "* Сонирхож буй чиглэл [нэг сонголт]: Америкийн их дээд сургууль / Азийн их дээд сургууль / Канадын их дээд сургууль / Европын их дээд сургууль / Австралийн их дээд сургууль / Одоохондоо мэдэхгүй байна", "* Хамгийн их санаа зовж буй зүйл [нэг сонголт]: Тэтгэлэг / Шалгалт / Мэргэжил сонголт / Төлбөр / Бусад…", "* Хүүхэдтэйгээ хамт оролцох уу? [нэг сонголт]: Тийм / Үгүй"]}];
+S.forEach(function (x) { x.ic = IC[x.ic] || x.ic || IC.cap; });
+var _cp = this.cms('programs');
+if (_cp && _cp.length) {
+  var top = _cp.filter(function (x) { return !x.parent; });
+  P = P.map(function (p) { var o = top.filter(function (x) { return x.id === p.id; })[0]; if (!o) return p; var r = Object.assign({}, p); ['t', 'aud', 'img', 'desc'].forEach(function (k) { if (o[k]) r[k] = o[k]; }); r.show = o.show; return r; });
+  var _ord = top.map(function (x) { return x.id; });
+  P = P.filter(function (p) { return p.show !== false; }).sort(function (a, b) { var ia = _ord.indexOf(a.id), ib = _ord.indexOf(b.id); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+  var cs = _cp.filter(function (x) { return x.parent; });
+  if (cs.length) S = cs.filter(function (x) { return x.show !== false; }).map(function (x) { var d = S.filter(function (y) { return y.id === x.id; })[0] || {}; var r = Object.assign({}, d, x); r.ic = IC[x.ic] || d.ic || IC.cap; if (!r.img) r.img = d.img || ''; return r; });
+}
+return { P: P, S: S, IC: IC };
+}
+regKit() {
+/*REGKIT-START*/
+/* ARC edu: step-by-step registration window (1 Сонголт, 2 Мэдээлэл, 3 Төлбөр). Shared by events, programs and register.html. */
+if (!window.ARCReg) (function () {
+  var API_FALLBACK = 'https://script.google.com/macros/s/AKfycbwHk41cARPXZDFtdJj6QWpoQrBF6l3JceDF4qVcS4_VpI1e93w9uV9VufF8gfloS6EW/exec';
+  var BANK0 = { name: 'Голомт банк', acc: 'MN850015002705141445', holder: 'Сүндарь Энхтөгс' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function api() { try { var C = window.ARC_CMS; if (C && C.api && String(C.api).indexOf('__') !== 0) return C.api; } catch (e) { } return API_FALLBACK; }
+  function bank0() { try { var B = window.ARC_CMS && window.ARC_CMS.data && window.ARC_CMS.data.bank; if (B && B.acc) return B; } catch (e) { } return BANK0; }
+  var IC = {
+    cal: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 16 0v1', money: 'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01',
+    check: 'M5 12.5l4.5 4.5L19 7.5', back: 'M15 6l-6 6 6 6', x: 'M6 6l12 12M18 6L6 18', arrow: 'M5 12h14M13 6l6 6-6 6', bell: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0'
+  };
+  function svg(d, s, w) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  var CSS = '' +
+    '.arcx-bg{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,18,28,.55);opacity:0;transition:opacity .2s ease;font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}' +
+    '.arcx-bg.on{opacity:1}' +
+    'html.arc-tall .arcx-bg{align-items:flex-start;padding-top:var(--evm-top,16px);padding-bottom:0}' +
+    '.arcx{position:relative;width:100%;max-width:640px;height:min(88vh,820px);display:flex;flex-direction:column;background:var(--bg,#F2EDE4);color:var(--ink,#2F2C38);border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.3);transform:translateY(18px) scale(.985);transition:transform .32s cubic-bezier(.22,.61,.36,1)}' +
+    'html.arc-tall .arcx{height:var(--evm-h,760px)}' +
+    '.arcx-bg.on .arcx{transform:none}' +
+    '.arcx-page{position:static;max-width:640px;height:auto;min-height:100vh;min-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none;transform:none}' +
+    '.arcx-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--surface,#fff);border-bottom:1px solid var(--line,#E2D8C8);flex:none}' +
+    '.arcx-top b{flex:1;min-width:0;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.arcx-close{appearance:none;border:1.5px solid var(--line-2,#CFC3AF);background:transparent;color:var(--ink,#2F2C38);border-radius:10px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:none}' +
+    '.arcx-close:hover{border-color:var(--ink,#2F2C38)}' +
+    '.arcx-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:24px 18px 28px}' +
+    '.arcx-card{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}' +
+    '.arcx-steps{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:0 0 4px;padding:0;list-style:none}' +
+    '.arcx-steps li{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;position:relative;font-size:12px;font-weight:700;color:var(--muted,#625D6B)}' +
+    '.arcx-steps li+li::before{content:"";position:absolute;top:15px;right:50%;width:84px;height:2px;margin-right:17px;background:var(--line,#E2D8C8);border-radius:2px}' +
+    '.arcx-steps li.done+li::before,.arcx-steps li.cur::before{background:var(--brand,#4A3A9C)}' +
+    '.arcx-steps i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13.5px;font-weight:800;background:var(--surface,#fff);border:2px solid var(--line,#E2D8C8);color:var(--muted,#625D6B);position:relative;z-index:1;transition:background .2s,border-color .2s,color .2s}' +
+    '.arcx-steps li.cur{color:var(--ink,#2F2C38)}.arcx-steps li.cur i{background:var(--brand,#4A3A9C);border-color:var(--brand,#4A3A9C);color:var(--on-brand,#fff);box-shadow:0 0 0 5px var(--brand-soft,#ECE7F8)}' +
+    '.arcx-steps li.done i{background:var(--brand-soft,#ECE7F8);border-color:var(--brand,#4A3A9C);color:var(--brand,#4A3A9C)}' +
+    '.arcx-box{background:var(--surface,#fff);border:1px solid var(--line,#E2D8C8);border-radius:16px;padding:18px}' +
+    '.arcx-kick{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand,#4A3A9C);margin:0 0 6px}' +
+    '.arcx-kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent,#F9D35A)}' +
+    '.arcx-h{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.01em}' +
+    '.arcx-lead{margin:8px 0 0;color:var(--muted,#625D6B);font-size:14.5px;line-height:1.5}' +
+    '.arcx-facts{display:flex;flex-direction:column;gap:10px;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line,#E2D8C8)}' +
+    '.arcx-fact{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4}.arcx-fact svg{flex:none;margin-top:1px;color:var(--brand,#4A3A9C)}.arcx-fact span{color:var(--muted,#625D6B);margin-right:4px}' +
+    '.arcx-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft,#EFE8DC);font-size:14px;line-height:1.5;display:flex;gap:10px}.arcx-note svg{flex:none;margin-top:2px;color:var(--brand,#4A3A9C)}' +
+    '.arcx-sel{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--brand-soft,#ECE7F8);border:1px solid var(--brand,#4A3A9C)}' +
+    '.arcx-sel div{flex:1;min-width:0}.arcx-sel small{display:block;font-size:12px;font-weight:700;color:var(--brand,#4A3A9C)}.arcx-sel b{display:block;font-size:15px;line-height:1.3}' +
+    '.arcx-link{appearance:none;border:0;background:none;padding:6px 2px;color:var(--brand,#4A3A9C);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex:none}' +
+    '.arcx-f{display:flex;flex-direction:column;gap:7px}' +
+    '.arcx-f>label,.arcx-f>.lb{font-size:14.5px;font-weight:700;line-height:1.35}' +
+    '.arcx-req{color:#C62828;margin-left:3px}.arcx-o{font-weight:500;color:var(--muted,#625D6B)}' +
+    '.arcx-help{font-size:12.5px;color:var(--muted,#625D6B);margin-top:-3px}' +
+    '.arcx input[type=text],.arcx input[type=tel],.arcx input[type=email],.arcx textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid var(--line,#E2D8C8);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#2F2C38);font:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}' +
+    '.arcx textarea{min-height:88px;resize:vertical}' +
+    '.arcx input:focus,.arcx textarea:focus{border-color:var(--brand,#4A3A9C);box-shadow:0 0 0 3px var(--brand-soft,#ECE7F8)}' +
+    '.arcx-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.arcx-opts.one{grid-template-columns:1fr}' +
+    '.arcx-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:48px;box-sizing:border-box;border:1.5px solid var(--line,#E2D8C8);border-radius:12px;background:var(--surface,#fff);cursor:pointer;transition:border-color .15s,background .15s;font-size:14.5px;font-weight:600;line-height:1.3}' +
+    '.arcx-opt input{accent-color:var(--brand,#4A3A9C);width:18px;height:18px;margin:0;flex:none}.arcx-opt span{flex:1}.arcx-opt em{font-style:normal;font-weight:800;white-space:nowrap}' +
+    '.arcx-opt:hover{border-color:var(--line-2,#CFC3AF)}.arcx-opt.on{border-color:var(--brand,#4A3A9C);background:var(--brand-soft,#ECE7F8)}' +
+    '.arcx-oth{grid-column:1/-1}' +
+    '.arcx-f.bad input[type=text],.arcx-f.bad input[type=tel],.arcx-f.bad input[type=email],.arcx-f.bad textarea,.arcx-f.bad .arcx-opt{border-color:#C62828}' +
+    '.arcx-fe{font-size:13px;font-weight:700;color:#C62828}' +
+    '.arcx-err{margin:0;padding:11px 14px;border-radius:12px;background:#FBE7E5;color:#B3261E;font-size:14px;font-weight:600}' +
+    '.arcx-foot{display:flex;gap:10px;align-items:stretch;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:var(--surface,#fff);border-top:1px solid var(--line,#E2D8C8);flex:none}' +
+    '.arcx-foot>div{max-width:520px;width:100%;margin:0 auto;display:flex;gap:10px}' +
+    '.arcx-btn{appearance:none;border:0;flex:1;min-height:52px;border-radius:14px;background:var(--brand,#4A3A9C);color:var(--on-brand,#fff);font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;transition:transform .12s,opacity .15s}' +
+    '.arcx-btn:active{transform:scale(.985)}.arcx-btn:disabled{opacity:.6;cursor:default}' +
+    '.arcx-btn.ghost{flex:none;background:transparent;color:var(--ink,#2F2C38);border:1.5px solid var(--line-2,#CFC3AF)}' +
+    '.arcx-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 2px}' +
+    '.arcx-ok i{width:60px;height:60px;border-radius:50%;background:#E3F4EA;color:#1F7A4D;display:grid;place-items:center;animation:arcxPop .45s cubic-bezier(.34,1.56,.64,1) both}' +
+    '.arcx-ok b{font-size:21px;line-height:1.25}.arcx-ok small{color:var(--muted,#625D6B);font-size:13px;font-weight:800;letter-spacing:.04em}' +
+    '.arcx-sec{margin:4px 0 -6px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#625D6B)}' +
+    '.arcx-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arcx-pm div{border:1.5px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px}' +
+    '.arcx-pm div.on{border-color:var(--brand,#4A3A9C);box-shadow:0 0 0 3px var(--brand-soft,#ECE7F8)}.arcx-pm div.off{opacity:.55}.arcx-pm b{font-size:15px}.arcx-pm small{font-size:12px;color:var(--muted,#625D6B);font-weight:700}' +
+    '.arcx-bank{border:1px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:14px;overflow:hidden}' +
+    '.arcx-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line,#E2D8C8)}.arcx-row:first-child{border-top:0}' +
+    '.arcx-row span{font-size:13px;color:var(--muted,#625D6B);width:110px;flex:none}.arcx-row b{flex:1;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.arcx-row.amt b{font-size:21px}' +
+    '.arcx-cp{appearance:none;border:1px solid var(--line,#E2D8C8);background:var(--bg,#F2EDE4);color:var(--ink,#2F2C38);border-radius:9px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex:none}.arcx-cp.ok{color:#1F7A4D;border-color:#1F7A4D}' +
+    '.arcx-spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:arcxSp .8s linear infinite}' +
+    '.arcx-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    'html:has(.arcx-bg),html:has(.arcx-bg) body{overflow:hidden}' +
+    '.arcx-anim{animation:arcxIn .32s cubic-bezier(.2,.75,.2,1) both}' +
+    '@keyframes arcxSp{to{transform:rotate(360deg)}}@keyframes arcxPop{from{transform:scale(.4);opacity:0}}@keyframes arcxIn{from{opacity:0;transform:translateY(10px)}}' +
+    '@media (max-width:640px){.arcx-bg{padding:0;align-items:flex-end}.arcx{max-width:none;height:100%;height:100dvh;border-radius:0}.arcx-scroll{padding:18px 16px 24px}.arcx-steps li{width:76px}.arcx-steps li+li::before{width:76px}.arcx-h{font-size:22px}.arcx-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}}' +
+    'html.arc-tall .arcx-bg{padding:0 16px}html.arc-tall .arcx{height:var(--evm-h,760px);border-radius:20px}' +
+    '@media (max-width:420px){.arcx-opts{grid-template-columns:1fr}.arcx-row{flex-wrap:wrap;row-gap:2px}.arcx-row span{width:100%}}' +
+    '@media (prefers-reduced-motion:reduce){.arcx-bg,.arcx{transition:none}.arcx-anim,.arcx-ok i{animation:none}}';
+  var VARS = ['--bg', '--surface', '--ink', '--muted', '--faint', '--line', '--line-2', '--soft', '--brand', '--brand-soft', '--on-brand', '--accent'];
+  function parseQ(l) {
+    if (l && typeof l === 'object') return l;
+    l = String(l || '').trim(); var req = /^\*/.test(l); l = l.replace(/^\*\s*/, '');
+    var m = l.match(/^(.*?)\s*\[(нэг|олон)(?:\s*сонголт)?\]\s*:?\s*(.*)$/i);
+    if (!m) return { q: l, type: /\[урт\]\s*$/i.test(l) ? 'long' : 'text', req: req, opts: [], other: '' , qq: l.replace(/\s*\[урт\]\s*$/i, '') };
+    var other = '', opts = m[3].split(/\s+\/\s+/).filter(Boolean).filter(function (o) { if (/(\.\.\.|…)$/.test(o)) { other = o.replace(/(\.\.\.|…)$/, '').trim() || 'Бусад'; return false; } return true; });
+    return { q: m[1], type: /^нэг/i.test(m[2]) ? 'one' : 'many', req: req, opts: opts, other: other };
+  }
+  function open(cfg) {
+    cfg = cfg || {};
+    if (!document.getElementById('arcx-css')) { var st = document.createElement('style'); st.id = 'arcx-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var old = document.querySelector('.arcx-bg'); if (old) old.remove();
+    var pageMode = !!cfg.mount;
+    try {
+      var de = document.documentElement, scr = (window.screen && window.screen.availHeight) || 900;
+      if (!pageMode && window.innerHeight > scr * 1.15) {
+        de.classList.add('arc-tall');
+        if (typeof cfg.y === 'number') { var H = Math.min(760, Math.round(scr * 0.8)); de.style.setProperty('--evm-h', H + 'px'); de.style.setProperty('--evm-top', Math.round(Math.max(16, Math.min(window.innerHeight - H - 16, cfg.y - H / 2))) + 'px'); }
+      }
+    } catch (e) { }
+    var bg = null, box = document.createElement('div');
+    box.className = 'arcx' + (pageMode ? ' arcx-page' : ''); box.setAttribute('role', pageMode ? 'region' : 'dialog'); if (!pageMode) box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Бүртгүүлэх: ' + (cfg.title || ''));
+    var srcEl = document.querySelector('.site') || document.documentElement, cs = getComputedStyle(srcEl);
+    VARS.forEach(function (v) { var x = cs.getPropertyValue(v); if (x && x.trim()) box.style.setProperty(v, x.trim()); });
+    if (pageMode) { cfg.mount.innerHTML = ''; cfg.mount.appendChild(box); }
+    else {
+      bg = document.createElement('div'); bg.className = 'arcx-bg'; bg.appendChild(box); document.body.appendChild(bg);
+      bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bg.classList.add('on'); }); });
+    }
+    var last = document.activeElement;
+    if (!pageMode && !window.__arcxGuard) {
+      window.__arcxGuard = true;
+      var can = function (el, dy) { return el && el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); };
+      var guard = function (e, dy) { var b = document.querySelector('.arcx-bg'); if (!b) return; var sc = e.target && e.target.closest ? e.target.closest('.arcx-scroll') : null; if (!sc || !b.contains(sc) || !can(sc, dy)) { if (e.cancelable) e.preventDefault(); } };
+      document.addEventListener('wheel', function (e) { guard(e, e.deltaY); }, { passive: false });
+      var ty = 0;
+      document.addEventListener('touchstart', function (e) { ty = e.touches && e.touches[0] ? e.touches[0].clientY : 0; }, { passive: true });
+      document.addEventListener('touchmove', function (e) { var y = e.touches && e.touches[0] ? e.touches[0].clientY : 0; guard(e, ty - y); }, { passive: false });
+    }
+    function key(e) { if (e.key === 'Escape' && !pageMode) { e.stopPropagation(); e.preventDefault(); close(); } }
+    document.addEventListener('keydown', key, true);
+    function close(done) {
+      document.removeEventListener('keydown', key, true);
+      if (pageMode) { if (cfg.onClose) cfg.onClose(done); return; }
+      bg.classList.remove('on'); setTimeout(function () { bg.remove(); }, 220);
+      try { if (last && last.focus) last.focus({ preventScroll: true }); } catch (e) { }
+      if (cfg.onClose) cfg.onClose(done);
+    }
+    var prices = (cfg.prices || []).filter(function (p) { return p && p.v; }), sel = prices.length ? prices[0].k : '';
+    var QS = (cfg.questions || []).map(parseQ), wait = !!cfg.wait, payLater = !!cfg.payLater;
+    var online = /онлайн|zoom/i.test([cfg.when, cfg.place, cfg.time, cfg.title].join(' '));
+    var vals = { n: '', p: '', m: '' }, ansV = {};
+    function amountOf(k) { return ((prices.filter(function (p) { return p.k === k; })[0] || prices[0] || {}).v) || ''; }
+    function steps(n) {
+      var L = ['Сонголт', 'Мэдээлэл', 'Төлбөр'];
+      return '<ol class="arcx-steps" aria-label="Алхам ' + n + '/3">' + L.map(function (t, i) { var k = i + 1, c = k < n ? 'done' : (k === n ? 'cur' : ''); return '<li class="' + c + '"' + (k === n ? ' aria-current="step"' : '') + '><i>' + (k < n ? svg(IC.check, 15, 3) : k) + '</i>' + t + '</li>'; }).join('') + '</ol>';
+    }
+    function shell(n, body, foot) {
+      box.innerHTML = '<div class="arcx-top"><b>' + esc(cfg.title || 'Бүртгэл') + '</b><button type="button" class="arcx-close" data-x>' + (pageMode ? 'Буцах' : 'Хаах') + '</button></div>' +
+        '<div class="arcx-scroll"><div class="arcx-card arcx-anim">' + steps(n) + body + '</div></div>' + (foot ? '<div class="arcx-foot"><div>' + foot + '</div></div>' : '');
+      box.querySelector('[data-x]').addEventListener('click', function () { close(false); });
+      var sc = box.querySelector('.arcx-scroll'); if (sc) sc.scrollTop = 0;
+    }
+    function fact(ic, k, v) { return v ? '<div class="arcx-fact">' + svg(ic, 18) + '<div><span>' + k + ':</span>' + esc(v) + '</div></div>' : ''; }
+    /* ---------- 1. Сонголт ---------- */
+    function step1() {
+      var b = '<div class="arcx-box"><p class="arcx-kick">' + esc(cfg.kicker || (wait ? 'Хүлээлгийн жагсаалт' : 'Элсэлт сонгох')) + '</p><h2 class="arcx-h">' + esc(cfg.title || '') + '</h2>' + (cfg.lead ? '<p class="arcx-lead">' + esc(cfg.lead) + '</p>' : '');
+      var F = fact(IC.cal, 'Хугацаа', cfg.when) + fact(IC.clock, 'Цаг', cfg.time) + fact(IC.pin, 'Байршил', cfg.place) + fact(IC.user, 'Хэнд', cfg.who) + (prices.length === 1 ? fact(IC.money, prices[0].k || 'Төлбөр', prices[0].v) : '');
+      if (F) b += '<div class="arcx-facts">' + F + '</div>';
+      b += '</div>';
+      if (prices.length > 1) b += '<div class="arcx-f" data-f="o"><div class="lb">Төлбөрийн сонголт<span class="arcx-req" aria-hidden="true">*</span></div><div class="arcx-opts one" role="radiogroup">' + prices.map(function (p) { return '<label class="arcx-opt' + (p.k === sel ? ' on' : '') + '"><input type="radio" name="arcx-o" value="' + esc(p.k) + '"' + (p.k === sel ? ' checked' : '') + '><span>' + esc(p.k) + '</span><em>' + esc(p.v) + '</em></label>'; }).join('') + '</div></div>';
+      if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
+      else if (payLater) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Мэдээллээ үлдээгээрэй. Бид <b>2-3 хоногт</b> холбогдож танилцах уулзалт товлоно. Гэрээ байгуулсны дараа төлбөрөө төлнө.</span></p>';
+      shell(1, b, '<button type="button" class="arcx-btn" data-next>' + (wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : 'Үргэлжлүүлэх') + svg(IC.arrow, 18, 2.4) + '</button>');
+      [].forEach.call(box.querySelectorAll('input[name="arcx-o"]'), function (r) { r.addEventListener('change', function () { sel = r.value; [].forEach.call(box.querySelectorAll('.arcx-opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); }); }); });
+      box.querySelector('[data-next]').addEventListener('click', step2);
+      setTimeout(function () { var x = box.querySelector('[data-next]'); if (x && window.innerWidth > 760) x.focus({ preventScroll: true }); }, 60);
+    }
+    /* ---------- 2. Мэдээлэл ---------- */
+    function step2() {
+      var star = '<span class="arcx-req" aria-hidden="true">*</span>';
+      function grp(name, q) {
+        var t = q.type === 'many' ? 'checkbox' : 'radio', long = q.opts.some(function (o) { return o.length > 22; }) || q.opts.length < 2;
+        var cur = ansV[name] || [];
+        return '<div class="arcx-opts' + (long ? ' one' : '') + '" role="' + (t === 'radio' ? 'radiogroup' : 'group') + '">' + q.opts.map(function (o) { var on = cur.indexOf(o) >= 0; return '<label class="arcx-opt' + (on ? ' on' : '') + '"><input type="' + t + '" name="' + name + '" value="' + esc(o) + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('') +
+          (q.other ? '<label class="arcx-opt"><input type="' + t + '" name="' + name + '" value="__other"><span>' + esc(q.other) + '</span></label><input type="text" class="arcx-oth" data-for="' + name + '" placeholder="Бичнэ үү" hidden>' : '') + '</div>';
+      }
+      var b = '<div class="arcx-sel"><div><small>' + (wait ? 'Хүлээлгийн жагсаалт' : 'Сонгосон') + '</small><b>' + esc(cfg.title || '') + (sel && prices.length > 1 ? ' · ' + esc(sel) : '') + '</b></div><button type="button" class="arcx-link" data-back>Солих</button></div>';
+      b += '<form class="arcx-card" style="gap:18px" novalidate id="arcx-f">';
+      b += '<div class="arcx-f" data-f="n"><label for="arcx-n">' + esc(cfg.nameLabel || 'Овог, нэр') + star + '</label><input type="text" id="arcx-n" autocomplete="name" placeholder="Жишээ нь: Б.Солонго" value="' + esc(vals.n) + '"></div>';
+      b += '<div class="arcx-f" data-f="p"><label for="arcx-p">Утасны дугаар' + star + '</label><div class="arcx-help">Бүртгэлийн мэдээлэл энэ дугаарт очно</div><input type="tel" id="arcx-p" inputmode="tel" autocomplete="tel" placeholder="Жишээ нь: 9911 2233" value="' + esc(vals.p) + '"></div>';
+      b += '<div class="arcx-f" data-f="m"><label for="arcx-m">И-мэйл хаяг' + star + '</label>' + (online ? '<div class="arcx-help">Zoom холбоос энэ хаягаар очно</div>' : '') + '<input type="email" id="arcx-m" autocomplete="email" inputmode="email" placeholder="Жишээ нь: name@gmail.com" value="' + esc(vals.m) + '"></div>';
+      QS.forEach(function (q, i) {
+        var nm = 'arcx-q' + i, lab = esc(q.qq || q.q) + (q.req ? star : ' <span class="arcx-o">(заавал биш)</span>') + (q.type === 'many' ? ' <span class="arcx-o">· олныг сонгож болно</span>' : '');
+        b += '<div class="arcx-f" data-f="q' + i + '">' + (q.type === 'text' || q.type === 'long' ? '<label for="' + nm + '">' + lab + '</label>' : '<div class="lb">' + lab + '</div>');
+        if (q.type === 'text') b += '<input type="text" id="' + nm + '" value="' + esc(ansV[nm] || '') + '">';
+        else if (q.type === 'long') b += '<textarea id="' + nm + '">' + esc(ansV[nm] || '') + '</textarea>';
+        else b += grp(nm, q);
+        b += '</div>';
+      });
+      b += '<div class="arcx-hp" aria-hidden="true"><input type="text" id="arcx-w" tabindex="-1" autocomplete="off"></div><p class="arcx-err" id="arcx-e" hidden></p></form>';
+      var a = amountOf(sel);
+      shell(2, b, '<button type="button" class="arcx-btn ghost" data-back>' + svg(IC.back, 18, 2.4) + 'Буцах</button><button type="submit" form="arcx-f" class="arcx-btn" id="arcx-go"></button>');
+      var go = box.querySelector('#arcx-go');
+      function lbl() { go.textContent = wait ? 'Жагсаалтад нэмэх' : (payLater ? 'Илгээх' : (a && !payLater ? 'Бүртгүүлэх · ' + a : 'Бүртгүүлэх')); }
+      lbl();
+      [].forEach.call(box.querySelectorAll('[data-back]'), function (x) { x.addEventListener('click', function () { keep(); step1(); }); });
+      var $ = function (id) { return box.querySelector('#' + id); };
+      function clr(f) { if (!f) return; f.classList.remove('bad'); var m = f.querySelector('.arcx-fe'); if (m) m.remove(); }
+      function flag(f, msg) { f.classList.add('bad'); if (!f.querySelector('.arcx-fe')) { var m = document.createElement('small'); m.className = 'arcx-fe'; m.textContent = msg; f.appendChild(m); } }
+      [].forEach.call(box.querySelectorAll('.arcx-opts input'), function (r) { r.addEventListener('change', function () {
+        var g = r.closest('.arcx-opts');
+        [].forEach.call(g.querySelectorAll('.arcx-opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); });
+        var oth = g.querySelector('.arcx-oth'); if (oth) { var on = !!g.querySelector('input[value="__other"]:checked'); oth.hidden = !on; if (on && r.value === '__other') oth.focus(); }
+        clr(r.closest('.arcx-f'));
+      }); });
+      [].forEach.call(box.querySelectorAll('.arcx-f input[type=text],.arcx-f input[type=tel],.arcx-f input[type=email],.arcx-f textarea'), function (x) { x.addEventListener('input', function () { clr(x.closest('.arcx-f')); }); });
+      function ans(i, q) {
+        var nm = 'arcx-q' + i;
+        if (q.type === 'text' || q.type === 'long') return ($(nm).value || '').trim();
+        return [].map.call(box.querySelectorAll('input[name="' + nm + '"]:checked'), function (x) { if (x.value !== '__other') return x.value; var t = (box.querySelector('.arcx-oth[data-for="' + nm + '"]').value || '').trim(); return t ? q.other + ': ' + t : ''; }).filter(Boolean).join(', ');
+      }
+      function keep() {
+        vals.n = $('arcx-n').value; vals.p = $('arcx-p').value; vals.m = $('arcx-m').value;
+        QS.forEach(function (q, i) { var nm = 'arcx-q' + i; if (q.type === 'text' || q.type === 'long') ansV[nm] = $(nm).value; else ansV[nm] = [].map.call(box.querySelectorAll('input[name="' + nm + '"]:checked'), function (x) { return x.value; }); });
+      }
+      setTimeout(function () { var n = $('arcx-n'); if (n && window.innerWidth > 760 && !n.value) n.focus({ preventScroll: true }); }, 120);
+      $('arcx-f').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var er = $('arcx-e'); er.hidden = true;
+        var name = $('arcx-n').value.trim(), phone = $('arcx-p').value.trim(), em = $('arcx-m').value.trim(), first = null;
+        function chk(k, ok, msg) { var f = box.querySelector('[data-f="' + k + '"]'); clr(f); if (!ok) { flag(f, msg); if (!first) first = f; } }
+        chk('n', name.length >= 2, 'Овог, нэрээ бичнэ үү');
+        chk('p', phone.replace(/\D/g, '').length >= 8, 'Утасны дугаараа бүтэн бичнэ үү');
+        chk('m', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), 'И-мэйл хаягаа зөв бичнэ үү');
+        var A = QS.map(function (q, i) { var v = ans(i, q); if (q.req) chk('q' + i, !!v, q.type === 'text' || q.type === 'long' ? 'Энэ асуултад хариулна уу' : 'Сонголтоо хийнэ үү'); return { q: q.qq || q.q, a: v }; });
+        if (first) { var fi = first.querySelector('input:not([hidden]),textarea'); try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { } if (fi) setTimeout(function () { fi.focus({ preventScroll: true }); }, 250); return; }
+        keep();
+        go.disabled = true; go.innerHTML = '<span class="arcx-spin"></span> Илгээж байна';
+        var body = { action: 'register', event: cfg.id, name: name, phone: phone, email: em, option: sel, note: wait ? 'Хүлээлгийн жагсаалт' : '', website: $('arcx-w').value, extra: A };
+        function fail(m) { er.textContent = m; er.hidden = false; go.disabled = false; lbl(); try { er.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { } }
+        if (cfg.dry) { setTimeout(function () { step3(body, { ok: true, no: 1001, amount: a }); }, 400); return; }
+        fetch(cfg.api || api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok) { step3(body, j); return; }
+          fail({ full: 'Уучлаарай, суудал дүүрчихлээ.', closed: 'Энэ сургалтын бүртгэл хаагдсан байна.', event: 'Энэ сургалт олдсонгүй.', invalid: 'Нэр, утсаа шалгана уу.', busy: 'Түр завгүй байна, дахин оролдоно уу.' }[j && j.error] || 'Илгээж чадсангүй. Дахин оролдоно уу.');
+        }).catch(function () { fail('Холболт амжилтгүй боллоо. Интернэтээ шалгаад дахин оролдоно уу.'); });
+      });
+    }
+    /* ---------- 3. Төлбөр ---------- */
+    function row(k, v, copy, cls) { return '<div class="arcx-row' + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><b>' + esc(v) + '</b>' + (copy ? '<button type="button" class="arcx-cp" data-v="' + esc(copy === true ? v : copy) + '">Хуулах</button>' : '') + '</div>'; }
+    function step3(b, j) {
+      var amount = j.amount || amountOf(b.option), ref = (j.no ? j.no + ' ' : '') + b.phone.replace(/\s+/g, ''), bank = cfg.bank && cfg.bank.acc ? cfg.bank : bank0();
+      var pay = !wait && !payLater && amount && /\d/.test(amount);
+      var h = '<div class="arcx-box arcx-ok"><i>' + svg(IC.check, 28, 2.8) + '</i><b>' + (j.dup ? 'Та аль хэдийн бүртгүүлсэн байна' : (wait ? 'Хүлээлгийн жагсаалтад нэмэгдлээ' : 'Бүртгэл хүлээн авлаа')) + '</b>' + (j.no ? '<small>БҮРТГЭЛИЙН ДУГААР #' + esc(j.no) + '</small>' : '') + '</div>';
+      if (pay) {
+        h += '<p class="arcx-sec">Төлбөрөө төлөх</p>';
+        h += '<div class="arcx-pm"><div class="on"><b>Дансаар</b><small>Одоо боломжтой</small></div><div class="off" aria-disabled="true"><b>QPay</b><small>Тун удахгүй</small></div></div>';
+        h += '<div class="arcx-bank">' + row('Төлөх дүн', amount, String(amount).replace(/[^\d]/g, ''), 'amt') + row('Банк', bank.name) + row('Данс', bank.acc, true) + row('Хүлээн авагч', bank.holder) + row('Гүйлгээний утга', ref, true) + '</div>';
+        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Гүйлгээний утгыг яг ингэж бичээрэй. Төлбөр орсны дараа <b>24-48 цагт</b> бүртгэл баталгаажсан мессеж илгээнэ.</span></p>';
+      } else if (wait) {
+        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Дараагийн элсэлт зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөх шаардлагагүй.</span></p>';
+      } else {
+        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид <b>2-3 хоногт</b> таны утсаар холбогдож дэлгэрэнгүй мэдээлэл өгнө. Төлбөрийн нөхцөлийг уулзалтын дараа тохирно.</span></p>';
+      }
+      shell(3, h, '<button type="button" class="arcx-btn" data-fin>Болсон</button>');
+      box.querySelector('[data-fin]').addEventListener('click', function () { close(true); });
+      [].forEach.call(box.querySelectorAll('.arcx-cp'), function (c) { c.addEventListener('click', function () {
+        var v = c.getAttribute('data-v'), ok = function () { c.textContent = 'Хуулсан'; c.classList.add('ok'); setTimeout(function () { c.textContent = 'Хуулах'; c.classList.remove('ok'); }, 1600); };
+        try { navigator.clipboard.writeText(v).then(ok, function () { }); } catch (e) { var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e2) { } t.remove(); }
+      }); });
+      if (cfg.onDone) try { cfg.onDone(j); } catch (e) { }
+    }
+    if (cfg.start === 2) step2(); else step1();
+    return { close: close };
+  }
+  window.ARCReg = { open: open, parseQ: parseQ };
+})();
+/*REGKIT-END*/
+}
+openSub(cfg) { this.regKit(); if (window.ARCReg) window.ARCReg.open(cfg); }
+pageVals() {
+var self = this, st = this.state, D = this.progData(), P = D.P, S = D.S, T0 = this.today();
+var cur = st.prog || 'tr'; if (P.length && !P.some(function (p) { return p.id === cur; })) cur = P[0].id;
 function choose(id, focus) {
   self.setState({ prog: id });
   try { window.history.replaceState(null, '', '#' + id); } catch (err) { }
-  setTimeout(function () {
-    if (focus) { var b = document.getElementById('pt-' + id); if (b) b.focus(); }
-    if (!focus && window.innerWidth < 760) { var pn = document.getElementById('prog-panel'); if (pn) pn.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  }, 30);
+  setTimeout(function () { if (focus) { var b = document.getElementById('pt-' + id); if (b) b.focus(); } }, 30);
 }
 var progs = P.map(function (p) {
   var on = p.id === cur;
-  return { tabId: 'pt-' + p.id, t: p.t, aud: p.aud, img: p.img, ic: p.ic, sel: on ? 'true' : 'false', tab: on ? '0' : '-1', cls: 'pp' + (on ? ' is-on' : ''), pick: function () { choose(p.id, false); } };
+  return { tabId: 'pt-' + p.id, t: p.t, aud: p.aud, img: p.img, ic: p.ic, sel: on ? 'true' : 'false', tab: on ? '0' : '-1', cls: 'psw-b' + (on ? ' is-on' : ''), pick: function () { choose(p.id, false); } };
 });
 var ids = P.map(function (p) { return p.id; });
+var cp = P.filter(function (p) { return p.id === cur; })[0] || {};
+var subs = S.filter(function (x) { return x.parent === cur; });
+var selId = (st.subSel || {})[cur]; if (!subs.some(function (x) { return x.id === selId; })) selId = subs.length ? subs[0].id : '';
+var EV = this.events() || [];
+var MON = function (d) { return (+d.slice(5, 7)) + '-р сарын ' + (+d.slice(8, 10)); };
+function range(e) { if (!e) return ''; if (e.start === e.end) return MON(e.start); if (e.start.slice(0, 7) === e.end.slice(0, 7)) return MON(e.start) + '-' + (+e.end.slice(8, 10)); return MON(e.start) + ' - ' + MON(e.end); }
+var PHONE = '9900-6033';
+function plan(x) {
+  var ev = x.ev ? EV.filter(function (e) { return e.id === x.ev; })[0] : null, live = ev && ev.end >= T0;
+  var m = { mode: 'none', id: x.id, prices: x.prices || [], questions: x.questions || [], when: '', wait: false, href: '', bank: null };
+  if (live) {
+    m.when = range(ev) + (ev.days ? ', ' + ev.days : '');
+    if (ev.prices && ev.prices.length) m.prices = ev.prices;
+    var site = !ev.link || /register\.html/.test(ev.link) || ev.method === 'site';
+    if (ev.reg === 'open' && site) { m.mode = 'reg'; m.id = ev.id; if (ev.questions && ev.questions.length) m.questions = ev.questions; m.bank = ev.bank || null; return m; }
+    if (ev.reg === 'open' && ev.link) { m.mode = 'link'; m.href = ev.link; return m; }
+    if (ev.reg === 'phone') { m.mode = 'phone'; m.href = 'tel:' + String(ev.contact || PHONE).replace(/[^\d+]/g, ''); m.phone = ev.contact || PHONE; return m; }
+    if (ev.reg === 'soon') { m.mode = 'soon'; return m; }
+  }
+  if (x.reg === 'open') m.mode = 'reg';
+  else if (x.reg === 'wait') { m.mode = 'reg'; m.wait = true; m.when = ''; }
+  else if (x.reg === 'phone') { m.mode = 'phone'; m.href = 'tel:' + PHONE.replace(/\D/g, ''); m.phone = PHONE; }
+  return m;
+}
+var TAG = { reg: ['Бүртгэл нээлттэй', 'pp-tag t-open'], wait: ['Хүлээлгийн жагсаалт', 'pp-tag t-wait'], link: ['Бүртгэл нээлттэй', 'pp-tag t-open'], phone: ['Утсаар бүртгэнэ', 'pp-tag'], soon: ['Удахгүй', 'pp-tag'], none: ['Бүртгэл хаалттай', 'pp-tag'] };
+var subV = subs.map(function (x) {
+  var on = x.id === selId, m = plan(x), tg = TAG[m.wait ? 'wait' : m.mode] || TAG.none;
+  return { tabId: 'st-' + x.id, t: x.t, aud: x.aud, img: x.img, ic: x.ic, sel: on ? 'true' : 'false', tab: on ? '0' : '-1', cls: 'pp' + (on ? ' is-on' : ''), tag: tg[0], tagCls: tg[1],
+    pick: function () { var ss = Object.assign({}, st.subSel || {}); ss[cur] = x.id; self.setState({ subSel: ss }); try { window.history.replaceState(null, '', '#' + x.id); } catch (err) { } setTimeout(function () { var el = document.getElementById('sub-panel'); if (el && el.getBoundingClientRect().top > window.innerHeight * 0.45) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); } };
+});
+var sx = subs.filter(function (x) { return x.id === selId; })[0], sd = { facts: [], points: [], req: [] };
+if (sx) {
+  var m = plan(sx), FI = { who: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 16 0v1', dur: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', sched: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', place: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' };
+  var facts = [['who', 'Хэнд', sx.who], ['dur', 'Хугацаа', sx.dur], ['sched', 'Хуваарь', sx.sched], ['place', 'Байршил', sx.place]].filter(function (f) { return f[2]; }).map(function (f) { return { ic: FI[f[0]], k: f[1], v: f[2] }; });
+  var pr = (m.prices || [])[0] || null, isBtn = m.mode === 'reg', parentKick = cp.t || '';
+  var goLabel = m.wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : (m.mode === 'phone' ? 'Залгах: ' + m.phone : (sx.payLater ? 'Хүсэлт илгээх' : 'Бүртгүүлэх'));
+  var badge = m.wait ? 'Хүлээлгийн жагсаалт' : ({ reg: 'Бүртгэл нээлттэй', link: 'Бүртгэл нээлттэй', phone: 'Утсаар бүртгэнэ', soon: 'Удахгүй нээгдэнэ', none: 'Бүртгэл хаалттай' })[m.mode];
+  var note = m.wait ? 'Дараагийн элсэлт зарлагдахад хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөхгүй.' : (sx.payLater ? 'Хүсэлт илгээсний дараа бид 2-3 хоногт холбогдож, танилцах уулзалт товлоно.' : (isBtn ? '3 алхамтай: сонголт, мэдээлэл, төлбөр. 2 минут хүрэхгүй.' : ''));
+  sd = { t: sx.t, desc: sx.desc, facts: facts, points: sx.points || [], hasPoints: !!(sx.points && sx.points.length), req: sx.req || [], hasReq: !!(sx.req && sx.req.length), teacher: sx.teacher, hasTeacher: !!sx.teacher,
+    badge: badge, badgeCls: 'badge ' + (m.wait ? 'b-wait' : (m.mode === 'reg' || m.mode === 'link' ? 'b-live' : 'b-past')), when: m.when, hasWhen: !!m.when,
+    hasPrice: !!pr, priceK: pr ? pr.k : '', priceV: pr ? pr.v : '', isBtn: isBtn || m.mode === 'phone' ? isBtn : false, isLink: m.mode === 'link' || m.mode === 'phone', href: m.href, target: m.mode === 'link' ? '_blank' : '_self',
+    isNone: m.mode === 'none' || m.mode === 'soon', noText: m.mode === 'soon' ? 'Бүртгэл удахгүй нээгдэнэ.' : 'Одоогоор бүртгэл хаалттай. Утсаар лавлана уу: ' + PHONE,
+    goLabel: goLabel, ctaNote: note,
+    go: function (e) {
+      var y = e && e.clientY;
+      self.openSub({ id: m.id, title: sx.t, kicker: parentKick, lead: sx.aud, when: m.when || sx.dur, time: sx.sched, place: sx.place, who: sx.who, prices: m.prices || [], questions: m.questions || [], wait: m.wait, payLater: !!sx.payLater && !m.wait, bank: m.bank, y: y,
+        nameLabel: cur === 'parents' ? 'Эцэг эх, асран хамгаалагчийн овог, нэр' : 'Сурагчийн овог, нэр' });
+    } };
+}
 return {
   progs: progs, panelBy: 'pt-' + cur,
-  isTr: cur === 'tr', isPrep: cur === 'prep', isSkills: cur === 'skills', isParents: cur === 'parents',
+  isTr: cur === 'tr', hasSubs: cur !== 'tr' && subs.length > 0, curId: cur, curT: cp.t || '', curAud: cp.aud || '', curDesc: cp.desc || '',
+  subs: subV, subGrid: 'ppick n' + Math.min(4, subs.length), subBy: 'st-' + selId, sd: sd,
   pkey: function (e) {
     if (!e) return;
     var i = ids.indexOf(cur), n = -1;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % ids.length;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i + ids.length - 1) % ids.length;
     if (e.key === 'Home') n = 0;
-    if (e.key === 'End') n = 3;
+    if (e.key === 'End') n = ids.length - 1;
     if (n >= 0) { if (e.preventDefault) e.preventDefault(); choose(ids[n], true); }
   }
 };

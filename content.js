@@ -143,7 +143,18 @@
       }).filter(Boolean);
       if (mq.length) D.marquee = mq;
     }
-    if (has('Хөтөлбөр')) D.programs = T['Хөтөлбөр'].map(function (r) { return { id: String(r['ID'] || '').trim(), t: String(r['Нэр'] || '').trim(), aud: String(r['Товч'] || '').trim(), img: img(r['Зураг']), show: !no(r['Харуулах']) }; });
+    if (has('Хөтөлбөр')) D.programs = T['Хөтөлбөр'].filter(function (r) { return String(r['ID'] || '').trim(); }).map(function (r) {
+      var o = { id: String(r['ID'] || '').trim(), t: String(r['Нэр'] || '').trim(), aud: String(r['Товч'] || '').trim(), img: img(r['Зураг']), show: !no(r['Харуулах']), desc: String(r['Тайлбар'] || '').trim() };
+      var par = String(r['Эцэг'] || '').trim();
+      if (par) {
+        o.parent = par; o.who = String(r['Хэнд'] || '').trim(); o.dur = String(r['Хугацаа'] || '').trim(); o.sched = String(r['Хуваарь'] || '').trim(); o.place = String(r['Байршил'] || '').trim();
+        o.prices = lines(r['Үнэ']).map(function (l) { var k = l.lastIndexOf(':'); return k > 0 ? { k: l.slice(0, k).trim(), v: l.slice(k + 1).trim() } : { k: 'Төлбөр', v: l }; });
+        o.points = lines(r['Агуулга']); o.req = lines(r['Шаардлага']); o.teacher = String(r['Багш'] || '').trim(); o.ev = String(r['Эвент ID'] || '').trim();
+        o.reg = { 'нээлттэй': 'open', 'хүлээлгийн жагсаалт': 'wait', 'утсаар': 'phone', 'хаагдсан': 'closed' }[low(r['Бүртгэл'])] || 'open';
+        o.payLater = low(r['Төлбөр']) === 'гэрээгээр'; o.questions = lines(r['Нэмэлт асуулт']); o.ic = String(r['Дүрс'] || '').trim();
+      }
+      return o;
+    });
     if (has('BP курс')) {
       var ls = has('BP хичээл') ? T['BP хичээл'] : [];
       D.courses = T['BP курс'].filter(shown).filter(function (r) { return String(r['Нэр'] || '').trim(); }).map(function (r, i) {

@@ -1,0 +1,264 @@
+/* ARC edu: step-by-step registration window (1 Сонголт, 2 Мэдээлэл, 3 Төлбөр). Shared by events, programs and register.html. */
+if (!window.ARCReg) (function () {
+  var API_FALLBACK = 'https://script.google.com/macros/s/AKfycbwHk41cARPXZDFtdJj6QWpoQrBF6l3JceDF4qVcS4_VpI1e93w9uV9VufF8gfloS6EW/exec';
+  var BANK0 = { name: 'Голомт банк', acc: 'MN850015002705141445', holder: 'Сүндарь Энхтөгс' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function api() { try { var C = window.ARC_CMS; if (C && C.api && String(C.api).indexOf('__') !== 0) return C.api; } catch (e) { } return API_FALLBACK; }
+  function bank0() { try { var B = window.ARC_CMS && window.ARC_CMS.data && window.ARC_CMS.data.bank; if (B && B.acc) return B; } catch (e) { } return BANK0; }
+  var IC = {
+    cal: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 16 0v1', money: 'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01',
+    check: 'M5 12.5l4.5 4.5L19 7.5', back: 'M15 6l-6 6 6 6', x: 'M6 6l12 12M18 6L6 18', arrow: 'M5 12h14M13 6l6 6-6 6', bell: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0'
+  };
+  function svg(d, s, w) { return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  var CSS = '' +
+    '.arcx-bg{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,18,28,.55);opacity:0;transition:opacity .2s ease;font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}' +
+    '.arcx-bg.on{opacity:1}' +
+    'html.arc-tall .arcx-bg{align-items:flex-start;padding-top:var(--evm-top,16px);padding-bottom:0}' +
+    '.arcx{position:relative;width:100%;max-width:640px;height:min(88vh,820px);display:flex;flex-direction:column;background:var(--bg,#F2EDE4);color:var(--ink,#2F2C38);border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.3);transform:translateY(18px) scale(.985);transition:transform .32s cubic-bezier(.22,.61,.36,1)}' +
+    'html.arc-tall .arcx{height:var(--evm-h,760px)}' +
+    '.arcx-bg.on .arcx{transform:none}' +
+    '.arcx-page{position:static;max-width:640px;height:auto;min-height:100vh;min-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none;transform:none}' +
+    '.arcx-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--surface,#fff);border-bottom:1px solid var(--line,#E2D8C8);flex:none}' +
+    '.arcx-top b{flex:1;min-width:0;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.arcx-close{appearance:none;border:1.5px solid var(--line-2,#CFC3AF);background:transparent;color:var(--ink,#2F2C38);border-radius:10px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:none}' +
+    '.arcx-close:hover{border-color:var(--ink,#2F2C38)}' +
+    '.arcx-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:24px 18px 28px}' +
+    '.arcx-card{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}' +
+    '.arcx-steps{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:0 0 4px;padding:0;list-style:none}' +
+    '.arcx-steps li{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;position:relative;font-size:12px;font-weight:700;color:var(--muted,#625D6B)}' +
+    '.arcx-steps li+li::before{content:"";position:absolute;top:15px;right:50%;width:84px;height:2px;margin-right:17px;background:var(--line,#E2D8C8);border-radius:2px}' +
+    '.arcx-steps li.done+li::before,.arcx-steps li.cur::before{background:var(--brand,#4A3A9C)}' +
+    '.arcx-steps i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13.5px;font-weight:800;background:var(--surface,#fff);border:2px solid var(--line,#E2D8C8);color:var(--muted,#625D6B);position:relative;z-index:1;transition:background .2s,border-color .2s,color .2s}' +
+    '.arcx-steps li.cur{color:var(--ink,#2F2C38)}.arcx-steps li.cur i{background:var(--brand,#4A3A9C);border-color:var(--brand,#4A3A9C);color:var(--on-brand,#fff);box-shadow:0 0 0 5px var(--brand-soft,#ECE7F8)}' +
+    '.arcx-steps li.done i{background:var(--brand-soft,#ECE7F8);border-color:var(--brand,#4A3A9C);color:var(--brand,#4A3A9C)}' +
+    '.arcx-box{background:var(--surface,#fff);border:1px solid var(--line,#E2D8C8);border-radius:16px;padding:18px}' +
+    '.arcx-kick{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand,#4A3A9C);margin:0 0 6px}' +
+    '.arcx-kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent,#F9D35A)}' +
+    '.arcx-h{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.01em}' +
+    '.arcx-lead{margin:8px 0 0;color:var(--muted,#625D6B);font-size:14.5px;line-height:1.5}' +
+    '.arcx-facts{display:flex;flex-direction:column;gap:10px;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line,#E2D8C8)}' +
+    '.arcx-fact{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4}.arcx-fact svg{flex:none;margin-top:1px;color:var(--brand,#4A3A9C)}.arcx-fact span{color:var(--muted,#625D6B);margin-right:4px}' +
+    '.arcx-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft,#EFE8DC);font-size:14px;line-height:1.5;display:flex;gap:10px}.arcx-note svg{flex:none;margin-top:2px;color:var(--brand,#4A3A9C)}' +
+    '.arcx-sel{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--brand-soft,#ECE7F8);border:1px solid var(--brand,#4A3A9C)}' +
+    '.arcx-sel div{flex:1;min-width:0}.arcx-sel small{display:block;font-size:12px;font-weight:700;color:var(--brand,#4A3A9C)}.arcx-sel b{display:block;font-size:15px;line-height:1.3}' +
+    '.arcx-link{appearance:none;border:0;background:none;padding:6px 2px;color:var(--brand,#4A3A9C);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex:none}' +
+    '.arcx-f{display:flex;flex-direction:column;gap:7px}' +
+    '.arcx-f>label,.arcx-f>.lb{font-size:14.5px;font-weight:700;line-height:1.35}' +
+    '.arcx-req{color:#C62828;margin-left:3px}.arcx-o{font-weight:500;color:var(--muted,#625D6B)}' +
+    '.arcx-help{font-size:12.5px;color:var(--muted,#625D6B);margin-top:-3px}' +
+    '.arcx input[type=text],.arcx input[type=tel],.arcx input[type=email],.arcx textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid var(--line,#E2D8C8);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#2F2C38);font:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}' +
+    '.arcx textarea{min-height:88px;resize:vertical}' +
+    '.arcx input:focus,.arcx textarea:focus{border-color:var(--brand,#4A3A9C);box-shadow:0 0 0 3px var(--brand-soft,#ECE7F8)}' +
+    '.arcx-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.arcx-opts.one{grid-template-columns:1fr}' +
+    '.arcx-opt{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:48px;box-sizing:border-box;border:1.5px solid var(--line,#E2D8C8);border-radius:12px;background:var(--surface,#fff);cursor:pointer;transition:border-color .15s,background .15s;font-size:14.5px;font-weight:600;line-height:1.3}' +
+    '.arcx-opt input{accent-color:var(--brand,#4A3A9C);width:18px;height:18px;margin:0;flex:none}.arcx-opt span{flex:1}.arcx-opt em{font-style:normal;font-weight:800;white-space:nowrap}' +
+    '.arcx-opt:hover{border-color:var(--line-2,#CFC3AF)}.arcx-opt.on{border-color:var(--brand,#4A3A9C);background:var(--brand-soft,#ECE7F8)}' +
+    '.arcx-oth{grid-column:1/-1}' +
+    '.arcx-f.bad input[type=text],.arcx-f.bad input[type=tel],.arcx-f.bad input[type=email],.arcx-f.bad textarea,.arcx-f.bad .arcx-opt{border-color:#C62828}' +
+    '.arcx-fe{font-size:13px;font-weight:700;color:#C62828}' +
+    '.arcx-err{margin:0;padding:11px 14px;border-radius:12px;background:#FBE7E5;color:#B3261E;font-size:14px;font-weight:600}' +
+    '.arcx-foot{display:flex;gap:10px;align-items:stretch;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:var(--surface,#fff);border-top:1px solid var(--line,#E2D8C8);flex:none}' +
+    '.arcx-foot>div{max-width:520px;width:100%;margin:0 auto;display:flex;gap:10px}' +
+    '.arcx-btn{appearance:none;border:0;flex:1;min-height:52px;border-radius:14px;background:var(--brand,#4A3A9C);color:var(--on-brand,#fff);font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;transition:transform .12s,opacity .15s}' +
+    '.arcx-btn:active{transform:scale(.985)}.arcx-btn:disabled{opacity:.6;cursor:default}' +
+    '.arcx-btn.ghost{flex:none;background:transparent;color:var(--ink,#2F2C38);border:1.5px solid var(--line-2,#CFC3AF)}' +
+    '.arcx-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 2px}' +
+    '.arcx-ok i{width:60px;height:60px;border-radius:50%;background:#E3F4EA;color:#1F7A4D;display:grid;place-items:center;animation:arcxPop .45s cubic-bezier(.34,1.56,.64,1) both}' +
+    '.arcx-ok b{font-size:21px;line-height:1.25}.arcx-ok small{color:var(--muted,#625D6B);font-size:13px;font-weight:800;letter-spacing:.04em}' +
+    '.arcx-sec{margin:4px 0 -6px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#625D6B)}' +
+    '.arcx-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arcx-pm div{border:1.5px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px}' +
+    '.arcx-pm div.on{border-color:var(--brand,#4A3A9C);box-shadow:0 0 0 3px var(--brand-soft,#ECE7F8)}.arcx-pm div.off{opacity:.55}.arcx-pm b{font-size:15px}.arcx-pm small{font-size:12px;color:var(--muted,#625D6B);font-weight:700}' +
+    '.arcx-bank{border:1px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:14px;overflow:hidden}' +
+    '.arcx-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line,#E2D8C8)}.arcx-row:first-child{border-top:0}' +
+    '.arcx-row span{font-size:13px;color:var(--muted,#625D6B);width:110px;flex:none}.arcx-row b{flex:1;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.arcx-row.amt b{font-size:21px}' +
+    '.arcx-cp{appearance:none;border:1px solid var(--line,#E2D8C8);background:var(--bg,#F2EDE4);color:var(--ink,#2F2C38);border-radius:9px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;flex:none}.arcx-cp.ok{color:#1F7A4D;border-color:#1F7A4D}' +
+    '.arcx-spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:arcxSp .8s linear infinite}' +
+    '.arcx-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    'html:has(.arcx-bg),html:has(.arcx-bg) body{overflow:hidden}' +
+    '.arcx-anim{animation:arcxIn .32s cubic-bezier(.2,.75,.2,1) both}' +
+    '@keyframes arcxSp{to{transform:rotate(360deg)}}@keyframes arcxPop{from{transform:scale(.4);opacity:0}}@keyframes arcxIn{from{opacity:0;transform:translateY(10px)}}' +
+    '@media (max-width:640px){.arcx-bg{padding:0;align-items:flex-end}.arcx{max-width:none;height:100%;height:100dvh;border-radius:0}.arcx-scroll{padding:18px 16px 24px}.arcx-steps li{width:76px}.arcx-steps li+li::before{width:76px}.arcx-h{font-size:22px}.arcx-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}}' +
+    'html.arc-tall .arcx-bg{padding:0 16px}html.arc-tall .arcx{height:var(--evm-h,760px);border-radius:20px}' +
+    '@media (max-width:420px){.arcx-opts{grid-template-columns:1fr}.arcx-row{flex-wrap:wrap;row-gap:2px}.arcx-row span{width:100%}}' +
+    '@media (prefers-reduced-motion:reduce){.arcx-bg,.arcx{transition:none}.arcx-anim,.arcx-ok i{animation:none}}';
+  var VARS = ['--bg', '--surface', '--ink', '--muted', '--faint', '--line', '--line-2', '--soft', '--brand', '--brand-soft', '--on-brand', '--accent'];
+  function parseQ(l) {
+    if (l && typeof l === 'object') return l;
+    l = String(l || '').trim(); var req = /^\*/.test(l); l = l.replace(/^\*\s*/, '');
+    var m = l.match(/^(.*?)\s*\[(нэг|олон)(?:\s*сонголт)?\]\s*:?\s*(.*)$/i);
+    if (!m) return { q: l, type: /\[урт\]\s*$/i.test(l) ? 'long' : 'text', req: req, opts: [], other: '' , qq: l.replace(/\s*\[урт\]\s*$/i, '') };
+    var other = '', opts = m[3].split(/\s+\/\s+/).filter(Boolean).filter(function (o) { if (/(\.\.\.|…)$/.test(o)) { other = o.replace(/(\.\.\.|…)$/, '').trim() || 'Бусад'; return false; } return true; });
+    return { q: m[1], type: /^нэг/i.test(m[2]) ? 'one' : 'many', req: req, opts: opts, other: other };
+  }
+  function open(cfg) {
+    cfg = cfg || {};
+    if (!document.getElementById('arcx-css')) { var st = document.createElement('style'); st.id = 'arcx-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var old = document.querySelector('.arcx-bg'); if (old) old.remove();
+    var pageMode = !!cfg.mount;
+    try {
+      var de = document.documentElement, scr = (window.screen && window.screen.availHeight) || 900;
+      if (!pageMode && window.innerHeight > scr * 1.15) {
+        de.classList.add('arc-tall');
+        if (typeof cfg.y === 'number') { var H = Math.min(760, Math.round(scr * 0.8)); de.style.setProperty('--evm-h', H + 'px'); de.style.setProperty('--evm-top', Math.round(Math.max(16, Math.min(window.innerHeight - H - 16, cfg.y - H / 2))) + 'px'); }
+      }
+    } catch (e) { }
+    var bg = null, box = document.createElement('div');
+    box.className = 'arcx' + (pageMode ? ' arcx-page' : ''); box.setAttribute('role', pageMode ? 'region' : 'dialog'); if (!pageMode) box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Бүртгүүлэх: ' + (cfg.title || ''));
+    var srcEl = document.querySelector('.site') || document.documentElement, cs = getComputedStyle(srcEl);
+    VARS.forEach(function (v) { var x = cs.getPropertyValue(v); if (x && x.trim()) box.style.setProperty(v, x.trim()); });
+    if (pageMode) { cfg.mount.innerHTML = ''; cfg.mount.appendChild(box); }
+    else {
+      bg = document.createElement('div'); bg.className = 'arcx-bg'; bg.appendChild(box); document.body.appendChild(bg);
+      bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bg.classList.add('on'); }); });
+    }
+    var last = document.activeElement;
+    if (!pageMode && !window.__arcxGuard) {
+      window.__arcxGuard = true;
+      var can = function (el, dy) { return el && el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1); };
+      var guard = function (e, dy) { var b = document.querySelector('.arcx-bg'); if (!b) return; var sc = e.target && e.target.closest ? e.target.closest('.arcx-scroll') : null; if (!sc || !b.contains(sc) || !can(sc, dy)) { if (e.cancelable) e.preventDefault(); } };
+      document.addEventListener('wheel', function (e) { guard(e, e.deltaY); }, { passive: false });
+      var ty = 0;
+      document.addEventListener('touchstart', function (e) { ty = e.touches && e.touches[0] ? e.touches[0].clientY : 0; }, { passive: true });
+      document.addEventListener('touchmove', function (e) { var y = e.touches && e.touches[0] ? e.touches[0].clientY : 0; guard(e, ty - y); }, { passive: false });
+    }
+    function key(e) { if (e.key === 'Escape' && !pageMode) { e.stopPropagation(); e.preventDefault(); close(); } }
+    document.addEventListener('keydown', key, true);
+    function close(done) {
+      document.removeEventListener('keydown', key, true);
+      if (pageMode) { if (cfg.onClose) cfg.onClose(done); return; }
+      bg.classList.remove('on'); setTimeout(function () { bg.remove(); }, 220);
+      try { if (last && last.focus) last.focus({ preventScroll: true }); } catch (e) { }
+      if (cfg.onClose) cfg.onClose(done);
+    }
+    var prices = (cfg.prices || []).filter(function (p) { return p && p.v; }), sel = prices.length ? prices[0].k : '';
+    var QS = (cfg.questions || []).map(parseQ), wait = !!cfg.wait, payLater = !!cfg.payLater;
+    var online = /онлайн|zoom/i.test([cfg.when, cfg.place, cfg.time, cfg.title].join(' '));
+    var vals = { n: '', p: '', m: '' }, ansV = {};
+    function amountOf(k) { return ((prices.filter(function (p) { return p.k === k; })[0] || prices[0] || {}).v) || ''; }
+    function steps(n) {
+      var L = ['Сонголт', 'Мэдээлэл', 'Төлбөр'];
+      return '<ol class="arcx-steps" aria-label="Алхам ' + n + '/3">' + L.map(function (t, i) { var k = i + 1, c = k < n ? 'done' : (k === n ? 'cur' : ''); return '<li class="' + c + '"' + (k === n ? ' aria-current="step"' : '') + '><i>' + (k < n ? svg(IC.check, 15, 3) : k) + '</i>' + t + '</li>'; }).join('') + '</ol>';
+    }
+    function shell(n, body, foot) {
+      box.innerHTML = '<div class="arcx-top"><b>' + esc(cfg.title || 'Бүртгэл') + '</b><button type="button" class="arcx-close" data-x>' + (pageMode ? 'Буцах' : 'Хаах') + '</button></div>' +
+        '<div class="arcx-scroll"><div class="arcx-card arcx-anim">' + steps(n) + body + '</div></div>' + (foot ? '<div class="arcx-foot"><div>' + foot + '</div></div>' : '');
+      box.querySelector('[data-x]').addEventListener('click', function () { close(false); });
+      var sc = box.querySelector('.arcx-scroll'); if (sc) sc.scrollTop = 0;
+    }
+    function fact(ic, k, v) { return v ? '<div class="arcx-fact">' + svg(ic, 18) + '<div><span>' + k + ':</span>' + esc(v) + '</div></div>' : ''; }
+    /* ---------- 1. Сонголт ---------- */
+    function step1() {
+      var b = '<div class="arcx-box"><p class="arcx-kick">' + esc(cfg.kicker || (wait ? 'Хүлээлгийн жагсаалт' : 'Элсэлт сонгох')) + '</p><h2 class="arcx-h">' + esc(cfg.title || '') + '</h2>' + (cfg.lead ? '<p class="arcx-lead">' + esc(cfg.lead) + '</p>' : '');
+      var F = fact(IC.cal, 'Хугацаа', cfg.when) + fact(IC.clock, 'Цаг', cfg.time) + fact(IC.pin, 'Байршил', cfg.place) + fact(IC.user, 'Хэнд', cfg.who) + (prices.length === 1 ? fact(IC.money, prices[0].k || 'Төлбөр', prices[0].v) : '');
+      if (F) b += '<div class="arcx-facts">' + F + '</div>';
+      b += '</div>';
+      if (prices.length > 1) b += '<div class="arcx-f" data-f="o"><div class="lb">Төлбөрийн сонголт<span class="arcx-req" aria-hidden="true">*</span></div><div class="arcx-opts one" role="radiogroup">' + prices.map(function (p) { return '<label class="arcx-opt' + (p.k === sel ? ' on' : '') + '"><input type="radio" name="arcx-o" value="' + esc(p.k) + '"' + (p.k === sel ? ' checked' : '') + '><span>' + esc(p.k) + '</span><em>' + esc(p.v) + '</em></label>'; }).join('') + '</div></div>';
+      if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
+      else if (payLater) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Мэдээллээ үлдээгээрэй. Бид <b>2-3 хоногт</b> холбогдож танилцах уулзалт товлоно. Гэрээ байгуулсны дараа төлбөрөө төлнө.</span></p>';
+      shell(1, b, '<button type="button" class="arcx-btn" data-next>' + (wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : 'Үргэлжлүүлэх') + svg(IC.arrow, 18, 2.4) + '</button>');
+      [].forEach.call(box.querySelectorAll('input[name="arcx-o"]'), function (r) { r.addEventListener('change', function () { sel = r.value; [].forEach.call(box.querySelectorAll('.arcx-opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); }); }); });
+      box.querySelector('[data-next]').addEventListener('click', step2);
+      setTimeout(function () { var x = box.querySelector('[data-next]'); if (x && window.innerWidth > 760) x.focus({ preventScroll: true }); }, 60);
+    }
+    /* ---------- 2. Мэдээлэл ---------- */
+    function step2() {
+      var star = '<span class="arcx-req" aria-hidden="true">*</span>';
+      function grp(name, q) {
+        var t = q.type === 'many' ? 'checkbox' : 'radio', long = q.opts.some(function (o) { return o.length > 22; }) || q.opts.length < 2;
+        var cur = ansV[name] || [];
+        return '<div class="arcx-opts' + (long ? ' one' : '') + '" role="' + (t === 'radio' ? 'radiogroup' : 'group') + '">' + q.opts.map(function (o) { var on = cur.indexOf(o) >= 0; return '<label class="arcx-opt' + (on ? ' on' : '') + '"><input type="' + t + '" name="' + name + '" value="' + esc(o) + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('') +
+          (q.other ? '<label class="arcx-opt"><input type="' + t + '" name="' + name + '" value="__other"><span>' + esc(q.other) + '</span></label><input type="text" class="arcx-oth" data-for="' + name + '" placeholder="Бичнэ үү" hidden>' : '') + '</div>';
+      }
+      var b = '<div class="arcx-sel"><div><small>' + (wait ? 'Хүлээлгийн жагсаалт' : 'Сонгосон') + '</small><b>' + esc(cfg.title || '') + (sel && prices.length > 1 ? ' · ' + esc(sel) : '') + '</b></div><button type="button" class="arcx-link" data-back>Солих</button></div>';
+      b += '<form class="arcx-card" style="gap:18px" novalidate id="arcx-f">';
+      b += '<div class="arcx-f" data-f="n"><label for="arcx-n">' + esc(cfg.nameLabel || 'Овог, нэр') + star + '</label><input type="text" id="arcx-n" autocomplete="name" placeholder="Жишээ нь: Б.Солонго" value="' + esc(vals.n) + '"></div>';
+      b += '<div class="arcx-f" data-f="p"><label for="arcx-p">Утасны дугаар' + star + '</label><div class="arcx-help">Бүртгэлийн мэдээлэл энэ дугаарт очно</div><input type="tel" id="arcx-p" inputmode="tel" autocomplete="tel" placeholder="Жишээ нь: 9911 2233" value="' + esc(vals.p) + '"></div>';
+      b += '<div class="arcx-f" data-f="m"><label for="arcx-m">И-мэйл хаяг' + star + '</label>' + (online ? '<div class="arcx-help">Zoom холбоос энэ хаягаар очно</div>' : '') + '<input type="email" id="arcx-m" autocomplete="email" inputmode="email" placeholder="Жишээ нь: name@gmail.com" value="' + esc(vals.m) + '"></div>';
+      QS.forEach(function (q, i) {
+        var nm = 'arcx-q' + i, lab = esc(q.qq || q.q) + (q.req ? star : ' <span class="arcx-o">(заавал биш)</span>') + (q.type === 'many' ? ' <span class="arcx-o">· олныг сонгож болно</span>' : '');
+        b += '<div class="arcx-f" data-f="q' + i + '">' + (q.type === 'text' || q.type === 'long' ? '<label for="' + nm + '">' + lab + '</label>' : '<div class="lb">' + lab + '</div>');
+        if (q.type === 'text') b += '<input type="text" id="' + nm + '" value="' + esc(ansV[nm] || '') + '">';
+        else if (q.type === 'long') b += '<textarea id="' + nm + '">' + esc(ansV[nm] || '') + '</textarea>';
+        else b += grp(nm, q);
+        b += '</div>';
+      });
+      b += '<div class="arcx-hp" aria-hidden="true"><input type="text" id="arcx-w" tabindex="-1" autocomplete="off"></div><p class="arcx-err" id="arcx-e" hidden></p></form>';
+      var a = amountOf(sel);
+      shell(2, b, '<button type="button" class="arcx-btn ghost" data-back>' + svg(IC.back, 18, 2.4) + 'Буцах</button><button type="submit" form="arcx-f" class="arcx-btn" id="arcx-go"></button>');
+      var go = box.querySelector('#arcx-go');
+      function lbl() { go.textContent = wait ? 'Жагсаалтад нэмэх' : (payLater ? 'Илгээх' : (a && !payLater ? 'Бүртгүүлэх · ' + a : 'Бүртгүүлэх')); }
+      lbl();
+      [].forEach.call(box.querySelectorAll('[data-back]'), function (x) { x.addEventListener('click', function () { keep(); step1(); }); });
+      var $ = function (id) { return box.querySelector('#' + id); };
+      function clr(f) { if (!f) return; f.classList.remove('bad'); var m = f.querySelector('.arcx-fe'); if (m) m.remove(); }
+      function flag(f, msg) { f.classList.add('bad'); if (!f.querySelector('.arcx-fe')) { var m = document.createElement('small'); m.className = 'arcx-fe'; m.textContent = msg; f.appendChild(m); } }
+      [].forEach.call(box.querySelectorAll('.arcx-opts input'), function (r) { r.addEventListener('change', function () {
+        var g = r.closest('.arcx-opts');
+        [].forEach.call(g.querySelectorAll('.arcx-opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); });
+        var oth = g.querySelector('.arcx-oth'); if (oth) { var on = !!g.querySelector('input[value="__other"]:checked'); oth.hidden = !on; if (on && r.value === '__other') oth.focus(); }
+        clr(r.closest('.arcx-f'));
+      }); });
+      [].forEach.call(box.querySelectorAll('.arcx-f input[type=text],.arcx-f input[type=tel],.arcx-f input[type=email],.arcx-f textarea'), function (x) { x.addEventListener('input', function () { clr(x.closest('.arcx-f')); }); });
+      function ans(i, q) {
+        var nm = 'arcx-q' + i;
+        if (q.type === 'text' || q.type === 'long') return ($(nm).value || '').trim();
+        return [].map.call(box.querySelectorAll('input[name="' + nm + '"]:checked'), function (x) { if (x.value !== '__other') return x.value; var t = (box.querySelector('.arcx-oth[data-for="' + nm + '"]').value || '').trim(); return t ? q.other + ': ' + t : ''; }).filter(Boolean).join(', ');
+      }
+      function keep() {
+        vals.n = $('arcx-n').value; vals.p = $('arcx-p').value; vals.m = $('arcx-m').value;
+        QS.forEach(function (q, i) { var nm = 'arcx-q' + i; if (q.type === 'text' || q.type === 'long') ansV[nm] = $(nm).value; else ansV[nm] = [].map.call(box.querySelectorAll('input[name="' + nm + '"]:checked'), function (x) { return x.value; }); });
+      }
+      setTimeout(function () { var n = $('arcx-n'); if (n && window.innerWidth > 760 && !n.value) n.focus({ preventScroll: true }); }, 120);
+      $('arcx-f').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var er = $('arcx-e'); er.hidden = true;
+        var name = $('arcx-n').value.trim(), phone = $('arcx-p').value.trim(), em = $('arcx-m').value.trim(), first = null;
+        function chk(k, ok, msg) { var f = box.querySelector('[data-f="' + k + '"]'); clr(f); if (!ok) { flag(f, msg); if (!first) first = f; } }
+        chk('n', name.length >= 2, 'Овог, нэрээ бичнэ үү');
+        chk('p', phone.replace(/\D/g, '').length >= 8, 'Утасны дугаараа бүтэн бичнэ үү');
+        chk('m', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), 'И-мэйл хаягаа зөв бичнэ үү');
+        var A = QS.map(function (q, i) { var v = ans(i, q); if (q.req) chk('q' + i, !!v, q.type === 'text' || q.type === 'long' ? 'Энэ асуултад хариулна уу' : 'Сонголтоо хийнэ үү'); return { q: q.qq || q.q, a: v }; });
+        if (first) { var fi = first.querySelector('input:not([hidden]),textarea'); try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { } if (fi) setTimeout(function () { fi.focus({ preventScroll: true }); }, 250); return; }
+        keep();
+        go.disabled = true; go.innerHTML = '<span class="arcx-spin"></span> Илгээж байна';
+        var body = { action: 'register', event: cfg.id, name: name, phone: phone, email: em, option: sel, note: wait ? 'Хүлээлгийн жагсаалт' : '', website: $('arcx-w').value, extra: A };
+        function fail(m) { er.textContent = m; er.hidden = false; go.disabled = false; lbl(); try { er.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { } }
+        if (cfg.dry) { setTimeout(function () { step3(body, { ok: true, no: 1001, amount: a }); }, 400); return; }
+        fetch(cfg.api || api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok) { step3(body, j); return; }
+          fail({ full: 'Уучлаарай, суудал дүүрчихлээ.', closed: 'Энэ сургалтын бүртгэл хаагдсан байна.', event: 'Энэ сургалт олдсонгүй.', invalid: 'Нэр, утсаа шалгана уу.', busy: 'Түр завгүй байна, дахин оролдоно уу.' }[j && j.error] || 'Илгээж чадсангүй. Дахин оролдоно уу.');
+        }).catch(function () { fail('Холболт амжилтгүй боллоо. Интернэтээ шалгаад дахин оролдоно уу.'); });
+      });
+    }
+    /* ---------- 3. Төлбөр ---------- */
+    function row(k, v, copy, cls) { return '<div class="arcx-row' + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><b>' + esc(v) + '</b>' + (copy ? '<button type="button" class="arcx-cp" data-v="' + esc(copy === true ? v : copy) + '">Хуулах</button>' : '') + '</div>'; }
+    function step3(b, j) {
+      var amount = j.amount || amountOf(b.option), ref = (j.no ? j.no + ' ' : '') + b.phone.replace(/\s+/g, ''), bank = cfg.bank && cfg.bank.acc ? cfg.bank : bank0();
+      var pay = !wait && !payLater && amount && /\d/.test(amount);
+      var h = '<div class="arcx-box arcx-ok"><i>' + svg(IC.check, 28, 2.8) + '</i><b>' + (j.dup ? 'Та аль хэдийн бүртгүүлсэн байна' : (wait ? 'Хүлээлгийн жагсаалтад нэмэгдлээ' : 'Бүртгэл хүлээн авлаа')) + '</b>' + (j.no ? '<small>БҮРТГЭЛИЙН ДУГААР #' + esc(j.no) + '</small>' : '') + '</div>';
+      if (pay) {
+        h += '<p class="arcx-sec">Төлбөрөө төлөх</p>';
+        h += '<div class="arcx-pm"><div class="on"><b>Дансаар</b><small>Одоо боломжтой</small></div><div class="off" aria-disabled="true"><b>QPay</b><small>Тун удахгүй</small></div></div>';
+        h += '<div class="arcx-bank">' + row('Төлөх дүн', amount, String(amount).replace(/[^\d]/g, ''), 'amt') + row('Банк', bank.name) + row('Данс', bank.acc, true) + row('Хүлээн авагч', bank.holder) + row('Гүйлгээний утга', ref, true) + '</div>';
+        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Гүйлгээний утгыг яг ингэж бичээрэй. Төлбөр орсны дараа <b>24-48 цагт</b> бүртгэл баталгаажсан мессеж илгээнэ.</span></p>';
+      } else if (wait) {
+        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Дараагийн элсэлт зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөх шаардлагагүй.</span></p>';
+      } else {
+        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид <b>2-3 хоногт</b> таны утсаар холбогдож дэлгэрэнгүй мэдээлэл өгнө. Төлбөрийн нөхцөлийг уулзалтын дараа тохирно.</span></p>';
+      }
+      shell(3, h, '<button type="button" class="arcx-btn" data-fin>Болсон</button>');
+      box.querySelector('[data-fin]').addEventListener('click', function () { close(true); });
+      [].forEach.call(box.querySelectorAll('.arcx-cp'), function (c) { c.addEventListener('click', function () {
+        var v = c.getAttribute('data-v'), ok = function () { c.textContent = 'Хуулсан'; c.classList.add('ok'); setTimeout(function () { c.textContent = 'Хуулах'; c.classList.remove('ok'); }, 1600); };
+        try { navigator.clipboard.writeText(v).then(ok, function () { }); } catch (e) { var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e2) { } t.remove(); }
+      }); });
+      if (cfg.onDone) try { cfg.onDone(j); } catch (e) { }
+    }
+    if (cfg.start === 2) step2(); else step1();
+    return { close: close };
+  }
+  window.ARCReg = { open: open, parseQ: parseQ };
+})();

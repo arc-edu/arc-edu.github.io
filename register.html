@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
+:root{--surface:var(--card);--line-2:var(--line2);--soft:rgba(120,100,70,.08)}
 :root{--bg:#F2EDE4;--card:#FFFFFF;--ink:#2F2C38;--muted:#625D6B;--line:#E2D8C8;--line2:#CFC3AF;--brand:#4A3A9C;--brand-soft:#ECE8FA;--on-brand:#fff;--ok:#1F7A4D;--ok-soft:#E3F4EA;--bad:#B3261E;--bad-soft:#FBE7E5;--sun:#F7D154}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1920;--card:#2B2833;--ink:#ECE8F1;--muted:#B4AEBE;--line:#38343F;--line2:#4A4552;--brand:#B9AAF5;--brand-soft:#332C4F;--on-brand:#1B1920;--ok:#7FD7A6;--ok-soft:#17321F;--bad:#FF9D94;--bad-soft:#3D1A18}}
 :root[data-theme="dark"]{--bg:#1B1920;--card:#2B2833;--ink:#ECE8F1;--muted:#B4AEBE;--line:#38343F;--line2:#4A4552;--brand:#B9AAF5;--brand-soft:#332C4F;--on-brand:#1B1920;--ok:#7FD7A6;--ok-soft:#17321F;--bad:#FF9D94;--bad-soft:#3D1A18}
@@ -114,6 +115,7 @@ input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--
   <div id="main"><div class="state">Ачаалж байна...</div></div>
 </div>
 <script src="/content.js"></script>
+<script src="/regkit.js"></script>
 <script>
 (function () {
 'use strict';
@@ -137,12 +139,31 @@ $('close').addEventListener('click', function () { try { parent.postMessage({ ty
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && embed) { try { parent.postMessage({ type: 'arc-reg-close' }, location.origin); } catch (er) { } } });
 function state(html) { $('main').innerHTML = '<div class="card fade state">' + html + '</div>'; }
 
+function kit(cfg) {
+  if (!window.ARCReg) return false;
+  var w = document.querySelector('.wrap'); if (w) w.style.display = 'none';
+  var m = document.createElement('div'); document.body.appendChild(m);
+  cfg.mount = m;
+  cfg.onClose = function (done) {
+    if (embed) { try { parent.postMessage({ type: 'arc-reg-close' }, location.origin); } catch (e) { } return; }
+    if (!done && history.length > 1) history.back(); else location.href = cfg.back || '/events.html';
+  };
+  window.ARCReg.open(cfg);
+  return true;
+}
 (C.ready || Promise.resolve()).then(function () {
   var E = ((C.data || {}).events || []).filter(function (e) { return e.id === id; })[0];
+  var PR = ((C.data || {}).programs || []).filter(function (x) { return x.id === id && x.parent; })[0];
+  if (!E && PR) {
+    if (PR.reg === 'closed' || PR.reg === 'phone') { state('Энэ сургалтын бүртгэл одоогоор хаалттай байна. Лавлах: 9900-6033'); return; }
+    if (kit({ id: PR.id, title: PR.t, kicker: 'Хөтөлбөр', lead: PR.aud, when: PR.dur, time: PR.sched, place: PR.place, who: PR.who, prices: PR.prices || [], questions: PR.questions || [], wait: PR.reg === 'wait', payLater: PR.payLater && PR.reg !== 'wait', back: '/programs.html#' + PR.id,
+      nameLabel: PR.parent === 'parents' ? 'Эцэг эх, асран хамгаалагчийн овог, нэр' : 'Сурагчийн овог, нэр' })) return;
+  }
   if (!E) { state('Энэ эвент олдсонгүй. <br><br><a href="/events.html">Эвентүүдийг харах</a>'); return; }
   $('ev').innerHTML = '<div class="ev fade">' + (E.poster ? '<img src="' + esc(src(E.poster)) + '" alt="">' : '') + '<div><div class="t">' + esc(E.title) + '</div><div class="w">' + esc(when(E)) + '</div><span class="left hide" id="left"></span></div></div>';
   if (E.reg === 'full') { state('<b>Суудал дүүрсэн</b><br>Энэ эвентийн бүртгэл дууссан байна. Дараагийн эвентүүдийг <a href="/events.html" target="_top">эндээс</a> харна уу.'); return; }
   if (E.reg !== 'open') { state('Энэ эвентийн бүртгэл одоогоор нээлттэй биш байна.' + (E.contact ? '<br>Лавлах: ' + esc(E.contact) : '')); return; }
+  if (kit({ id: E.id, title: E.title, kicker: 'Эвент', when: when(E), place: /zoom|онлайн/i.test([E.time, E.note].join(' ')) ? 'Онлайн (Zoom)' : '', prices: E.prices || [], questions: E.questions || [], bank: E.bank, back: '/events.html#ev-' + E.id })) return;
   form(E);
   if (API && E.cap) fetch(API + '?counts=1').then(function (r) { return r.json(); }).then(function (j) {
     var n = (j.counts || {})[E.id] || 0, left = E.cap - n, el = $('left');

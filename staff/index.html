@@ -340,7 +340,7 @@ var need = {
   'Баг': ['Нэр', 'Албан тушаал', 'Зураг', 'Боловсрол', 'Ажлын туршлага', 'Хариуцдаг ажил', 'Харуулах'],
   'Зургийн цомог': ['Зураг', 'Шошго', 'Ангилал', 'Тайлбар', 'Харуулах'],
   'Нүүр тууз': ['Төрөл', 'Зураг', 'Зургийн тайлбар', 'Холбоосын нэр', 'Холбоос', 'Өнгө', 'Харуулах'],
-  'Хөтөлбөр': ['ID', 'Нэр', 'Товч', 'Зураг', 'Харуулах'],
+  'Хөтөлбөр': ['ID', 'Нэр', 'Товч', 'Зураг', 'Харуулах', 'Эцэг', 'Тайлбар', 'Хэнд', 'Хугацаа', 'Хуваарь', 'Байршил', 'Үнэ', 'Агуулга', 'Шаардлага', 'Багш', 'Эвент ID', 'Бүртгэл', 'Төлбөр', 'Нэмэлт асуулт', 'Дүрс'],
   'BP курс': ['ID', 'Нэр', 'Товч', 'Зураг', 'Түгжээтэй', 'Харуулах'],
   'BP хичээл': ['Курс ID', 'Нэр', 'Үргэлжлэх', 'Тайлбар'],
   'BP нийтлэл': ['ID', 'Ангилал', 'Дээр тогтоох', 'Хэн', 'Үүрэг', 'Зураг', 'Огноо', 'Гарчиг', 'Агуулга', 'Like', 'Сэтгэгдэл', 'Харуулах'],
@@ -542,6 +542,7 @@ function rRegs(body) {
   /* Events: everything that has registrations, plus events still taking on-site registrations. */
   var EV = {}, order = [], today0 = today();
   (rows('Эвент') || []).forEach(function (e) { var id = String(e['ID'] || '').trim(); if (!id) return; EV[id] = { id: id, name: e['Нэр'] || id, start: e['Эхлэх'] || '', end: e['Дуусах'] || e['Эхлэх'] || '', open: e['Бүртгэл'] === 'Нээлттэй' && e['Бүртгэлийн арга'] !== 'Линк', cap: parseInt(String(e['Суудлын тоо'] || '').replace(/\D/g, ''), 10) || 0, regs: [] }; });
+  (rows('Хөтөлбөр') || []).forEach(function (x) { var id = String(x['ID'] || '').trim(); if (!id || !String(x['Эцэг'] || '').trim() || EV[id]) return; var st = String(x['Бүртгэл'] || 'Нээлттэй').trim(); EV[id] = { id: id, name: x['Нэр'] || id, start: '', end: '', open: (st === 'Нээлттэй' || st === 'Хүлээлгийн жагсаалт') && yes(x['Харуулах'] || 'Тийм'), cap: 0, regs: [] }; });
   RDATA.forEach(function (r) { var id = r['Эвент ID'] || '?'; if (!EV[id]) EV[id] = { id: id, name: r['Эвент'] || id, start: '', end: '', open: false, cap: 0, regs: [] }; EV[id].regs.push(r); });
   Object.keys(EV).forEach(function (id) { var e = EV[id], past = e.end && e.end < today0; if (e.regs.length || (e.open && !past)) order.push(e); });
   order.sort(function (x, y) { var px = x.end && x.end < today0 ? 1 : 0, py = y.end && y.end < today0 ? 1 : 0; if (px !== py) return px - py; return px ? (y.start || '').localeCompare(x.start || '') : (x.start || '9').localeCompare(y.start || '9'); });
@@ -1091,7 +1092,7 @@ function rGallery(body) {
 }
 
 /* ---------- Цэс ---------- */
-var PAGES = [['index.html', 'Нүүр'], ['programs.html', 'Хөтөлбөрүүд'], ['programs.html#tr', 'Хөтөлбөр: Teen Researcher'], ['programs.html#prep', 'Хөтөлбөр: College Prep'], ['programs.html#skills', 'Хөтөлбөр: Ур чадвар'], ['programs.html#parents', 'Хөтөлбөр: Эцэг эх'], ['events.html', 'Эвент, хуанли'], ['about.html', 'Бидний тухай'], ['news.html', 'Нийтлэлүүд'], ['wins.html', 'Амжилтууд'], ['gallery.html', 'Зургийн цомог'], ['community.html', 'Best Parents'], ['apply.html', 'Бүртгэл, холбоо барих']];
+var PAGES = [['index.html', 'Нүүр'], ['programs.html', 'Хөтөлбөрүүд'], ['programs.html#tr', 'Хөтөлбөр: Teen Researcher'], ['programs.html#prep', 'Хөтөлбөр: College Prep'], ['programs.html#skills', 'Хөтөлбөр: Ур чадвар'], ['programs.html#parents', 'Хөтөлбөр: Эцэг эх'], ['programs.html#prep-us', 'College Prep: АНУ'], ['programs.html#prep-jp', 'College Prep: Япон'], ['programs.html#prep-express', 'College Prep: Express'], ['programs.html#prep-sos', 'Application SOS'], ['events.html', 'Эвент, хуанли'], ['about.html', 'Бидний тухай'], ['news.html', 'Нийтлэлүүд'], ['wins.html', 'Амжилтууд'], ['gallery.html', 'Зургийн цомог'], ['community.html', 'Best Parents'], ['apply.html', 'Бүртгэл, холбоо барих']];
 function menuTree() {
   var R = rows('Цэс'), ord = R.map(function (r, i) { return { r: r, i: i, o: parseFloat(r['Дараалал']) }; }).sort(function (a, b) { return (isNaN(a.o) ? 1e9 : a.o) - (isNaN(b.o) ? 1e9 : b.o) || a.i - b.i; }).map(function (x) { return x.r; });
   var tops = ord.filter(function (r) { var p = String(r['Байрлал'] || '').trim(); return !p || p === 'Дээд цэс'; });
@@ -1172,14 +1173,57 @@ function rMarquee(body) {
 }
 
 /* ---------- Хөтөлбөр ---------- */
+var PROG_IC = [['globe', 'Бөмбөрцөг'], ['cap', 'Малгай'], ['bolt', 'Аянга'], ['life', 'Аврах цагираг'], ['talk', 'Яриа'], ['pen', 'Үзэг'], ['seed', 'Соёо'], ['map', 'Газрын зураг'], ['target', 'Бай'], ['research', 'Томруулдаг шил'], ['family', 'Гэр бүл']];
 function rPrograms(body) {
-  var t = 'Хөтөлбөр';
-  if (view.i !== null && rows(t)[view.i]) { var r = rows(t)[view.i];
+  var t = 'Хөтөлбөр', R = rows(t);
+  if (view.i !== null && R[view.i]) {
+    var r = R[view.i], par = String(r['Эцэг'] || '').trim();
+    if (par) return rProgSub(body, t, r);
     bar(r['Нэр'] || 'Хөтөлбөр', function () { go(t, null); });
-    return add(body, h('div', { class: 'form' }, showSw(t, r), fld('Нэр', txt(t, r, 'Нэр')), fld('Товч', txt(t, r, 'Товч')), fld('Зураг', imgPick(t, r, 'Зураг')), h('div', { class: 'hint', text: 'Хөтөлбөрийн дэлгэрэнгүй бичвэрийг "Бичвэр, орчуулга" хэсгээс засна.' }))); }
+    var f = h('div', { class: 'form' }, showSw(t, r), fld('Нэр', txt(t, r, 'Нэр')), fld('Товч', txt(t, r, 'Товч'), 'Нэрийн доор жижгээр гарна.'), fld('Тайлбар', txt(t, r, 'Тайлбар', 'Хөтөлбөрийн товч танилцуулга', true)), fld('Зураг', imgPick(t, r, 'Зураг')));
+    add(body, f);
+    var id = String(r['ID'] || '').trim();
+    if (id === 'tr') { body.appendChild(h('div', { class: 'hint', style: 'margin-top:14px', text: 'Teen Researcher-ийн дэлгэрэнгүй бичвэрийг "Бичвэр, орчуулга" хэсгээс засна.' })); return; }
+    body.appendChild(h('h3', { class: 'subh', style: 'margin:22px 0 8px;font-size:15px', text: 'Сургалтын төрлүүд' }));
+    body.appendChild(h('div', { class: 'hint', style: 'margin:0 0 10px', text: 'Сайт дээр том картаар харагдана. Дарж засна, сумаар дарааллыг солино.' }));
+    body.appendChild(list(t, { order: true, thumb: 'Зураг', filter: function (x) { return String(x['Эцэг'] || '').trim() === id; }, title: function (x) { return x['Нэр']; }, sub: function (x) { return [x['Товч'], x['Бүртгэл']].filter(Boolean).join(' · '); }, empty: 'Төрөл нэмээгүй байна.' }));
+    body.appendChild(h('div', { style: 'margin-top:10px' }, h('button', { type: 'button', class: 'btn', onClick: function () {
+      var n = R.filter(function (x) { return String(x['Эцэг'] || '').trim() === id; }).length + 1;
+      addRow(t, { 'ID': id + '-' + Date.now().toString(36).slice(-4), 'Эцэг': id, 'Нэр': 'Шинэ сургалт', 'Харуулах': 'Тийм', 'Бүртгэл': 'Нээлттэй', 'Төлбөр': 'Бүртгэлийн дараа' });
+    } }, svg(UI.plus), 'Төрөл нэмэх')));
+    return;
+  }
   bar('Хөтөлбөрүүд');
-  body.appendChild(h('div', { class: 'hint', style: 'margin:0 0 10px', text: 'Чирж эсвэл сумаар дарааллыг солино. Нүдээр түр нууна.' }));
-  body.appendChild(list(t, { order: true, thumb: 'Зураг', noDel: true, title: function (r) { return r['Нэр']; }, sub: function (r) { return r['Товч']; } }));
+  body.appendChild(h('div', { class: 'hint', style: 'margin:0 0 10px', text: 'Хөтөлбөр дээр дарж сургалтын төрлүүдийг нь засна. Сумаар дарааллыг солино, нүдээр түр нууна.' }));
+  body.appendChild(list(t, { order: true, thumb: 'Зураг', noDel: true, filter: function (x) { return !String(x['Эцэг'] || '').trim(); }, title: function (x) { return x['Нэр']; }, sub: function (x) { var id = String(x['ID'] || '').trim(); var n = R.filter(function (y) { return String(y['Эцэг'] || '').trim() === id; }).length; return (x['Товч'] || '') + (n ? ' · ' + n + ' төрөл' : ''); } }));
+}
+function rProgSub(body, t, r) {
+  var R = rows(t), par = String(r['Эцэг']).trim(), P = R.filter(function (x) { return String(x['ID'] || '').trim() === par; })[0];
+  bar(r['Нэр'] || 'Сургалт', function () { go(t, P ? R.indexOf(P) : null); }, h('a', { class: 'btn sm', href: '/programs.html#' + encodeURIComponent(r['ID'] || ''), target: '_blank', rel: 'noopener' }, 'Сайт дээр харах'));
+  var evIds = ['(холбоогүй)'].concat((rows('Эвент') || []).map(function (e) { return String(e['ID'] || '').trim(); }).filter(Boolean));
+  if (!r['Эвент ID']) r['Эвент ID'] = '';
+  var evSel = h('select'); evIds.forEach(function (o) { var e = (rows('Эвент') || []).filter(function (x) { return String(x['ID'] || '').trim() === o; })[0]; evSel.appendChild(h('option', { value: o === '(холбоогүй)' ? '' : o, text: e ? (e['Нэр'] + ' · ' + (e['Эхлэх'] || '')) : o })); });
+  evSel.value = r['Эвент ID'] || ''; evSel.addEventListener('change', function () { r['Эвент ID'] = evSel.value; touch(t); });
+  var f = h('div', { class: 'form' },
+    showSw(t, r),
+    fld('Нэр', txt(t, r, 'Нэр', 'Жишээ: Японы их сургууль')),
+    fld('Товч', txt(t, r, 'Товч', 'Жишээ: 2 өдрийн эрчимжүүлсэн сургалт'), 'Картан дээр нэрийн доор гарна.'),
+    fld('Тайлбар', txt(t, r, 'Тайлбар', 'Энэ сургалт юу вэ, хэнд зориулсан бэ', true)),
+    fld('Зураг', imgPick(t, r, 'Зураг')),
+    h('div', { class: 'row2' }, fld('Хэнд', txt(t, r, 'Хэнд', '10, 11-р ангийн сурагчид')), fld('Хугацаа', txt(t, r, 'Хугацаа', '2 өдөр'))),
+    h('div', { class: 'row2' }, fld('Хуваарь', txt(t, r, 'Хуваарь', 'Мягмар, Баасан 17:00-19:00')), fld('Байршил', txt(t, r, 'Байршил', 'Эдү Парк төв'))),
+    fld('Үнэ', txt(t, r, 'Үнэ', 'Төлбөр: 290,000₮', true), 'Мөр бүрт нэг үнэ. "Нэр: дүн" хэлбэрээр. Олон мөр бол бүртгүүлэгч сонгоно.'),
+    fld('Сургалтаас юу авах вэ', listEd(t, r, 'Агуулга', 'Нэг давуу тал')),
+    fld('Анхаарах зүйл', listEd(t, r, 'Шаардлага', 'Шаардлага, нөхцөл')),
+    fld('Багш', txt(t, r, 'Багш', 'Нэр, товч танилцуулга')),
+    fld('Холбоотой эвент', evSel, 'Сонговол дараагийн ангийн огноо, үнэ, бүртгэл тэр эвентээс автоматаар авна. Эвент дуусмагц доорх бүртгэлийн төлөв хэрэглэгдэнэ.'),
+    fld('Бүртгэл', sel(t, r, 'Бүртгэл', ['Нээлттэй', 'Хүлээлгийн жагсаалт', 'Утсаар', 'Хаагдсан']), 'Хүлээлгийн жагсаалт: дараагийн анги зарлагдахад мэдэгдэх хүмүүсийг бүртгэнэ, төлбөр авахгүй.'),
+    fld('Төлбөр', sel(t, r, 'Төлбөр', ['Бүртгэлийн дараа', 'Гэрээгээр']), 'Гэрээгээр: бүртгүүлэгчид дансны мэдээлэл гаргахгүй, та холбогдож тохирно.'),
+    fld('Бүртгэлийн асуултууд', qEd(t, r, 'Нэмэлт асуулт'), 'Овог нэр, утас, и-мэйлийг автоматаар асууна. Холбоотой эвент сонгосон бол тэр эвентийн асуултыг ашиглана.'),
+    fld('Дүрс', sel(t, r, 'Дүрс', PROG_IC.map(function (x) { return x[0]; })), 'Картан дээрх жижиг тэмдэг.'),
+    delBtn(t, R.indexOf(r), 'Энэ сургалтыг')
+  );
+  add(body, f);
 }
 
 /* ---------- Best Parents ---------- */

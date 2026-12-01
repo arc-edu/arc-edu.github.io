@@ -1928,7 +1928,7 @@ var posts = this.posts().filter(function (p) { var ph = /^\s*\[/; return !ph.tes
 var T = this.today();
 var evs = this.events().filter(function (e) { return e.aud === 'parent'; }).map(function (e) {
   var i = self.evInfo(e, T);
-  return { title: e.title, when: i.whenFull, day: i.day, mon: i.mon, isPast: i.isPast, cls: 'bp-ev' + (i.isPast ? ' is-past' : ''), badge: i.badge, badgeClass: i.badgeClass };
+  return { title: e.title, when: i.whenFull, day: i.day, mon: i.mon, dpill: i.dpill, isPast: i.isPast, cls: 'bp-ev' + (i.isPast ? ' is-past' : ''), badge: i.badge, badgeClass: i.badgeClass };
 });
 return {
   tabs: tabs, isFeed: cur === 'feed', isClass: cur === 'class' && !C, isLesson: cur === 'class' && !!C, isCal: cur === 'cal', isAbout: cur === 'about',

@@ -2498,7 +2498,7 @@ var defs = [{ id: 'all', label: 'Бүгд' }].concat(this.catList('events', [{ i
 var filters = defs.map(function (d) { return { label: d.label, pressed: d.id === f ? 'true' : 'false', pick: function () { self.setState({ filter: d.id }); } }; });
 function card(e) {
   var i = self.evInfo(e, T);
-  return { id: e.id, title: e.title, poster: e.poster, day: i.day, mon: i.mon, whenFull: i.whenFull, badge: i.badge, badgeClass: i.badgeClass, aud: i.aud, price: i.price, isPast: i.isPast,
+  return { id: e.id, title: e.title, poster: e.poster, day: i.day, mon: i.mon, dpill: i.dpill, whenFull: i.whenFull, badge: i.badge, badgeClass: i.badgeClass, aud: i.aud, price: i.price, isPast: i.isPast,
     timeLine: e.time ? e.time : i.when, aria: e.title + ', ' + i.when + ': дэлгэрэнгүй', open: function () { self.setState({ open: e.id }); } };
 }
 var cards = list.map(card);

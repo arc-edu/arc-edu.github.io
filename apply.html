@@ -1874,7 +1874,7 @@ pageVals() {
 var self = this, T = this.today();
 var open = this.events().filter(function (e) { return e.end >= T && e.reg === 'open' && e.link; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }).map(function (e) {
   var i = self.evInfo(e, T);
-  return { title: e.title, day: i.day, mon: i.mon, whenFull: i.whenFull, link: e.link, aria: e.title + ': бүртгүүлэх (шинэ цонхонд нээгдэнэ)',
+  return { title: e.title, day: i.day, mon: i.mon, dpill: i.dpill, whenFull: i.whenFull, link: e.link, aria: e.title + ': бүртгүүлэх (шинэ цонхонд нээгдэнэ)',
     priceAll: e.prices.map(function (p) { return e.prices.length > 1 ? p.k + ' ' + p.v : p.v; }).join(' | ') };
 });
 return { open: open, noOpen: open.length === 0 };

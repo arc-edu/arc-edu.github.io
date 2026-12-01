@@ -2024,7 +2024,7 @@ pageVals() {
 var self = this, T = this.today();
 var up = this.events().filter(function (e) { return e.end >= T; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }).slice(0, 2).map(function (e) {
   var i = self.evInfo(e, T);
-  return { title: e.title, day: i.day, mon: i.mon, whenFull: i.whenFull, badge: i.badge, badgeClass: i.badgeClass, aud: i.aud, price: i.price, aria: e.title + ': дэлгэрэнгүй', poster: e.poster || '', href: 'events.html#ev-' + encodeURIComponent(e.id) };
+  return { title: e.title, day: i.day, mon: i.mon, dpill: i.dpill, whenFull: i.whenFull, badge: i.badge, badgeClass: i.badgeClass, aud: i.aud, price: i.price, aria: e.title + ': дэлгэрэнгүй', poster: e.poster || '', href: 'events.html#ev-' + encodeURIComponent(e.id) };
 });
 var nx = this.events().filter(function (e) { return e.start > T && e.reg === 'open'; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
 var M = [

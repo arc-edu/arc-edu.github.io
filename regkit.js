@@ -161,7 +161,7 @@ if (!window.ARCReg) (function () {
     function persist() { if (vals.n || vals.p || vals.m) wr(ME, { n: vals.n, p: vals.p, m: vals.m }); wr(DK, { a: ansV, s: sel }); }
     function amountOf(k) { return ((prices.filter(function (p) { return p.k === k; })[0] || prices[0] || {}).v) || ''; }
     function steps(n) {
-      var L = ['Сонголт', 'Мэдээлэл', 'Төлбөр'];
+      var L = ['Сонголт', 'Мэдээлэл', payLater ? 'Илгээх' : 'Төлбөр'];
       if (cfg.request) { L = ['Мэдээлэл', 'Илгээсэн']; n = n - 1; }
       return '<ol class="arcx-steps" aria-label="Алхам ' + n + '/' + L.length + '">' + L.map(function (t, i) { var k = i + 1, c = k < n ? 'done' : (k === n ? 'cur' : ''); return '<li class="' + c + '"' + (k === n ? ' aria-current="step"' : '') + '><i>' + (k < n ? svg(IC.check, 15, 3) : k) + '</i>' + t + '</li>'; }).join('') + '</ol>';
     }
@@ -184,7 +184,7 @@ if (!window.ARCReg) (function () {
       if (cfg.priceNote && !wait && !payLater) b += '<p class="arcx-note">' + svg(IC.clock, 18) + '<span>' + esc(cfg.priceNote) + '</span></p>';
       if (wait && cfg.announce) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>' + (/зарлагд/i.test(cfg.announce) ? 'Сургалт <b>' + esc(cfg.announce) + '</b>. Бүртгүүлбэл зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ.' : '<b>' + esc(cfg.announce) + '.</b> Хүлээлгийн жагсаалтад бүртгүүлбэл суудал гарахад хамгийн түрүүнд мэдэгдэнэ.') + '</span></p>';
       else if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
-      else if (payLater && cfg.notes && cfg.notes.length) b += '';
+      else if (payLater && cfg.notes && cfg.notes.length) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span><b>Одоо төлбөр төлөхгүй.</b> Эхлээд бүртгүүлнэ. Бид эргэн холбогдож цагийг баталгаажуулсны дараа төлбөрөө төлнө.</span></p>';
       else if (payLater) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Мэдээллээ үлдээгээрэй. Бид <b>2-3 хоногт</b> холбогдож танилцах уулзалт товлоно. Гэрээ байгуулсны дараа төлбөрөө төлнө.</span></p>';
       shell(1, b, '<button type="button" class="arcx-btn" data-next>' + (wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : 'Үргэлжлүүлэх') + svg(IC.arrow, 18, 2.4) + '</button>');
       [].forEach.call(box.querySelectorAll('input[name="arcx-o"]'), function (r) { r.addEventListener('change', function () { sel = r.value; persist(); [].forEach.call(box.querySelectorAll('.arcx-opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); }); }); });

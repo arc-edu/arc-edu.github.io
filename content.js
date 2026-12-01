@@ -58,7 +58,7 @@
     s = String(s || '').trim(); if (!s) return ''; var m;
     if ((m = s.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) || (m = s.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([\w-]+)/)) || (m = s.match(/docs\.google\.com\/uc\?(?:.*&)?id=([\w-]+)/)))
       return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1600';
-    if (/^\/?images\//.test(s) && s.indexOf('?') < 0) s += '?v=20261201c';
+    if (/^\/?images\//.test(s) && s.indexOf('?') < 0) s += '?v=20261201d';
     return s;
   }
   function shown(r) { return !no(r['Харуулах']); }

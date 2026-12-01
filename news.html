@@ -56,7 +56,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var f=null
 var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');if(spec)return;
 var done={};function pf(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.origin!==location.origin)return;var u=a.href.split('#')[0];if(done[u]||u===location.href.split('#')[0])return;done[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
 document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});})();</script>
-<script src="./content.js?v=20261201c"></script>
+<script src="./content.js?v=20261201d"></script>
 <script src="./register.js" defer></script>
 <script src="./support.js"></script>
 </head>
@@ -1183,6 +1183,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <li><a href="programs.html#skills">Ур чадварын сургалт</a></li>
 <li><a href="programs.html#tr">Teen Researcher</a></li>
 <li><a href="programs.html#teachers">ЕБС-ийн багш нарт</a></li>
+<li><a href="programs.html#grad">Grad School</a></li>
 <li><a href="events.html">Эвент, хуанли</a></li>
 <li><a href="corporate.html">Байгууллагын сургалт</a></li>
 </ul>
@@ -1272,7 +1273,8 @@ return [
       { t: 'College Prep', d: 'АНУ, Японы их сургуулийн элсэлт, эрчимжүүлсэн сургалт', href: 'programs.html#prep', icon: I.cap },
       { t: 'Ур чадварын сургалт', d: 'Илтгэл, мэтгэлцээн, эсээ бичих', href: 'programs.html#skills', icon: I.talk },
       { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research },
-      { t: 'ЕБС-ийн багш нарт', d: 'Анги удирдсан багш нарын сургалт', href: 'programs.html#teachers', icon: 'M3 4h18v12H3zM12 16v3M8 21l4-2 4 2M7 9h6M7 12h4' }
+      { t: 'ЕБС-ийн багш нарт', d: 'Анги удирдсан багш нарын сургалт', href: 'programs.html#teachers', icon: 'M3 4h18v12H3zM12 16v3M8 21l4-2 4 2M7 9h6M7 12h4' },
+      { t: 'Grad School', d: 'Магистрын өргөдлийн воркшоп', href: 'programs.html#grad', icon: 'M3 9l9-5 9 5-9 5-9-5zM7 11v5c3 2 7 2 10 0v-5' }
     ] },
     { h: 'Эвентүүд', items: [
       { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal },

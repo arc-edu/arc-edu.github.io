@@ -1810,11 +1810,18 @@ if (!window.ARCReg) (function () {
     '.arcx-btn{appearance:none;border:0;flex:1;min-height:52px;border-radius:14px;background:var(--brand,#4A3A9C);color:var(--on-brand,#fff);font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;transition:transform .12s,opacity .15s}' +
     '.arcx-btn:active{transform:scale(.985)}.arcx-btn:disabled{opacity:.6;cursor:default}' +
     '.arcx-btn.ghost{flex:none;background:transparent;color:var(--ink,#2F2C38);border:1.5px solid var(--line-2,#CFC3AF)}' +
-    '.arcx-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 2px}' +
+    '.arcx-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 2px}.arcx-ok.sm{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:2px 12px}.arcx-ok.sm i{width:44px;height:44px;grid-row:span 2}.arcx-ok.sm i svg{width:22px;height:22px}.arcx-ok.sm b{font-size:17px}' +
     '.arcx-ok i{width:60px;height:60px;border-radius:50%;background:#E3F4EA;color:#1F7A4D;display:grid;place-items:center;animation:arcxPop .45s cubic-bezier(.34,1.56,.64,1) both}' +
     '.arcx-ok b{font-size:21px;line-height:1.25}.arcx-ok small{color:var(--muted,#625D6B);font-size:13px;font-weight:800;letter-spacing:.04em}' +
     '.arcx-sec{margin:4px 0 -6px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#625D6B)}' +
-    '.arcx-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arcx-pm div{border:1.5px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px}' +
+    '.arcx-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arcx-pm button{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1.5px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px;min-height:56px}.arcx-pm button.on{border-color:var(--brand,#4A3A9C);box-shadow:0 0 0 3px var(--brand-soft,#ECE7F8)}' +
+    '.arcx [hidden]{display:none!important}' +
+    '.arcx-qp{display:flex;flex-direction:column;gap:12px}.arcx-qwait,.arcx-qst{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted,#625D6B);font-weight:600}.arcx-qwait{padding:18px;justify-content:center}' +
+    '.arcx-spin.dark{border-color:var(--line,#E2D8C8);border-top-color:var(--brand,#4A3A9C)}' +
+    '.arcx-qamt{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--brand-soft,#ECE7F8)}.arcx-qamt span{font-size:14px;font-weight:700;color:var(--muted,#625D6B)}.arcx-qamt b{font-size:22px;font-weight:800;color:var(--brand,#4A3A9C)}' +
+    '.arcx-qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}.arcx-qr img{width:220px;height:220px;max-width:100%;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--line,#E2D8C8)}.arcx-qr figcaption{font-size:13.5px;color:var(--muted,#625D6B);font-weight:600}' +
+    '.arcx-qh{margin:0;font-size:14px;font-weight:800}.arcx-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.arcx-app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1.5px solid var(--line,#E2D8C8);border-radius:12px;background:var(--surface,#fff);text-decoration:none;color:var(--ink,#2F2C38);font-size:12px;font-weight:700;text-align:center;line-height:1.25;min-height:84px}.arcx-app:active{border-color:var(--brand,#4A3A9C)}.arcx-app img,.arcx-app i{width:40px;height:40px;border-radius:10px;object-fit:contain;background:var(--soft,#EFE8DC)}' +
+    '.arcx-more summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--brand,#4A3A9C);padding:6px 0}.arcx-more[open] summary{margin-bottom:10px}.arcx-paid small{text-transform:none;letter-spacing:0}' +
     '.arcx-pm div.on{border-color:var(--brand,#4A3A9C);box-shadow:0 0 0 3px var(--brand-soft,#ECE7F8)}.arcx-pm div.off{opacity:.55}.arcx-pm b{font-size:15px}.arcx-pm small{font-size:12px;color:var(--muted,#625D6B);font-weight:700}' +
     '.arcx-bank{border:1px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:14px;overflow:hidden}' +
     '.arcx-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line,#E2D8C8)}.arcx-row:first-child{border-top:0}' +
@@ -1874,6 +1881,7 @@ if (!window.ARCReg) (function () {
     function key(e) { if (e.key === 'Escape' && !pageMode) { e.stopPropagation(); e.preventDefault(); close(); } }
     document.addEventListener('keydown', key, true);
     function close(done) {
+      qpStop();
       document.removeEventListener('keydown', key, true);
       if (pageMode) { if (cfg.onClose) cfg.onClose(done); return; }
       bg.classList.remove('on'); setTimeout(function () { bg.remove(); }, 220);
@@ -1988,17 +1996,66 @@ if (!window.ARCReg) (function () {
     }
     /* ---------- 3. Төлбөр ---------- */
     function row(k, v, copy, cls) { return '<div class="arcx-row' + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><b>' + esc(v) + '</b>' + (copy ? '<button type="button" class="arcx-cp" data-v="' + esc(copy === true ? v : copy) + '">Хуулах</button>' : '') + '</div>'; }
+    var qpT = null, qpOn = false;
+    function qpStop() { qpOn = false; if (qpT) { clearTimeout(qpT); qpT = null; } document.removeEventListener('visibilitychange', qpVis); }
+    function qpVis() { if (!document.hidden && qpOn && qpPoll) { if (qpT) clearTimeout(qpT); qpPoll(); } }
+    var qpPoll = null;
+    function qpay(b, j, amount) {
+      var tabs = box.querySelectorAll('[data-pm]'), panes = box.querySelectorAll('[data-pp]'), qp = box.querySelector('.arcx-qp');
+      function pick(k) {
+        [].forEach.call(tabs, function (t) { var on = t.getAttribute('data-pm') === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+        [].forEach.call(panes, function (p) { p.hidden = p.getAttribute('data-pp') !== k; });
+      }
+      [].forEach.call(tabs, function (t) { t.addEventListener('click', function () { pick(t.getAttribute('data-pm')); }); });
+      function post(o) {
+        if (cfg.dry) return new Promise(function (res) { setTimeout(function () { res(o.action === 'qpay_invoice' ? { ok: true, qr: '', urls: [{ name: 'Khan bank', logo: '', link: '#' }, { name: 'Golomt bank', logo: '', link: '#' }] } : { ok: true, paid: false }); }, 300); });
+        return fetch(cfg.api || api(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); });
+      }
+      function fallback(msg) { qp.innerHTML = '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>' + msg + '</span></p><button type="button" class="arcx-btn ghost" data-tob>Дансаар төлөх</button>'; qp.querySelector('[data-tob]').addEventListener('click', function () { pick('b'); }); }
+      function paidView() {
+        qpStop();
+        qp.innerHTML = '<div class="arcx-box arcx-ok arcx-paid"><i>' + svg(IC.check, 28, 2.8) + '</i><b>Төлбөр амжилттай төлөгдлөө</b><small>Бүртгэл баталгаажлаа. Баярлалаа!</small></div>';
+        var pm = box.querySelector('.arcx-pm'); if (pm) pm.hidden = true;
+        [].forEach.call(box.querySelectorAll('.arcx-sec'), function (x) { x.hidden = true; });
+        var bp = box.querySelector('[data-pp="b"]'); if (bp) bp.remove();
+      }
+      var key = { no: j.no, phone: b.phone };
+      post({ action: 'qpay_invoice', no: key.no, phone: key.phone }).then(function (r) {
+        if (!r || !r.ok) { fallback(r && /^(disabled|password|unknown-action)$/.test(r.error || '') ? 'QPay тун удахгүй нээгдэнэ. Одоохондоо дансаар шилжүүлнэ үү.' : 'QPay нэхэмжлэх үүсгэж чадсангүй. Дансаар шилжүүлэх боломжтой.'); return; }
+        if (r.paid) { paidView(); return; }
+        var mob = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+        var apps = (r.urls || []).filter(function (u) { return u.link; });
+        var A = apps.length ? '<div class="arcx-apps">' + apps.map(function (u) { return '<a class="arcx-app" href="' + esc(u.link) + '" rel="noopener">' + (u.logo ? '<img src="' + esc(u.logo) + '" alt="" loading="lazy">' : '<i></i>') + '<span>' + esc(u.name) + '</span></a>'; }).join('') + '</div>' : '';
+        var Q = r.qr ? '<figure class="arcx-qr"><img src="data:image/png;base64,' + r.qr + '" alt="QPay QR код"><figcaption>Банкны аппаараа QR уншуулна уу</figcaption></figure>' : '';
+        var h2 = '<div class="arcx-qamt"><span>Төлөх дүн</span><b>' + esc(amount) + '</b></div>';
+        if (mob) h2 += (A ? '<p class="arcx-qh">Банкаа сонгоод төлнө үү</p>' + A : '') + (Q ? '<details class="arcx-more"><summary>QR код харах</summary>' + Q + '</details>' : '');
+        else h2 += Q + (A ? '<details class="arcx-more"><summary>Банкны апп-аар нээх</summary>' + A + '</details>' : '');
+        h2 += '<div class="arcx-qst" role="status"><span class="arcx-spin dark"></span><span>Төлбөр хүлээж байна. Төлсний дараа энд автоматаар баталгаажна.</span></div><button type="button" class="arcx-btn ghost" data-chk>Төлбөрөө шалгах</button>';
+        qp.innerHTML = h2;
+        qpOn = true; document.addEventListener('visibilitychange', qpVis);
+        var started = Date.now(), busy = false;
+        qpPoll = function () {
+          if (!qpOn || !document.body.contains(qp)) { qpStop(); return; }
+          if (busy) return; busy = true;
+          post({ action: 'qpay_check', no: key.no, phone: key.phone }).then(function (c) { busy = false; if (c && c.paid) { paidView(); return; } next(); }).catch(function () { busy = false; next(); });
+        };
+        function next() { if (!qpOn) return; var age = Date.now() - started; if (age > 20 * 60000) { qpStop(); return; } qpT = setTimeout(qpPoll, age < 5 * 60000 ? 4000 : 10000); }
+        qp.querySelector('[data-chk]').addEventListener('click', function () { if (qpT) clearTimeout(qpT); var st = qp.querySelector('.arcx-qst span:last-child'); if (st) st.textContent = 'Шалгаж байна...'; qpOn = true; qpPoll(); setTimeout(function () { var s2 = qp.querySelector('.arcx-qst span:last-child'); if (s2) s2.textContent = 'Төлбөр хараахан ороогүй байна. Төлсний дараа автоматаар баталгаажна.'; }, 2500); });
+        next();
+      }).catch(function () { fallback('QPay-тэй холбогдож чадсангүй. Дансаар шилжүүлэх боломжтой.'); });
+    }
     function step3(b, j) {
       var amount = j.amount || amountOf(b.option), ref = (j.no ? j.no + ' ' : '') + b.phone.replace(/\s+/g, ''), bank = cfg.bank && cfg.bank.acc ? cfg.bank : bank0();
       var pay = !wait && !payLater && amount && /\d/.test(amount);
       var okT = j.dup ? 'Та аль хэдийн бүртгүүлсэн байна' : (wait ? 'Хүлээлгийн жагсаалтад нэмэгдлээ' : 'Бүртгэл хүлээн авлаа'), noT = 'БҮРТГЭЛИЙН ДУГААР #';
       if (cfg.request) { okT = j.dup ? 'Таны хүсэлт өмнө нь ирсэн байна' : 'Хүсэлт хүлээн авлаа'; noT = 'ХҮСЭЛТИЙН ДУГААР #'; }
-      var h = '<div class="arcx-box arcx-ok"><i>' + svg(IC.check, 28, 2.8) + '</i><b>' + okT + '</b>' + (j.no ? '<small>' + noT + esc(j.no) + '</small>' : '') + '</div>';
+      var h = '<div class="arcx-box arcx-ok' + (pay ? ' sm' : '') + '"><i>' + svg(IC.check, 28, 2.8) + '</i><b>' + okT + '</b>' + (j.no ? '<small>' + noT + esc(j.no) + '</small>' : '') + '</div>';
       if (pay) {
         h += '<p class="arcx-sec">Төлбөрөө төлөх</p>';
-        h += '<div class="arcx-pm"><div class="on"><b>Дансаар</b><small>Одоо боломжтой</small></div><div class="off" aria-disabled="true"><b>QPay</b><small>Тун удахгүй</small></div></div>';
-        h += '<div class="arcx-bank">' + row('Төлөх дүн', amount, String(amount).replace(/[^\d]/g, ''), 'amt') + row('Банк', bank.name) + row('Данс', bank.acc, true) + row('Хүлээн авагч', bank.holder) + row('Гүйлгээний утга', ref, true) + '</div>';
-        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Гүйлгээний утгыг яг ингэж бичээрэй. Төлбөр орсны дараа <b>24-48 цагт</b> бүртгэл баталгаажсан мессеж илгээнэ.</span></p>';
+        h += '<div class="arcx-pm" role="tablist"><button type="button" role="tab" class="on" data-pm="q" aria-selected="true"><b>QPay</b><small>Банкны аппаар шууд</small></button><button type="button" role="tab" data-pm="b" aria-selected="false"><b>Дансаар</b><small>Шилжүүлгээр</small></button></div>';
+        h += '<div class="arcx-qp" data-pp="q"><div class="arcx-qwait"><span class="arcx-spin dark"></span>QPay нэхэмжлэх үүсгэж байна</div></div>';
+        h += '<div data-pp="b" hidden><div class="arcx-bank">' + row('Төлөх дүн', amount, String(amount).replace(/[^\d]/g, ''), 'amt') + row('Банк', bank.name) + row('Данс', bank.acc, true) + row('Хүлээн авагч', bank.holder) + row('Гүйлгээний утга', ref, true) + '</div>';
+        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Гүйлгээний утгыг яг ингэж бичээрэй. Төлбөр орсны дараа <b>24-48 цагт</b> бүртгэл баталгаажсан мессеж илгээнэ.</span></p></div>';
       } else if (wait) {
         h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Дараагийн элсэлт зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөх шаардлагагүй.</span></p>';
       } else {
@@ -2007,6 +2064,7 @@ if (!window.ARCReg) (function () {
       }
       shell(3, h, '<button type="button" class="arcx-btn" data-fin>Болсон</button>');
       box.querySelector('[data-fin]').addEventListener('click', function () { close(true); });
+      if (pay) qpay(b, j, amount);
       [].forEach.call(box.querySelectorAll('.arcx-cp'), function (c) { c.addEventListener('click', function () {
         var v = c.getAttribute('data-v'), ok = function () { c.textContent = 'Хуулсан'; c.classList.add('ok'); setTimeout(function () { c.textContent = 'Хуулах'; c.classList.remove('ok'); }, 1600); };
         try { navigator.clipboard.writeText(v).then(ok, function () { }); } catch (e) { var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e2) { } t.remove(); }

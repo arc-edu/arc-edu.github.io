@@ -56,7 +56,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var f=null
 var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');if(spec)return;
 var done={};function pf(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.origin!==location.origin)return;var u=a.href.split('#')[0];if(done[u]||u===location.href.split('#')[0])return;done[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
 document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});})();</script>
-<script src="./content.js?v=20261201d"></script>
+<script src="./content.js?v=20261201e"></script>
 <script src="./register.js" defer></script>
 <script src="./support.js"></script>
 </head>
@@ -1413,6 +1413,7 @@ else {
   else { st = 'later'; label = n + ' хоногийн дараа'; cls = 'b-brand'; }
 }
 if (e.reg === 'full' && st !== 'past') { label = 'Суудал дүүрсэн'; cls = 'b-full'; }
+if (e.reg === 'open' && e.cap && e.left != null && st !== 'past') { if (e.left <= 0) { label = 'Суудал дүүрсэн'; cls = 'b-full'; } else { label = e.cap + ' суудлаас ' + e.left + ' үлдсэн'; cls = e.left <= Math.max(3, Math.ceil(e.cap * .3)) ? 'b-soon' : 'b-brand'; } }
 var AUD = { student: 'Сурагчдад', parent: 'Эцэг эхэд', teacher: 'Багш нарт', grad: 'Магистрт' };
 this.catList('events', []).forEach(function (c) { AUD[c.id] = c.name; });
 var price = e.prices.length ? e.prices[0].v : (e.reg === 'members' ? 'Гишүүдэд' : '');

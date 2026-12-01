@@ -58,7 +58,7 @@
     s = String(s || '').trim(); if (!s) return ''; var m;
     if ((m = s.match(/drive\.google\.com\/file\/d\/([\w-]+)/)) || (m = s.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([\w-]+)/)) || (m = s.match(/docs\.google\.com\/uc\?(?:.*&)?id=([\w-]+)/)))
       return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1600';
-    if (/^\/?images\//.test(s) && s.indexOf('?') < 0) s += '?v=20261201d';
+    if (/^\/?images\//.test(s) && s.indexOf('?') < 0) s += '?v=20261201e';
     return s;
   }
   function shown(r) { return !no(r['Харуулах']); }
@@ -273,4 +273,24 @@
     return C;
   }).catch(function () { return C; });
   C.ready.then(function () { setTimeout(done, 30); });
+  /* seats left: registration counts come from the backend (numbers only, no personal data) */
+  C.ready.then(function () {
+    var CK = 'arc-counts-v1';
+    function put(c) {
+      var ev = (C.data && C.data.events) || [], hit = false;
+      ev.forEach(function (e) { if (e.cap) { var n = c[e.id] || 0; e.taken = n; e.left = Math.max(0, e.cap - n); hit = true; } });
+      C.data.counts = c;
+      if (hit) try { window.dispatchEvent(new CustomEvent('arc-cms', { detail: {} })); } catch (err) { }
+    }
+    var ev = (C.data && C.data.events) || [];
+    if (!ev.some(function (e) { return e.cap; })) return;
+    var api = String(C.api || ''); if (!api || api.indexOf('__') === 0) return;
+    var old = null; try { old = JSON.parse(sessionStorage.getItem(CK) || 'null'); } catch (err) { }
+    if (old && old.c) put(old.c);
+    if (old && Date.now() - old.at < 60000) return;
+    fetch(api + '?counts=1').then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.counts) return; put(j.counts);
+      try { sessionStorage.setItem(CK, JSON.stringify({ at: Date.now(), c: j.counts })); } catch (err) { }
+    }).catch(function () { });
+  });
 })();

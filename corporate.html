@@ -1109,6 +1109,12 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 .mh-btn.r{right:6px}.mh-btn.l{left:6px}
 [data-more~="r"]>.mh-btn.r,[data-more~="l"]>.mh-btn.l{display:grid}
 @media (prefers-reduced-motion:no-preference){[data-more~="r"]>.mh-btn.r{animation:mhNudge 1.6s ease-in-out 3}}
+/* menus wrap instead of scrolling sideways: no arrows needed */
+.mh-btn{display:none !important}[data-more]::before,[data-more]::after{display:none !important}
+.psw{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}
+@media (min-width:701px){.psw{gap:6px}.psw-b{font-size:13.5px;padding:0 12px 0 5px;gap:6px}}
+@media (max-width:700px){.psw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:2px}.psw-b{min-width:0;width:100%;padding-right:10px;font-size:13.5px;line-height:1.2;text-align:left;white-space:normal}}
+@media (max-width:760px){.secnav-in{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;overflow:visible}.secnav-a{justify-content:center;text-align:center;padding:6px 6px;font-size:13.5px;line-height:1.25;white-space:normal;min-height:48px}}
 @keyframes mhNudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
 </style>
 </helmet>

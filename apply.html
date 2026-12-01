@@ -1124,6 +1124,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <li><a href="programs.html#tr">Teen Researcher</a></li>
 <li><a href="programs.html#teachers">ЕБС-ийн багш нарт</a></li>
 <li><a href="events.html">Эвент, хуанли</a></li>
+<li><a href="corporate.html">Байгууллагын сургалт</a></li>
 </ul>
 </nav>
 <nav aria-label="Мэдээлэл">
@@ -1214,7 +1215,8 @@ return [
       { t: 'ЕБС-ийн багш нарт', d: 'Анги удирдсан багш нарын сургалт', href: 'programs.html#teachers', icon: 'M3 4h18v12H3zM12 16v3M8 21l4-2 4 2M7 9h6M7 12h4' }
     ] },
     { h: 'Эвентүүд', items: [
-      { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal }
+      { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal },
+      { t: 'Байгууллагын сургалт', d: 'Танай хамт олонд тохируулсан сургалт', href: 'corporate.html', icon: 'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a6 6 0 0 1 12 0v1M16 4a3.5 3.5 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.7' }
     ] }
   ] },
   { id: 'info', label: 'Мэдээлэл', cols: [{ h: '', items: [
@@ -1259,7 +1261,7 @@ var TB = [
   { k: 'info', t: 'Мэдээлэл', href: 'wins.html', ic: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3' },
   { k: 'contact', t: 'Холбоо барих', href: 'apply.html', ic: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' }
 ];
-var _ALL = [{ t: 'Хөтөлбөрүүд', href: 'programs.html', f: 'Programs' }, { t: 'Эвентүүд', href: 'events.html', f: 'Events' }, { t: 'Бидний тухай', href: 'about.html', f: 'About' }, { t: 'Нийтлэлүүд', href: 'news.html', f: 'News' }, { t: 'Амжилтууд', href: 'wins.html', f: 'Wins' }, { t: 'Зургийн цомог', href: 'gallery.html', f: 'Gallery' }];
+var _ALL = [{ t: 'Хөтөлбөрүүд', href: 'programs.html', f: 'Programs' }, { t: 'Эвентүүд', href: 'events.html', f: 'Events' }, { t: 'Байгууллагын сургалт', href: 'corporate.html', f: 'Corporate' }, { t: 'Бидний тухай', href: 'about.html', f: 'About' }, { t: 'Нийтлэлүүд', href: 'news.html', f: 'News' }, { t: 'Амжилтууд', href: 'wins.html', f: 'Wins' }, { t: 'Зургийн цомог', href: 'gallery.html', f: 'Gallery' }];
 var SEC = { programs: [], info: [] };
 _ALL.forEach(function (x) { var fk = x.f.toLowerCase(); if (_topOf[fk] && !_grpOf[fk]) return; var g = _grpOf[fk] || (x.f === 'Programs' || x.f === 'Events' ? 'programs' : 'info'); (SEC[g] = SEC[g] || []).push(x); });
 if (this.cms('nav')) {
@@ -1635,7 +1637,7 @@ return {
 'Сурагчдын бодит төсөл ': 'Student project', 'MentalZen: өсвөр насныхны халшралыг сурагчид өөрсдөө судалсан нь': 'MentalZen: students researching teen burnout themselves',
 'Teen Researcher хөтөлбөрийн «Нийгэм ба сайн сайхан байдал» чиглэлийн баг судалгааныхаа үр дүнгээр дэвтэр, стикер бүтээж, үе тэнгийнхэндээ хичээл заасан.': 'A team from the Teen Researcher "Society and wellbeing" track turned their findings into a booklet and stickers, and taught their peers.',
 'сурагчаас асуумж авсан': 'students surveyed', 'сурагчтай ярилцлага хийсэн': 'student interviews', 'сургуульд хичээл заасан': 'schools taught',
-'Teen Researcher хөтөлбөрийн тухай': 'About Teen Researcher', 'ЕБС-ийн багш нарт': 'For school teachers', 'Анги удирдсан багш нарын сургалт': 'Homeroom teacher training', 'Мэргэжил дээшлүүлэх сургалт': 'Professional development', '2-р сараас зарлагдана': 'Announced in February', 'Зарлагдахад мэдэгдэл авах': 'Notify me', 'Манай баг': 'Our team', 'Таныг чиглүүлэх баг': 'The team that guides you',
+'Teen Researcher хөтөлбөрийн тухай': 'About Teen Researcher', 'Байгууллагын сургалт': 'Corporate training', 'Танай хамт олонд тохируулсан сургалт': 'Training tailored to your team', 'Хүсэлт илгээх': 'Send a request', 'ЕБС-ийн багш нарт': 'For school teachers', 'Анги удирдсан багш нарын сургалт': 'Homeroom teacher training', 'Мэргэжил дээшлүүлэх сургалт': 'Professional development', '2-р сараас зарлагдана': 'Announced in February', 'Зарлагдахад мэдэгдэл авах': 'Notify me', 'Манай баг': 'Our team', 'Таныг чиглүүлэх баг': 'The team that guides you',
 'Стэнфорд, Бирмингем, МУИС зэрэг сургуульд суралцсан боловсролын зөвлөх, сэтгэл судлаачид сурагч бүртэй ганцаарчлан ажиллана.': 'Advisors and psychologists trained at Stanford, Birmingham and the National University of Mongolia work one-on-one with every student.',
 'Багтай танилцах': 'Meet the team', 'Хүүхдийнхээ ирээдүйг хамтдаа төлөвлөе': 'Let’s plan your child’s future together',
 'Зөвлөхтэй 1:1 уулзаж, тохирох хөтөлбөрөө сонгоорой.': 'Meet an advisor 1:1 and choose the right program.', 'Уулзалтын цаг авах': 'Book a meeting',

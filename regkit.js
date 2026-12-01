@@ -140,7 +140,8 @@ if (!window.ARCReg) (function () {
     function amountOf(k) { return ((prices.filter(function (p) { return p.k === k; })[0] || prices[0] || {}).v) || ''; }
     function steps(n) {
       var L = ['Сонголт', 'Мэдээлэл', 'Төлбөр'];
-      return '<ol class="arcx-steps" aria-label="Алхам ' + n + '/3">' + L.map(function (t, i) { var k = i + 1, c = k < n ? 'done' : (k === n ? 'cur' : ''); return '<li class="' + c + '"' + (k === n ? ' aria-current="step"' : '') + '><i>' + (k < n ? svg(IC.check, 15, 3) : k) + '</i>' + t + '</li>'; }).join('') + '</ol>';
+      if (cfg.request) { L = ['Мэдээлэл', 'Илгээсэн']; n = n - 1; }
+      return '<ol class="arcx-steps" aria-label="Алхам ' + n + '/' + L.length + '">' + L.map(function (t, i) { var k = i + 1, c = k < n ? 'done' : (k === n ? 'cur' : ''); return '<li class="' + c + '"' + (k === n ? ' aria-current="step"' : '') + '><i>' + (k < n ? svg(IC.check, 15, 3) : k) + '</i>' + t + '</li>'; }).join('') + '</ol>';
     }
     function shell(n, body, foot) {
       box.innerHTML = '<div class="arcx-top"><b>' + esc(cfg.title || 'Бүртгэл') + '</b><button type="button" class="arcx-close" data-x>' + (pageMode ? 'Буцах' : 'Хаах') + '</button></div>' +
@@ -174,24 +175,27 @@ if (!window.ARCReg) (function () {
         return '<div class="arcx-opts' + (long ? ' one' : '') + '" role="' + (t === 'radio' ? 'radiogroup' : 'group') + '">' + q.opts.map(function (o) { var on = cur.indexOf(o) >= 0; return '<label class="arcx-opt' + (on ? ' on' : '') + '"><input type="' + t + '" name="' + name + '" value="' + esc(o) + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('') +
           (q.other ? '<label class="arcx-opt"><input type="' + t + '" name="' + name + '" value="__other"><span>' + esc(q.other) + '</span></label><input type="text" class="arcx-oth" data-for="' + name + '" placeholder="Бичнэ үү" hidden>' : '') + '</div>';
       }
-      var b = '<div class="arcx-sel"><div><small>' + (wait ? 'Хүлээлгийн жагсаалт' : 'Сонгосон') + '</small><b>' + esc(cfg.title || '') + (sel && prices.length > 1 ? ' · ' + esc(sel) : '') + '</b></div><button type="button" class="arcx-link" data-back>Солих</button></div>';
+      var b = cfg.request ? '' : '<div class="arcx-sel"><div><small>' + (wait ? 'Хүлээлгийн жагсаалт' : 'Сонгосон') + '</small><b>' + esc(cfg.title || '') + (sel && prices.length > 1 ? ' · ' + esc(sel) : '') + '</b></div><button type="button" class="arcx-link" data-back>Солих</button></div>';
       b += '<form class="arcx-card" style="gap:18px" novalidate id="arcx-f">';
-      b += '<div class="arcx-f" data-f="n"><label for="arcx-n">' + esc(cfg.nameLabel || 'Овог, нэр') + star + '</label><input type="text" id="arcx-n" autocomplete="name" placeholder="Жишээ нь: Б.Солонго" value="' + esc(vals.n) + '"></div>';
-      b += '<div class="arcx-f" data-f="p"><label for="arcx-p">Утасны дугаар' + star + '</label><div class="arcx-help">Бүртгэлийн мэдээлэл энэ дугаарт очно</div><input type="tel" id="arcx-p" inputmode="tel" autocomplete="tel" placeholder="Жишээ нь: 9911 2233" value="' + esc(vals.p) + '"></div>';
-      b += '<div class="arcx-f" data-f="m"><label for="arcx-m">И-мэйл хаяг' + star + '</label>' + (online ? '<div class="arcx-help">Zoom холбоос энэ хаягаар очно</div>' : '') + '<input type="email" id="arcx-m" autocomplete="email" inputmode="email" placeholder="Жишээ нь: name@gmail.com" value="' + esc(vals.m) + '"></div>';
-      QS.forEach(function (q, i) {
+      var C = '';
+      C += '<div class="arcx-f" data-f="n"><label for="arcx-n">' + esc(cfg.nameLabel || 'Овог, нэр') + star + '</label><input type="text" id="arcx-n" autocomplete="name" placeholder="Жишээ нь: Б.Солонго" value="' + esc(vals.n) + '"></div>';
+      C += '<div class="arcx-f" data-f="p"><label for="arcx-p">Утасны дугаар' + star + '</label><div class="arcx-help">' + (cfg.request ? 'Бид энэ дугаараар холбогдоно' : 'Бүртгэлийн мэдээлэл энэ дугаарт очно') + '</div><input type="tel" id="arcx-p" inputmode="tel" autocomplete="tel" placeholder="Жишээ нь: 9911 2233" value="' + esc(vals.p) + '"></div>';
+      C += '<div class="arcx-f" data-f="m"><label for="arcx-m">И-мэйл хаяг' + star + '</label>' + (online ? '<div class="arcx-help">Zoom холбоос энэ хаягаар очно</div>' : '') + '<input type="email" id="arcx-m" autocomplete="email" inputmode="email" placeholder="Жишээ нь: name@gmail.com" value="' + esc(vals.m) + '"></div>';
+      function qh(q, i) {
         var nm = 'arcx-q' + i, lab = esc(q.qq || q.q) + (q.req ? star : ' <span class="arcx-o">(заавал биш)</span>') + (q.type === 'many' ? ' <span class="arcx-o">· олныг сонгож болно</span>' : '');
         b += '<div class="arcx-f" data-f="q' + i + '">' + (q.type === 'text' || q.type === 'long' ? '<label for="' + nm + '">' + lab + '</label>' : '<div class="lb">' + lab + '</div>');
         if (q.type === 'text') b += '<input type="text" id="' + nm + '" value="' + esc(ansV[nm] || '') + '">';
         else if (q.type === 'long') b += '<textarea id="' + nm + '">' + esc(ansV[nm] || '') + '</textarea>';
         else b += grp(nm, q);
         b += '</div>';
-      });
+      }
+      if (cfg.request) { b += '<p class="arcx-sec">Байгууллага</p>'; QS.forEach(function (q, i) { if (!q.after) qh(q, i); }); b += '<p class="arcx-sec">Холбогдох хүн</p>' + C; QS.forEach(function (q, i) { if (q.after) qh(q, i); }); }
+      else { b += C; QS.forEach(qh); }
       b += '<div class="arcx-hp" aria-hidden="true"><input type="text" id="arcx-w" tabindex="-1" autocomplete="off"></div><p class="arcx-err" id="arcx-e" hidden></p></form>';
       var a = amountOf(sel);
-      shell(2, b, '<button type="button" class="arcx-btn ghost" data-back>' + svg(IC.back, 18, 2.4) + 'Буцах</button><button type="submit" form="arcx-f" class="arcx-btn" id="arcx-go"></button>');
+      shell(2, b, (cfg.request ? '' : '<button type="button" class="arcx-btn ghost" data-back>' + svg(IC.back, 18, 2.4) + 'Буцах</button>') + '<button type="submit" form="arcx-f" class="arcx-btn" id="arcx-go"></button>');
       var go = box.querySelector('#arcx-go');
-      function lbl() { go.textContent = wait ? 'Жагсаалтад нэмэх' : (payLater ? 'Илгээх' : (a && !payLater ? 'Бүртгүүлэх · ' + a : 'Бүртгүүлэх')); }
+      function lbl() { go.textContent = cfg.request ? 'Хүсэлт илгээх' : wait ? 'Жагсаалтад нэмэх' : (payLater ? 'Илгээх' : (a && !payLater ? 'Бүртгүүлэх · ' + a : 'Бүртгүүлэх')); }
       lbl();
       [].forEach.call(box.querySelectorAll('[data-back]'), function (x) { x.addEventListener('click', function () { keep(); step1(); }); });
       var $ = function (id) { return box.querySelector('#' + id); };
@@ -240,7 +244,9 @@ if (!window.ARCReg) (function () {
     function step3(b, j) {
       var amount = j.amount || amountOf(b.option), ref = (j.no ? j.no + ' ' : '') + b.phone.replace(/\s+/g, ''), bank = cfg.bank && cfg.bank.acc ? cfg.bank : bank0();
       var pay = !wait && !payLater && amount && /\d/.test(amount);
-      var h = '<div class="arcx-box arcx-ok"><i>' + svg(IC.check, 28, 2.8) + '</i><b>' + (j.dup ? 'Та аль хэдийн бүртгүүлсэн байна' : (wait ? 'Хүлээлгийн жагсаалтад нэмэгдлээ' : 'Бүртгэл хүлээн авлаа')) + '</b>' + (j.no ? '<small>БҮРТГЭЛИЙН ДУГААР #' + esc(j.no) + '</small>' : '') + '</div>';
+      var okT = j.dup ? 'Та аль хэдийн бүртгүүлсэн байна' : (wait ? 'Хүлээлгийн жагсаалтад нэмэгдлээ' : 'Бүртгэл хүлээн авлаа'), noT = 'БҮРТГЭЛИЙН ДУГААР #';
+      if (cfg.request) { okT = j.dup ? 'Таны хүсэлт өмнө нь ирсэн байна' : 'Хүсэлт хүлээн авлаа'; noT = 'ХҮСЭЛТИЙН ДУГААР #'; }
+      var h = '<div class="arcx-box arcx-ok"><i>' + svg(IC.check, 28, 2.8) + '</i><b>' + okT + '</b>' + (j.no ? '<small>' + noT + esc(j.no) + '</small>' : '') + '</div>';
       if (pay) {
         h += '<p class="arcx-sec">Төлбөрөө төлөх</p>';
         h += '<div class="arcx-pm"><div class="on"><b>Дансаар</b><small>Одоо боломжтой</small></div><div class="off" aria-disabled="true"><b>QPay</b><small>Тун удахгүй</small></div></div>';
@@ -249,7 +255,8 @@ if (!window.ARCReg) (function () {
       } else if (wait) {
         h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Дараагийн элсэлт зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөх шаардлагагүй.</span></p>';
       } else {
-        h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид <b>2-3 хоногт</b> таны утсаар холбогдож дэлгэрэнгүй мэдээлэл өгнө. Төлбөрийн нөхцөлийг уулзалтын дараа тохирно.</span></p>';
+        if (cfg.request) h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид <b>2-3 хоногт</b> холбогдож, танай хэрэгцээг тодорхойлох уулзалт товлоно. Дараа нь сургалтын төлөвлөгөө, үнийн санал хүргүүлнэ.</span></p>';
+        else h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид <b>2-3 хоногт</b> таны утсаар холбогдож дэлгэрэнгүй мэдээлэл өгнө. Төлбөрийн нөхцөлийг уулзалтын дараа тохирно.</span></p>';
       }
       shell(3, h, '<button type="button" class="arcx-btn" data-fin>Болсон</button>');
       box.querySelector('[data-fin]').addEventListener('click', function () { close(true); });

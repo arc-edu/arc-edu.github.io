@@ -245,6 +245,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.55}
   .bar,.pv-bar{padding:10px 12px}
 }
 .evpick{display:grid;gap:6px;max-height:240px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px}.evpick-i{display:flex;gap:8px;align-items:center;font-size:14px}
+.rg-tog{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;cursor:pointer;background:none;border:0;border-top:1px solid var(--line);padding-top:14px;margin-top:6px;text-align:left}.rg-tog i{font-style:normal;font-weight:700;color:var(--brand);font-size:13px}.rg-past[hidden]{display:none!important}
+.pill.pay-q{background:#E8E3FA;color:#4A3A9C;border-color:#CFC5F2}.pill.pay-b{background:#EEF1F4;color:#3B4654;border-color:#D5DCE3}
 </style>
 </head>
 <body>
@@ -538,7 +540,15 @@ function loadRegs(cb) {
   api({ action: 'regs' }).then(function (j) { RDATA = j && j.ok ? j.rows : []; REGURL = j && j.url || ''; REGTABS = j && j.tabs || {}; }).catch(function () { RDATA = RDATA || []; toast('Бүртгэлүүдийг уншиж чадсангүй.', true); }).then(function () { regBusy = false; cb(); });
 }
 function money(v) { var n = parseInt(String(v || '').replace(/[^\d]/g, ''), 10); return isNaN(n) ? 0 : n; }
+function payBy(r) { if ((r['Төлөв'] || '') !== 'Төлсөн') return ''; return /QPay:/.test(r['Ажилтны тэмдэглэл'] || '') ? 'QPay' : 'Данс'; }
+var REG_AUTO = null;
 function rRegs(body) {
+  /* QPay-ээр төлсөн нь backend-д автоматаар бичигдэнэ; энэ хэсэг минут тутам шинэчлэгдэнэ */
+  if (!REG_AUTO) REG_AUTO = setInterval(function () {
+    if (view.sec !== 'Бүртгэлүүд' || document.hidden || regBusy || RDATA === null) return;
+    var a = document.activeElement; if (a && /TEXTAREA|INPUT|SELECT/.test(a.tagName)) return;
+    var old = JSON.stringify(RDATA); loadRegs(function () { if (view.sec === 'Бүртгэлүүд' && JSON.stringify(RDATA) !== old) render(); });
+  }, 60000);
   var refresh = h('button', { type: 'button', class: 'btn sm', onClick: function () { RDATA = null; render(); } }, 'Шинэчлэх');
   if (RDATA === null) { bar('Бүртгэлүүд', null, [refresh]); body.appendChild(h('div', { class: 'busy' }, h('span', { class: 'spin' }), 'Бүртгэлүүдийг ачаалж байна...')); if (!regBusy) loadRegs(function () { if (view.sec === 'Бүртгэлүүд') render(); }); return; }
   /* Events: everything that has registrations, plus events still taking on-site registrations. */
@@ -548,13 +558,13 @@ function rRegs(body) {
   RDATA.forEach(function (r) { var id = r['Эвент ID'] || '?'; if (!EV[id]) EV[id] = { id: id, name: r['Эвент'] || id, start: '', end: '', open: false, cap: 0, regs: [] }; EV[id].regs.push(r); });
   Object.keys(EV).forEach(function (id) { var e = EV[id], past = e.end && e.end < today0; if (e.regs.length || (e.open && !past)) order.push(e); });
   order.sort(function (x, y) { var px = x.end && x.end < today0 ? 1 : 0, py = y.end && y.end < today0 ? 1 : 0; if (px !== py) return px - py; return px ? (y.start || '').localeCompare(x.start || '') : (x.start || '9').localeCompare(y.start || '9'); });
-  function stats(R) { var live = R.filter(function (r) { return r['Төлөв'] !== 'Цуцалсан'; }), paid = R.filter(function (r) { return r['Төлөв'] === 'Төлсөн'; }); return { n: live.length, nw: live.length - paid.length, paid: paid.length, sum: paid.reduce(function (s, r) { return s + money(r['Дүн']); }, 0) }; }
+  function stats(R) { var live = R.filter(function (r) { return r['Төлөв'] !== 'Цуцалсан'; }), paid = R.filter(function (r) { return r['Төлөв'] === 'Төлсөн'; }); return { qp: paid.filter(function (r) { return payBy(r) === 'QPay'; }).length, n: live.length, nw: live.length - paid.length, paid: paid.length, sum: paid.reduce(function (s, r) { return s + money(r['Дүн']); }, 0) }; }
   function qa(s) { var o = {}, ord = []; String(s || '').split(/\n/).forEach(function (l) { var i = l.indexOf(': '); var q = i > 0 ? l.slice(0, i).trim() : 'Нэмэлт', a = i > 0 ? l.slice(i + 2).trim() : l.trim(); if (!a) return; o[q] = o[q] ? o[q] + '; ' + a : a; if (ord.indexOf(q) < 0) ord.push(q); }); return { o: o, ord: ord }; }
   function exportCsv(R, name) {
     var qs = []; R.forEach(function (r) { qa(r['Нэмэлт']).ord.forEach(function (q) { if (qs.indexOf(q) < 0) qs.push(q); }); });
-    var base = ['Дугаар', 'Огноо', 'Эвент', 'Нэр', 'Утас', 'И-мэйл', 'Сонголт', 'Дүн'], tail = ['Тэмдэглэл', 'Төлөв', 'Ажилтны тэмдэглэл'];
+    var base = ['Дугаар', 'Огноо', 'Эвент', 'Нэр', 'Утас', 'И-мэйл', 'Сонголт', 'Дүн'], tail = ['Тэмдэглэл', 'Төлөв', 'Төлбөрийн хэлбэр', 'Ажилтны тэмдэглэл'];
     var cols = base.concat(qs).concat(tail);
-    var csv = '\ufeff' + [cols].concat(R.map(function (r) { var x = qa(r['Нэмэлт']).o; return base.map(function (k) { return r[k] || ''; }).concat(qs.map(function (q) { return x[q] || ''; })).concat(tail.map(function (k) { return r[k] || ''; })); })).map(function (a) { return a.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var csv = '\ufeff' + [cols].concat(R.map(function (r) { var x = qa(r['Нэмэлт']).o; return base.map(function (k) { return r[k] || ''; }).concat(qs.map(function (q) { return x[q] || ''; })).concat(tail.map(function (k) { return k === 'Төлбөрийн хэлбэр' ? payBy(r) : (r[k] || ''); })); })).map(function (a) { return a.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'arc-burtgel-' + String(name || 'buh').replace(/[^\wА-Яа-яӨөҮүЁё-]+/g, '-').slice(0, 40) + '-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   }
   var cur = view.re && EV[view.re] ? EV[view.re] : null;
@@ -565,18 +575,25 @@ function rRegs(body) {
     bar('Бүртгэлүүд', null, [refresh]);
     body.appendChild(h('div', { class: 'hint', text: 'Эвент дээр дарж тухайн эвентийн бүртгэлийг харна.' }));
     if (!order.length) { body.appendChild(h('div', { class: 'empty', text: 'Одоогоор сайтаар бүртгүүлсэн хүн алга. Сайт дээрх маягтаар бүртгүүлэхэд энд гарна.' })); return; }
-    var L = h('div', { class: 'list' }), pastHead = false;
+    var L = h('div', { class: 'list' }), PL = null, nPast = order.filter(function (e) { return e.end && e.end < today0; }).length;
+    var pastOpen = false; try { pastOpen = localStorage.getItem('arc-staff-pastopen') === '1'; } catch (x) { }
     order.forEach(function (e) {
       var st = stats(e.regs), past = e.end && e.end < today0;
-      if (past && !pastHead) { pastHead = true; L.appendChild(h('div', { class: 'rg-sep', text: 'Дууссан эвентүүд' })); }
+      if (past && !PL) {
+        PL = h('div', { class: 'list rg-past' }); PL.hidden = !pastOpen;
+        var tg = h('button', { type: 'button', class: 'rg-sep rg-tog', 'aria-expanded': pastOpen ? 'true' : 'false' }, h('span', { text: 'Дууссан эвентүүд (' + nPast + ')' }), h('i', { text: pastOpen ? 'Хураах' : 'Дэлгэх' }));
+        tg.addEventListener('click', function () { pastOpen = !pastOpen; PL.hidden = !pastOpen; tg.setAttribute('aria-expanded', pastOpen ? 'true' : 'false'); tg.querySelector('i').textContent = pastOpen ? 'Хураах' : 'Дэлгэх'; try { localStorage.setItem('arc-staff-pastopen', pastOpen ? '1' : '0'); } catch (x) { } });
+        L.appendChild(tg); L.appendChild(PL);
+      }
       var pct = e.cap ? Math.min(100, Math.round(st.n / e.cap * 100)) : 0;
-      L.appendChild(h('button', { type: 'button', class: 'rg-ev' + (past ? ' past' : ''), onClick: function () { view.re = e.id; view.rs = ''; view.q = ''; render(); } },
+      (past && PL ? PL : L).appendChild(h('button', { type: 'button', class: 'rg-ev' + (past ? ' past' : ''), onClick: function () { view.re = e.id; view.rs = ''; view.q = ''; render(); } },
         h('div', { class: 'rg-top' },
           h('div', { class: 'rg-t' }, h('b', { text: e.name }), h('small', { text: (e.start ? e.start.slice(5).replace('-', '/') + (e.end && e.end !== e.start ? ' - ' + e.end.slice(5).replace('-', '/') : '') : '') + (e.open && !past ? ' · Бүртгэл нээлттэй' : '') })),
           h('span', { class: 'rg-n', text: String(st.n) }), svg('M9 6l6 6-6 6')),
         h('div', { class: 'rg-chips' },
           st.nw ? h('span', { class: 'pill full', text: st.nw + ' төлбөр хүлээж буй' }) : null,
           st.paid ? h('span', { class: 'pill open', text: st.paid + ' төлсөн' }) : null,
+          st.qp ? h('span', { class: 'pill pay-q', text: 'QPay ' + st.qp }) : null,
           st.sum ? h('span', { class: 'pill', text: st.sum.toLocaleString('en-US') + '₮' }) : null,
           !st.n ? h('span', { class: 'pill', text: 'Бүртгэл алга' }) : null),
         e.cap ? h('div', { class: 'rg-cap' }, h('i', { style: 'width:' + pct + '%' }), h('span', { text: st.n + ' / ' + e.cap + ' суудал' })) : null));
@@ -615,7 +632,7 @@ function rRegs(body) {
         api({ action: 'regDelete', no: r['Дугаар'] }).then(function (j) { if (!j || !j.ok) throw 0; RDATA = RDATA.filter(function (y) { return y !== r; }); cur.regs = cur.regs.filter(function (y) { return y !== r; }); toast('#' + r['Дугаар'] + ' устгалаа'); draw(); }).catch(function () { toast('Устгаж чадсангүй.', true); });
       });
       lst.appendChild(h('div', { class: 'box', style: stt === 'Цуцалсан' ? 'opacity:.6' : '' },
-        h('div', { class: 'blk-h' }, h('b', { style: 'flex:1;font-size:15px', text: r['Нэр'] }), h('span', { class: 'pill' + (stt === 'Төлсөн' ? ' open' : stt === 'Цуцалсан' ? '' : ' full'), text: stt }), del),
+        h('div', { class: 'blk-h' }, h('b', { style: 'flex:1;font-size:15px', text: r['Нэр'] }), h('span', { class: 'pill' + (stt === 'Төлсөн' ? ' open' : stt === 'Цуцалсан' ? '' : ' full'), text: stt }), payBy(r) ? h('span', { class: 'pill pay-' + (payBy(r) === 'QPay' ? 'q' : 'b'), text: payBy(r) }) : null, del),
         h('div', { class: 'hint', style: 'margin:0' }, '#' + r['Дугаар'] + ' · ' + r['Огноо']),
         h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;align-items:center' },
           h('a', { class: 'btn sm', href: 'tel:' + String(r['Утас']).replace(/\s+/g, '') }, r['Утас']),

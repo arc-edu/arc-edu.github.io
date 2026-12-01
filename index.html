@@ -1038,9 +1038,14 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 @media (min-width:761px){.ftr ul{gap:4px}.ftr li a{display:inline-flex;align-items:center;min-height:30px}}
 .tabbar{-webkit-backdrop-filter:none;backdrop-filter:none}
 [data-more]{position:relative}
-[data-more~="r"]::after,[data-more~="l"]::before{content:"";position:absolute;top:0;bottom:0;width:52px;pointer-events:none;z-index:2;background-repeat:no-repeat;background-size:100% 100%,18px 18px}
-[data-more~="r"]::after{right:0;background-image:linear-gradient(to right,transparent,var(--bg) 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B6BD0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");background-position:0 0,right 6px center}
-[data-more~="l"]::before{left:0;background-image:linear-gradient(to left,transparent,var(--bg) 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B6BD0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E");background-position:0 0,left 6px center}
+[data-more~="r"]::after,[data-more~="l"]::before{content:"";position:absolute;top:0;bottom:0;width:64px;pointer-events:none;z-index:2}
+[data-more~="r"]::after{right:0;background:linear-gradient(to right,transparent,var(--bg) 55%)}
+[data-more~="l"]::before{left:0;background:linear-gradient(to left,transparent,var(--bg) 55%)}
+.mh-btn{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:0;display:none;place-items:center;background:var(--brand);color:var(--on-brand,#fff);box-shadow:0 4px 12px rgba(30,20,60,.28);cursor:pointer;padding:0}
+.mh-btn.r{right:6px}.mh-btn.l{left:6px}
+[data-more~="r"]>.mh-btn.r,[data-more~="l"]>.mh-btn.l{display:grid}
+@media (prefers-reduced-motion:no-preference){[data-more~="r"]>.mh-btn.r{animation:mhNudge 1.6s ease-in-out 3}}
+@keyframes mhNudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">
@@ -1589,10 +1594,16 @@ this.applyLang();
 componentWillUnmount() { if (this._onScroll) window.removeEventListener('scroll', this._onScroll); if (this._ts) { window.removeEventListener('touchstart', this._ts); window.removeEventListener('touchend', this._te); window.removeEventListener('hashchange', this._hc); } }
 componentDidUpdate() { this.syncFocus(); this.applyLang(); }
 moreHint() {
-  var self = this;
   [].forEach.call(document.querySelectorAll('.psw, .secnav-in'), function (w) {
     var p = w.parentNode; if (!p) return;
-    var f = function () { var m = []; if (w.scrollLeft > 6) m.push('l'); if (w.scrollWidth - w.clientWidth - w.scrollLeft > 6) m.push('r'); var v = m.join(' '); if (p.getAttribute('data-more') !== v) p.setAttribute('data-more', v); };
+    var mk = function (d) {
+      var b = p.querySelector('.mh-btn.' + d); if (b) return b;
+      b = document.createElement('button'); b.type = 'button'; b.className = 'mh-btn ' + d; b.setAttribute('aria-label', d === 'r' ? 'Дараагийнхыг харах' : 'Өмнөхийг харах');
+      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (d === 'r' ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"></path></svg>';
+      b.addEventListener('click', function () { var dx = Math.max(140, w.clientWidth * 0.7) * (d === 'r' ? 1 : -1); try { w.scrollBy({ left: dx, behavior: 'smooth' }); } catch (e) { w.scrollLeft += dx; } });
+      p.appendChild(b); return b;
+    };
+    var f = function () { var m = []; if (w.scrollLeft > 6) m.push('l'); if (w.scrollWidth - w.clientWidth - w.scrollLeft > 6) m.push('r'); var v = m.join(' '); if (p.getAttribute('data-more') !== v) p.setAttribute('data-more', v); if (v) { mk('l'); mk('r'); } };
     if (!w._mh) { w._mh = 1; w.addEventListener('scroll', f, { passive: true }); window.addEventListener('resize', f); }
     f();
   });

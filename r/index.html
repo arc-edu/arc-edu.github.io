@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бүртгүүлэх | ARC Education</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Бүртгүүлэх | ARC Education">
+<meta property="og:description" content="Мэдээллээ бөглөөд ARC Education-ий сургалт, эвентэд бүртгүүлээрэй.">
+<meta property="og:image" content="https://arcedu.net/og/register.jpg?v=1">
+<meta property="og:type" content="website">
+<script>
+(function () {
+  var q = location.search.replace(/^\?/, ''), id = '';
+  q.split('&').some(function (p) {
+    var kv = p.split('='), k = decodeURIComponent(kv[0] || ''), v = decodeURIComponent(kv[1] || '');
+    if (k === 'e' && v) { id = v; return true; }
+    if (k && !v && !/^(fbclid|utm_|gclid|igshid)/.test(k)) { id = k; return true; }
+    return false;
+  });
+  if (!id && location.hash.length > 1) id = decodeURIComponent(location.hash.slice(1));
+  location.replace(id ? '/register.html?e=' + encodeURIComponent(id) : '/events.html');
+})();
+</script>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#F1ECE4;color:#2B2733}a{color:#4B3A9B;font-weight:700}</style>
+</head>
+<body><p>Бүртгэлийн хуудас руу шилжиж байна. <a href="/events.html">Эвентүүдийг харах</a></p></body>
+</html>

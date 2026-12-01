@@ -1017,7 +1017,7 @@ function eventForm(body, r, i) {
       if (site) {
         (function () {
           var id = String(r['ID'] || '').trim(); if (!id) return;
-          var url = 'https://arcedu.net/register.html?e=' + encodeURIComponent(id);
+          var url = 'https://arcedu.net/r?' + encodeURIComponent(id);
           var inp = h('input', { type: 'text', readonly: 'readonly', value: url, onFocus: function () { inp.select(); } });
           var cb = h('button', { type: 'button', class: 'btn', style: 'flex:none;white-space:nowrap' }, 'Линк хуулах');
           cb.addEventListener('click', function () { var ok = function () { cb.textContent = 'Хуулсан'; setTimeout(function () { cb.textContent = 'Линк хуулах'; }, 1600); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { inp.select(); document.execCommand('copy'); ok(); }); else { inp.select(); document.execCommand('copy'); ok(); } });

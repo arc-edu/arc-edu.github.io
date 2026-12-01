@@ -17,6 +17,7 @@
     photo: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
     news: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
     trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',
+    board: 'M3 4h18v12H3zM12 16v3M8 21l4-2 4 2M7 9h6M7 12h4',
     help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01'
   };
   var AUD = { 'сурагчдад': 'student', 'эцэг эхэд': 'parent', 'багш нарт': 'teacher', 'магистрт': 'grad' };
@@ -166,7 +167,7 @@
         o.prices = plist(r['Үнэ']); priceSched(o, r);
         o.points = lines(r['Агуулга']); o.req = lines(r['Шаардлага']); o.teacher = String(r['Багш'] || '').trim(); o.ev = String(r['Эвент ID'] || '').trim();
         o.reg = { 'нээлттэй': 'open', 'хүлээлгийн жагсаалт': 'wait', 'утсаар': 'phone', 'хаагдсан': 'closed' }[low(r['Бүртгэл'])] || 'open';
-        o.payLater = low(r['Төлбөр']) === 'гэрээгээр'; o.questions = lines(r['Нэмэлт асуулт']); o.ic = String(r['Дүрс'] || '').trim();
+        o.payLater = low(r['Төлбөр']) === 'гэрээгээр'; o.announce = String(r['Зарлал'] || '').trim(); o.questions = lines(r['Нэмэлт асуулт']); o.ic = String(r['Дүрс'] || '').trim();
       }
       return o;
     });

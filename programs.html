@@ -1039,6 +1039,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 .subd-teacher b{color:var(--ink)}
 .subd-cta{position:sticky;top:96px}
 .sc-card{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.pick-one{display:none}
 .sc-soon{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2,#6b5f52)}
 .sc-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sc-when{font-size:13.5px;font-weight:700;color:var(--muted)}
@@ -1157,7 +1158,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <ol class="crumbs"><li><a href="index.html">Нүүр</a></li><li aria-current="page">Хөтөлбөрүүд</li></ol>
 <div class="stack-s" style="max-width: 720px">
 <h1 class="h1">Хөтөлбөрүүд</h1>
-<p class="lead">Асуулт тавьж, судалж, бодит төсөл хэрэгжүүлэх замаар их сургуульд бэлтгэнэ. Сурагч, эцэг эхэд зориулсан дөрвөн хөтөлбөрөөс сонгоорой.</p>
+<p class="lead">Асуулт тавьж, судалж, бодит төсөл хэрэгжүүлэх замаар их сургуульд бэлтгэнэ. Сурагч, эцэг эх, багш нарт зориулсан хөтөлбөрүүдээс сонгоорой.</p>
 </div>
 </div>
 </div>
@@ -1219,7 +1220,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <h2 class="h2" id="pg-h">{{ curT }}</h2>
 <p class="muted">{{ curDesc }}</p>
 </div>
-<div class="stack-s">
+<div class="{{ pickWrap }}">
 <p class="pick-label" id="sub-l">Сургалтын төрлөө сонгоно уу</p>
 <div class="{{ subGrid }}" role="tablist" aria-labelledby="sub-l">
 <sc-for list="{{ subs }}" as="x" hint-placeholder-count="4">
@@ -1299,6 +1300,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <li><a href="programs.html#prep">College Prep</a></li>
 <li><a href="programs.html#skills">Ур чадварын сургалт</a></li>
 <li><a href="programs.html#tr">Teen Researcher</a></li>
+<li><a href="programs.html#teachers">ЕБС-ийн багш нарт</a></li>
 <li><a href="events.html">Эвент, хуанли</a></li>
 </ul>
 </nav>
@@ -1386,7 +1388,8 @@ return [
       { t: 'Эцэг эхийн сургалт', d: '1-7, 8-9, 10-12-р ангийн хүүхэдтэй эцэг эхэд', href: 'programs.html#parents', icon: I.family },
       { t: 'College Prep', d: 'АНУ, Японы их сургуулийн элсэлт, эрчимжүүлсэн сургалт', href: 'programs.html#prep', icon: I.cap },
       { t: 'Ур чадварын сургалт', d: 'Илтгэл, мэтгэлцээн, эсээ бичих', href: 'programs.html#skills', icon: I.talk },
-      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research }
+      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research },
+      { t: 'ЕБС-ийн багш нарт', d: 'Анги удирдсан багш нарын сургалт', href: 'programs.html#teachers', icon: 'M3 4h18v12H3zM12 16v3M8 21l4-2 4 2M7 9h6M7 12h4' }
     ] },
     { h: 'Эвентүүд', items: [
       { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal }
@@ -1818,14 +1821,14 @@ return {
 'Сурагчдын бодит төсөл ': 'Student project', 'MentalZen: өсвөр насныхны халшралыг сурагчид өөрсдөө судалсан нь': 'MentalZen: students researching teen burnout themselves',
 'Teen Researcher хөтөлбөрийн «Нийгэм ба сайн сайхан байдал» чиглэлийн баг судалгааныхаа үр дүнгээр дэвтэр, стикер бүтээж, үе тэнгийнхэндээ хичээл заасан.': 'A team from the Teen Researcher "Society and wellbeing" track turned their findings into a booklet and stickers, and taught their peers.',
 'сурагчаас асуумж авсан': 'students surveyed', 'сурагчтай ярилцлага хийсэн': 'student interviews', 'сургуульд хичээл заасан': 'schools taught',
-'Teen Researcher хөтөлбөрийн тухай': 'About Teen Researcher', 'Манай баг': 'Our team', 'Таныг чиглүүлэх баг': 'The team that guides you',
+'Teen Researcher хөтөлбөрийн тухай': 'About Teen Researcher', 'ЕБС-ийн багш нарт': 'For school teachers', 'Анги удирдсан багш нарын сургалт': 'Homeroom teacher training', 'Мэргэжил дээшлүүлэх сургалт': 'Professional development', '2-р сараас зарлагдана': 'Announced in February', 'Зарлагдахад мэдэгдэл авах': 'Notify me', 'Манай баг': 'Our team', 'Таныг чиглүүлэх баг': 'The team that guides you',
 'Стэнфорд, Бирмингем, МУИС зэрэг сургуульд суралцсан боловсролын зөвлөх, сэтгэл судлаачид сурагч бүртэй ганцаарчлан ажиллана.': 'Advisors and psychologists trained at Stanford, Birmingham and the National University of Mongolia work one-on-one with every student.',
 'Багтай танилцах': 'Meet the team', 'Хүүхдийнхээ ирээдүйг хамтдаа төлөвлөе': 'Let’s plan your child’s future together',
 'Зөвлөхтэй 1:1 уулзаж, тохирох хөтөлбөрөө сонгоорой.': 'Meet an advisor 1:1 and choose the right program.', 'Уулзалтын цаг авах': 'Book a meeting',
 'Teen Researcher хөтөлбөрийн төгсөгчид их сургуулийн байрны өмнө зургаа авахуулж байна': 'Teen Researcher graduates in front of a university building',
 'MentalZen багийн гишүүд бүтээсэн дэвтрээ барьж зогсож байна': 'MentalZen team members holding the booklet they made',
 // programs
-'Асуулт тавьж, судалж, бодит төсөл хэрэгжүүлэх замаар их сургуульд бэлтгэнэ. Сурагч, эцэг эхэд зориулсан дөрвөн хөтөлбөрөөс сонгоорой.': 'Prepare for university by asking questions, doing research and building real projects. Choose from four programs for students and parents.',
+'Асуулт тавьж, судалж, бодит төсөл хэрэгжүүлэх замаар их сургуульд бэлтгэнэ. Сурагч, эцэг эх, багш нарт зориулсан хөтөлбөрүүдээс сонгоорой.': 'Prepare for university by asking questions, doing research and building real projects. Choose from programs for students, parents and teachers.',
 'Сонирхсон хөтөлбөрөө сонгоно уу': 'Choose a program', 'Ахлах ангийн сурагчдад': 'For high school students', 'Элсэлтийн зөвлөгөө': 'Admissions advising',
 'Мэтгэлцээн ба бусад': 'Debate and more', 'Эцэг эх, асран хамгаалагчид': 'Parents and guardians',
 'Ирээдүйн мэргэжлийнхээ тулгамдсан асуудлыг судалж сурах, улмаар түүндээ тулгуурлан бодит жишиг төсөл хэрэгжүүлдэг цогц хөтөлбөр.': 'A complete program where students research a pressing problem in their future field and build a real pilot project based on it.',
@@ -2012,13 +2015,13 @@ return [
 initial() {
 var h = '';
 try { h = window.location.hash.slice(1); } catch (err) { h = ''; }
-var top = ['parents', 'prep', 'skills', 'tr'], p = h.split('-')[0], o = { prog: top.indexOf(p) >= 0 ? p : '', subSel: {} };
+var top = ['parents', 'prep', 'skills', 'tr', 'teachers'], p = h.split('-')[0], o = { prog: top.indexOf(p) >= 0 ? p : '', subSel: {} };
 if (h.indexOf('-') > 0 && top.indexOf(p) >= 0) o.subSel[p] = h;
 return o;
 }
 onHash(h) {
 var k = (h || '').slice(1), p = k.split('-')[0];
-if (['tr', 'prep', 'skills', 'parents'].indexOf(p) >= 0) {
+if (['tr', 'prep', 'skills', 'parents', 'teachers'].indexOf(p) >= 0) {
   var ss = Object.assign({}, this.state.subSel || {}); if (k !== p) ss[p] = k;
   this.setState({ prog: p, subSel: ss, menu: null, mobile: false });
   setTimeout(function () { var el = document.getElementById(k !== p ? 'sub-panel' : 'prog-panel') || document.querySelector('.pick-wrap'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -2031,13 +2034,14 @@ var IC = {
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z',
   bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', life: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
   pen: 'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4', seed: 'M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 13c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5',
-  map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01'
+  map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', board: 'M3 4h18v12H3zM12 16v3M8 21l4-2 4 2M7 9h6M7 12h4', target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01'
 };
 var P = [
   { id: 'parents', t: 'Эцэг эхийн сургалт', aud: "Эцэг эх, асран хамгаалагчдад", desc: "Их сургуулийн бэлтгэл 11-12-р ангид биш, дунд ангиас эхэлдэг. Хүүхдийнхээ ангид тохирсон сургалтаа сонгоорой. Онлайн (Zoom), нэг удаагийн сургалт.", img: 'images/220c8fe276a018f7af5f7770334623b4.jpg', ic: IC.family },
   { id: 'prep', t: 'College Prep', aud: "Элсэлтийн зөвлөгөө", desc: "АНУ, Ази болон бусад орны их сургуульд элсэх зорилготой сурагчдад зориулсан элсэлтийн зөвлөгөө, эрчимжүүлсэн сургалтууд. Өөрт тохирох хэлбэрээ сонгоорой.", img: 'images/914dd2886d3625c1498e5d185c1e2060.jpg', ic: IC.cap },
   { id: 'skills', t: 'Ур чадварын сургалт', aud: "Илтгэл, мэтгэлцээн, эсээ", desc: "Их сургуульд болон амьдралд хамгийн их хэрэгтэй ур чадвар болох англи хэл дээр илтгэх, мэтгэлцэх, эсээ бичих чадварыг танхимын сургалтаар хөгжүүлнэ.", img: 'images/90c0b63ad2ab7a8d2fafe62c61888939.jpg', ic: IC.talk },
-  { id: 'tr', t: 'Teen Researcher', aud: 'Ахлах ангийн сурагчдад', img: 'images/5bacec50a887a57366f098fe3188748b.jpg', ic: IC.research }
+  { id: 'tr', t: 'Teen Researcher', aud: 'Ахлах ангийн сурагчдад', img: 'images/5bacec50a887a57366f098fe3188748b.jpg', ic: IC.research },
+  { id: 'teachers', t: 'ЕБС-ийн багш нарт', aud: 'Мэргэжил дээшлүүлэх сургалт', desc: 'Ерөнхий боловсролын сургуулийн багш нарт зориулсан мэргэжил дээшлүүлэх сургалт. Дараагийн сургалт 2-р сараас зарлагдана.', img: 'images/04ba5c622cb14b95cc7a9a91e7441a07.jpg', ic: IC.board }
 ];
 var S = [{"id": "prep-us", "parent": "prep", "t": "АНУ болон бусад улсын их сургууль", "aud": "Ганцаарчилсан зөвлөгөө · 8 сар", "img": "images/914dd2886d3625c1498e5d185c1e2060.jpg", "ic": "globe", "desc": "АНУ болон бусад орны их сургуульд өргөдөл гаргах бүх үе шатыг зөвлөх багштайгаа хамт 8 сарын турш, ачааллаа зөв хуваарилан бэлтгэх ганцаарчилсан зөвлөх үйлчилгээ.", "who": "2027, 2028 онд төгсөх сурагчид", "dur": "8 сар", "sched": "Багадаа 15 удаагийн уулзалт (цахим эсвэл биечлэн)", "place": "Эдү Парк төв, онлайн", "prices": [{"k": "Үйлчилгээний төлбөр", "v": "5,500,000₮-6,500,000₮"}], "points": ["20 хүртэлх сургууль руу өргөдөл илгээхэд туслана", "Өргөдөл гаргах стратеги, сургууль сонголт", "Бүх сургууль, тэтгэлгийн эсээг бичих, хянах, сайжруулах", "11 сарын 1-нээс өмнө Early Decision өргөдөл гаргахад туслана", "9, 10 сард тэтгэлгүүдэд материал илгээхэд туслана", "Багшийн захиа, тодорхойлолтод чиглүүлэг өгнө", "Зуны 1.5-2 сард байгууллагад сайн дурын ажил хийхэд зуучилна", "CSS бөглөх чиглүүлэг, эцэг эхэд зориулсан цахим хичээл"], "req": ["Нэг жилд 20 хүртэлх сурагчтай ажиллана, намраас шинээр нэмж авахгүй", "Төлбөр нь хүүхэд бүрийн бэлтгэл, материалаас хамаарна. Эцэг эхийн сургалтад хамрагдсан бол 150,000₮ хасагдана"], "teacher": "", "ev": "", "reg": "open", "payLater": true, "questions": ["* Сургууль төгсөх он [нэг сонголт]: 2027 он / 2028 он", "* Төгсөх сургуулийн нэр", "* Хичээлээс гадуурх ажлын товч танилцуулга (спорт, урлаг, олимпиад, сайн дурын ажил) [урт]", "Өргөдөл гаргахаар төлөвлөж буй их сургуулиуд", "* Шалгалтын дүн ба төлөвлөгөө (IELTS, TOEFL, SAT, ACT)", "* Early Decision буюу 11 сарын 1 гэхэд өргөдөл гаргах уу? [нэг сонголт]: Тийм / Үгүй, зөвхөн Regular Decision / ED2-оор гаргана", "* АНУ-аас гадна өөр улс, тэтгэлэгт өргөдөл гаргах уу? [нэг сонголт]: Тийм / Үгүй", "* Эцэг эх, асран хамгаалагчийн утас", "* Эцэг эх, асран хамгаалагчийн и-мэйл"]},
   {"id": "prep-jp", "parent": "prep", "t": "Японы их сургууль", "aud": "Англи хэлтэй хөтөлбөр · 3-5 сар", "img": "images/102e8c5c59cd988f6c69bf3c7dcb33d9.jpg", "ic": "cap", "desc": "Мэргэжил, академик зорилго, сонирхолд тулгуурлан Японы их сургуулийн англи хэл дээр суралцах 1-5 бакалаврын хөтөлбөрийг сонгож, элсэлтийн материал, шалгалтад бэлтгэх зөвлөх үйлчилгээ.", "who": "12-р анги, жилийн чөлөө (gap year) авсан сурагчид", "dur": "3-5 сар (бүрдүүлэх материалаас хамаарна)", "sched": "", "place": "Эдү Парк төв, онлайн", "prices": [{"k": "Зөвлөх үйлчилгээ", "v": "4,000,000₮"}], "points": ["Өөрт тохирох сургууль, хөтөлбөрөө хамт сонгоно", "1-5 их сургуулийн материалыг бүрэн бүрдүүлнэ", "Багшийн тодорхойлолтыг англи хэл дээр бэлтгэнэ", "Элсэлтийн эсээ бичнэ (нэг сургуульд 2-3 эсээ)", "Англи хэлний ярилцлагад бэлтгэнэ", "CV болон бусад материалаа зөв бэлтгэнэ"], "req": ["IELTS эсвэл TOEFL iBT оноотой байх", "Сургалтын гэрээ байгуулж ажиллана"], "teacher": "", "ev": "", "reg": "open", "payLater": true, "questions": ["* Нас, анги", "* Одоо сурч буй эсвэл төгссөн сургууль", "* IELTS, TOEFL оноо", "* Сонирхож буй сургуулиуд", "* Сонгосон мэргэжил, хөтөлбөр", "* Хичээлээс гадуурх ажлын товч танилцуулга (спорт, урлаг, олимпиад, сайн дурын ажил) [урт]", "* Эцэг эх, асран хамгаалагчийн утас", "* Эцэг эх, асран хамгаалагчийн и-мэйл"]},
@@ -2047,7 +2051,8 @@ var S = [{"id": "prep-us", "parent": "prep", "t": "АНУ болон бусад 
   {"id": "skills-essay", "parent": "skills", "t": "Эсээ бичих", "aud": "Admissions Essay Course · 1 сар", "img": "images/59fc706569d0337cfb5e7e522736fc9e.jpg", "ic": "pen", "desc": "Гадаадын их сургуулийн элсэлтийн эсээг англи хэл дээр зөв бүтэцтэй, өөрийн өвөрмөц түүх, зорилгоо тодорхой илэрхийлж бичиж сурна. Сургалтын төгсгөлд элсэлтийн эсээгээ бүрэн бэлдэж дуусгана.", "who": "11, 12-р ангийн сурагчид, төгсөгчид", "dur": "1 сар, нийт 7 удаа (нэг удаа 120 минут)", "sched": "Даваа, Пүрэв 17:00-19:00", "place": "Эдү Парк төв", "prices": [{"k": "Сургалтын төлбөр", "v": "750,000₮"}], "points": ["\"Яагаад энэ сургууль?\", \"Юу сурах вэ?\" зэрэг асуултад өвөрмөц эсээ бичнэ", "Англи хэл дээр эсээ бичих арга зүй, бүтцийг ойлгоно", "Бичгийн чадвар сайжирна", "Төгсгөлд элсэлтийн эсээгээ бэлэн болгоно"], "req": ["Англи хэлний B2-оос дээш түвшин (IELTS оноотой бол илүү сайн)", "Суралцах мэргэжлийн тодорхой чиг баримжаатай байх", "Өөрийн зөөврийн компьютертэй байх"], "teacher": "Т.Энхнаран. Японы Рицүмэйкан Ази Номхон Далайн их сургуулийг 100% тэтгэлэгтэй, Английн Бирмингемийн их сургуулийн магистрыг Чевенинг тэтгэлэгтэй төгссөн.", "ev": "essay", "reg": "wait", "payLater": false, "questions": ["* Анги", "* Суралцаж буй сургууль", "* Эцэг эх, асран хамгаалагчийн утас"]},
   {"id": "parents-17", "parent": "parents", "t": "1-7-р ангийн хүүхэдтэй эцэг эх", "aud": "Эртнээс бага багаар", "img": "images/cfc96161e926f163df28aaaa5384bf89.jpg", "ic": "seed", "desc": "Хүүхдээ гадаадад сургах бодолтой ч хаанаас эхлэхээ мэдэхгүй байгаа 1-7-р ангийн хүүхэдтэй эцэг эхчүүдэд хүүхдийнхээ замыг эхнээс нь төлөвлөхөд хэрэгтэй мэдээллийг нэг дор өгнө.", "who": "1-7-р ангийн хүүхэдтэй эцэг эх", "dur": "Нэг удаагийн сургалт", "sched": "", "place": "Онлайн (Zoom)", "prices": [{"k": "Төлбөр", "v": "69,000₮"}], "points": ["АНУ-ын их сургуульд өргөдөл гаргах үйл явц, стратеги", "Азийн их сургуулиудад анхаарах зүйлс, Японд англи хэлээр суралцах боломж", "Тэтгэлэг, санхүүгийн бэлтгэл", "Эсээ бичих, мэргэжил сонголт", "Ур чадварыг үе шаттай хөгжүүлэх", "Монгол гэр бүлүүдийн гаргадаг түгээмэл алдаа", "Олон улсын шалгалт, хөтөлбөртэй ба хөтөлбөргүй сургуулийн ялгаа", "Хичээлээс гадуурх үйл ажиллагаа"], "req": ["Нэг төхөөрөмжөөс гэр бүлээрээ оролцож болно", "Best Parents Community гишүүд дахин хамрагдах шаардлагагүй"], "teacher": "", "ev": "par17", "reg": "wait", "payLater": false, "questions": ["* Хүүхдийн хэн болох вэ? [олон сонголт]: Аав / Ээж / Бусад асран хамгаалагч", "* Таны хүүхэд хэд дүгээр анги вэ? [нэг сонголт]: 1-р анги / 2-р анги / 3-р анги / 4-р анги / 5-р анги / 6-р анги / 7-р анги / Бусад", "* Хүүхэдтэйгээ хамт оролцох уу? [нэг сонголт]: Тийм / Үгүй"]},
   {"id": "parents-89", "parent": "parents", "t": "8-9-р ангийн хүүхэдтэй эцэг эх", "aud": "Бэлтгэлээ эхлүүлэх үе", "img": "images/220c8fe276a018f7af5f7770334623b4.jpg", "ic": "map", "desc": "Хүүхэд нь 8, 9-р ангид сурдаг, гадаадын их сургуульд өргөдөл гаргахаар бодож буй эцэг эхчүүдэд 8-11-р ангийн бэлтгэлийн төлөвлөгөөг тодорхой болгоно.", "who": "8-9-р ангийн хүүхэдтэй эцэг эх", "dur": "Нэг удаагийн сургалт", "sched": "", "place": "Онлайн (Zoom)", "prices": [{"k": "Төлбөр", "v": "79,000₮"}], "points": ["АНУ-ын их сургуульд өргөдөл гаргах үйл явц, стратеги", "Азийн их сургуулиудад анхаарах зүйлс, Японд англи хэлээр суралцах боломж", "Тэтгэлэг, санхүүгийн бэлтгэл", "Эсээ бичих, мэргэжил сонголт", "8-11-р ангидаа ажиллах төлөвлөгөө", "Монгол гэр бүлүүдийн гаргадаг түгээмэл алдаа", "Олон улсын шалгалт, хичээлээс гадуурх үйл ажиллагаа"], "req": ["Нэг төхөөрөмжөөс гэр бүлээрээ оролцож болно", "Best Parents Community гишүүд дахин хамрагдах шаардлагагүй"], "teacher": "", "ev": "par89", "reg": "wait", "payLater": false, "questions": ["* Хүүхдийн хэн болох вэ? [олон сонголт]: Аав / Ээж / Бусад асран хамгаалагч", "* Таны хүүхэд хэд дүгээр анги вэ? [нэг сонголт]: 8-р анги / 9-р анги / Бусад", "* Хүүхэдтэйгээ хамт оролцох уу? [нэг сонголт]: Тийм / Үгүй"]},
-  {"id": "parents-1012", "parent": "parents", "t": "10-12-р ангийн хүүхэдтэй эцэг эх", "aud": "Хамгийн чухал үе", "img": "images/c6bbccc63031a113d322de8dd8f9e4cd.jpg", "ic": "target", "desc": "10-12-р анги бол бэлтгэлийг эхлүүлэх хамгийн чухал үе. Хүүхдээ их сургуульд системтэй бэлтгэх төлөвлөгөө, найдвартай суурь мэдлэгийг нэг дор өгнө.", "who": "10-12-р ангийн хүүхэдтэй эцэг эх", "dur": "Нэг удаагийн сургалт", "sched": "", "place": "Онлайн (Zoom)", "prices": [{"k": "Төлбөр", "v": "79,000₮"}], "points": ["Их сургуульд бэлдэх системтэй төлөвлөгөө, хаанаас эхлэхээ мэдэх", "Санамсаргүй мэдээллийн оронд найдвартай суурь мэдлэг", "АНУ, Канад, Австрали, Азийн их сургуулиудын шаардлагыг харьцуулах", "Хүүхдээ зорилгоо тодорхойлоход нь зөв дэмжих", "Бодит, аль нэг талыг бариагүй мэдээлэл"], "req": ["Нэг төхөөрөмжөөс гэр бүлээрээ оролцож болно"], "teacher": "", "ev": "par1012", "reg": "wait", "payLater": false, "questions": ["* Хүүхдийн хэн болох вэ? [нэг сонголт]: Аав / Ээж / Бусад асран хамгаалагч", "* Хүүхдийн анги [олон сонголт]: 10-р анги / 11-р анги / 12-р анги", "* Сонирхож буй чиглэл [нэг сонголт]: Америкийн их дээд сургууль / Азийн их дээд сургууль / Канадын их дээд сургууль / Европын их дээд сургууль / Австралийн их дээд сургууль / Одоохондоо мэдэхгүй байна", "* Хамгийн их санаа зовж буй зүйл [нэг сонголт]: Тэтгэлэг / Шалгалт / Мэргэжил сонголт / Төлбөр / Бусад…", "* Хүүхэдтэйгээ хамт оролцох уу? [нэг сонголт]: Тийм / Үгүй"]}];
+  {"id": "parents-1012", "parent": "parents", "t": "10-12-р ангийн хүүхэдтэй эцэг эх", "aud": "Хамгийн чухал үе", "img": "images/c6bbccc63031a113d322de8dd8f9e4cd.jpg", "ic": "target", "desc": "10-12-р анги бол бэлтгэлийг эхлүүлэх хамгийн чухал үе. Хүүхдээ их сургуульд системтэй бэлтгэх төлөвлөгөө, найдвартай суурь мэдлэгийг нэг дор өгнө.", "who": "10-12-р ангийн хүүхэдтэй эцэг эх", "dur": "Нэг удаагийн сургалт", "sched": "", "place": "Онлайн (Zoom)", "prices": [{"k": "Төлбөр", "v": "79,000₮"}], "points": ["Их сургуульд бэлдэх системтэй төлөвлөгөө, хаанаас эхлэхээ мэдэх", "Санамсаргүй мэдээллийн оронд найдвартай суурь мэдлэг", "АНУ, Канад, Австрали, Азийн их сургуулиудын шаардлагыг харьцуулах", "Хүүхдээ зорилгоо тодорхойлоход нь зөв дэмжих", "Бодит, аль нэг талыг бариагүй мэдээлэл"], "req": ["Нэг төхөөрөмжөөс гэр бүлээрээ оролцож болно"], "teacher": "", "ev": "par1012", "reg": "wait", "payLater": false, "questions": ["* Хүүхдийн хэн болох вэ? [нэг сонголт]: Аав / Ээж / Бусад асран хамгаалагч", "* Хүүхдийн анги [олон сонголт]: 10-р анги / 11-р анги / 12-р анги", "* Сонирхож буй чиглэл [нэг сонголт]: Америкийн их дээд сургууль / Азийн их дээд сургууль / Канадын их дээд сургууль / Европын их дээд сургууль / Австралийн их дээд сургууль / Одоохондоо мэдэхгүй байна", "* Хамгийн их санаа зовж буй зүйл [нэг сонголт]: Тэтгэлэг / Шалгалт / Мэргэжил сонголт / Төлбөр / Бусад…", "* Хүүхэдтэйгээ хамт оролцох уу? [нэг сонголт]: Тийм / Үгүй"]},
+  {"id": "teachers-class", "parent": "teachers", "t": "Анги удирдсан багш нарын сургалт", "aud": "Ахлах ангийн анги удирдсан багш нарт", "img": "images/04ba5c622cb14b95cc7a9a91e7441a07.jpg", "ic": "board", "desc": "Ахлах ангийн анги удирдсан багш нарт зориулсан сургалт. Дараагийн сургалт 2-р сараас зарлагдана. Мэдэгдэл авах бол доорх товчоор бүртгүүлээрэй.", "who": "Ахлах ангийн анги удирдсан багш нар", "dur": "", "sched": "", "place": "", "prices": [], "points": ["Амжилттай дүүргэсэн багш нарт ур чадварын сертификат олгоно"], "req": [], "teacher": "", "ev": "", "reg": "wait", "payLater": false, "questions": ["* Ажилладаг сургууль", "* Заадаг хичээл", "* Удирдаж буй анги"], "announce": "2-р сараас зарлагдана"}];
 S.forEach(function (x) { x.ic = IC[x.ic] || x.ic || IC.cap; });
 var _cp = this.cms('programs');
 if (_cp && _cp.length) {
@@ -2221,7 +2226,8 @@ if (!window.ARCReg) (function () {
       b += '</div>';
       if (prices.length > 1) b += '<div class="arcx-f" data-f="o"><div class="lb">Төлбөрийн сонголт<span class="arcx-req" aria-hidden="true">*</span></div><div class="arcx-opts one" role="radiogroup">' + prices.map(function (p) { return '<label class="arcx-opt' + (p.k === sel ? ' on' : '') + '"><input type="radio" name="arcx-o" value="' + esc(p.k) + '"' + (p.k === sel ? ' checked' : '') + '><span>' + esc(p.k) + '</span><em>' + esc(p.v) + '</em></label>'; }).join('') + '</div></div>';
       if (cfg.priceNote && !wait && !payLater) b += '<p class="arcx-note">' + svg(IC.clock, 18) + '<span>' + esc(cfg.priceNote) + '</span></p>';
-      if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
+      if (wait && cfg.announce) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Сургалт <b>' + esc(cfg.announce.replace(/^\d+-р сараас/, function (x) { return x; })) + '</b>. Бүртгүүлбэл зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ.</span></p>';
+      else if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
       else if (payLater) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Мэдээллээ үлдээгээрэй. Бид <b>2-3 хоногт</b> холбогдож танилцах уулзалт товлоно. Гэрээ байгуулсны дараа төлбөрөө төлнө.</span></p>';
       shell(1, b, '<button type="button" class="arcx-btn" data-next>' + (wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : 'Үргэлжлүүлэх') + svg(IC.arrow, 18, 2.4) + '</button>');
       [].forEach.call(box.querySelectorAll('input[name="arcx-o"]'), function (r) { r.addEventListener('change', function () { sel = r.value; [].forEach.call(box.querySelectorAll('.arcx-opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); }); }); });
@@ -2371,6 +2377,7 @@ function plan(x) {
 var TAG = { reg: ['Бүртгэл нээлттэй', 'pp-tag t-open'], wait: ['Хүлээлгийн жагсаалт', 'pp-tag t-wait'], link: ['Бүртгэл нээлттэй', 'pp-tag t-open'], phone: ['Утсаар бүртгэнэ', 'pp-tag'], soon: ['Удахгүй', 'pp-tag'], none: ['Бүртгэл хаалттай', 'pp-tag'] };
 var subV = subs.map(function (x) {
   var on = x.id === selId, m = plan(x), tg = TAG[m.wait ? 'wait' : m.mode] || TAG.none;
+  if (m.wait && x.announce) tg = [x.announce, tg[1]];
   return { tabId: 'st-' + x.id, t: x.t, aud: x.aud, img: x.img, ic: x.ic, sel: on ? 'true' : 'false', tab: on ? '0' : '-1', cls: 'pp' + (on ? ' is-on' : ''), tag: tg[0], tagCls: tg[1],
     pick: function () { var ss = Object.assign({}, st.subSel || {}); ss[cur] = x.id; self.setState({ subSel: ss }); try { window.history.replaceState(null, '', '#' + x.id); } catch (err) { } setTimeout(function () { var el = document.getElementById('sub-panel'); if (el && el.getBoundingClientRect().top > window.innerHeight * 0.45) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); } };
 });
@@ -2379,9 +2386,10 @@ if (sx) {
   var m = plan(sx), FI = { who: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 16 0v1', dur: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', sched: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', place: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' };
   var facts = [['who', 'Хэнд', sx.who], ['dur', 'Хугацаа', sx.dur], ['sched', 'Хуваарь', sx.sched], ['place', 'Байршил', sx.place]].filter(function (f) { return f[2]; }).map(function (f) { return { ic: FI[f[0]], k: f[1], v: f[2] }; });
   var pr = (m.prices || [])[0] || null, isBtn = m.mode === 'reg', parentKick = cp.t || '';
-  var goLabel = m.wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : (m.mode === 'phone' ? 'Залгах: ' + m.phone : (sx.payLater ? 'Хүсэлт илгээх' : 'Бүртгүүлэх'));
-  var badge = m.wait ? 'Хүлээлгийн жагсаалт' : ({ reg: 'Бүртгэл нээлттэй', link: 'Бүртгэл нээлттэй', phone: 'Утсаар бүртгэнэ', soon: 'Удахгүй нээгдэнэ', none: 'Бүртгэл хаалттай' })[m.mode];
-  var note = m.wait ? 'Дараагийн элсэлт зарлагдахад хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөхгүй.' : (sx.payLater ? 'Хүсэлт илгээсний дараа бид 2-3 хоногт холбогдож, танилцах уулзалт товлоно.' : (isBtn ? '3 алхамтай: сонголт, мэдээлэл, төлбөр. 2 минут хүрэхгүй.' : ''));
+  var ann = m.wait && sx.announce ? sx.announce : '';
+  var goLabel = ann ? 'Зарлагдахад мэдэгдэл авах' : m.wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : (m.mode === 'phone' ? 'Залгах: ' + m.phone : (sx.payLater ? 'Хүсэлт илгээх' : 'Бүртгүүлэх'));
+  var badge = ann ? ann : m.wait ? 'Хүлээлгийн жагсаалт' : ({ reg: 'Бүртгэл нээлттэй', link: 'Бүртгэл нээлттэй', phone: 'Утсаар бүртгэнэ', soon: 'Удахгүй нээгдэнэ', none: 'Бүртгэл хаалттай' })[m.mode];
+  var note = ann ? 'Зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөхгүй.' : m.wait ? 'Дараагийн элсэлт зарлагдахад хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөхгүй.' : (sx.payLater ? 'Хүсэлт илгээсний дараа бид 2-3 хоногт холбогдож, танилцах уулзалт товлоно.' : (isBtn ? '3 алхамтай: сонголт, мэдээлэл, төлбөр. 2 минут хүрэхгүй.' : ''));
   sd = { t: sx.t, desc: sx.desc, facts: facts, points: sx.points || [], hasPoints: !!(sx.points && sx.points.length), req: sx.req || [], hasReq: !!(sx.req && sx.req.length), teacher: sx.teacher, hasTeacher: !!sx.teacher,
     badge: badge, badgeCls: 'badge ' + (m.wait ? 'b-wait' : (m.mode === 'reg' || m.mode === 'link' ? 'b-live' : 'b-past')), when: m.when, hasWhen: !!m.when,
     hasPrice: !!pr, priceK: pr ? pr.k : '', priceV: pr ? pr.v : '', isBtn: isBtn || m.mode === 'phone' ? isBtn : false, isLink: m.mode === 'link' || m.mode === 'phone', href: m.href, target: m.mode === 'link' ? '_blank' : '_self',
@@ -2389,14 +2397,14 @@ if (sx) {
     goLabel: goLabel, ctaNote: note, hasSoon: !!(pr && m.priceShort && !m.wait && !sx.payLater), priceSoon: m.priceShort,
     go: function (e) {
       var y = e && e.clientY;
-      self.openSub({ id: m.id, title: sx.t, kicker: parentKick, lead: sx.aud, when: m.when || sx.dur, time: sx.sched, place: sx.place, who: sx.who, prices: m.prices || [], questions: m.questions || [], wait: m.wait, payLater: !!sx.payLater && !m.wait, bank: m.bank, y: y, priceNote: m.wait || sx.payLater ? '' : m.priceNote,
-        nameLabel: cur === 'parents' ? 'Эцэг эх, асран хамгаалагчийн овог, нэр' : 'Сурагчийн овог, нэр' });
+      self.openSub({ id: m.id, title: sx.t, kicker: parentKick, lead: sx.aud, when: m.when || sx.dur, time: sx.sched, place: sx.place, who: sx.who, prices: m.prices || [], questions: m.questions || [], wait: m.wait, announce: ann, payLater: !!sx.payLater && !m.wait, bank: m.bank, y: y, priceNote: m.wait || sx.payLater ? '' : m.priceNote,
+        nameLabel: cur === 'parents' ? 'Эцэг эх, асран хамгаалагчийн овог, нэр' : cur === 'teachers' ? 'Багшийн овог, нэр' : 'Сурагчийн овог, нэр' });
     } };
 }
 return {
   progs: progs, panelBy: 'pt-' + cur,
   isTr: cur === 'tr', hasSubs: cur !== 'tr' && subs.length > 0, curId: cur, curT: cp.t || '', curAud: cp.aud || '', curDesc: cp.desc || '',
-  subs: subV, subGrid: 'ppick n' + Math.min(4, subs.length), subBy: 'st-' + selId, sd: sd,
+  subs: subV, pickWrap: subs.length > 1 ? 'stack-s' : 'stack-s pick-one', subGrid: 'ppick n' + Math.min(4, subs.length), subBy: 'st-' + selId, sd: sd,
   pkey: function (e) {
     if (!e) return;
     var i = ids.indexOf(cur), n = -1;

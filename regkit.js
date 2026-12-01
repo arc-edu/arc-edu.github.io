@@ -69,6 +69,7 @@ if (!window.ARCReg) (function () {
     '.arcx-sec{margin:4px 0 -6px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#625D6B)}' +
     '.arcx-pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arcx-pm button{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1.5px solid var(--line,#E2D8C8);background:var(--surface,#fff);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px;min-height:56px}.arcx-pm button.on{border-color:var(--brand,#4A3A9C);box-shadow:0 0 0 3px var(--brand-soft,#ECE7F8)}' +
     '.arcx [hidden]{display:none!important}' +
+    '.arcx-img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line,#E2D8C8)}.arcx-notes{margin:0;padding:14px 16px 14px 34px;border-radius:12px;background:var(--soft,#EFE8DC);font-size:14px;line-height:1.5;display:grid;gap:6px}' +
     '.arcx-rest{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--brand-soft,#ECE7F8);font-size:13.5px;font-weight:600}.arcx-rest button{font:inherit;font-weight:800;color:var(--brand,#4A3A9C);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline}' +
     '.arcx-qp{display:flex;flex-direction:column;gap:12px}.arcx-qwait,.arcx-qst{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted,#625D6B);font-weight:600}.arcx-qwait{padding:18px;justify-content:center}' +
     '.arcx-spin.dark{border-color:var(--line,#E2D8C8);border-top-color:var(--brand,#4A3A9C)}' +
@@ -177,10 +178,13 @@ if (!window.ARCReg) (function () {
       var F = fact(IC.cal, 'Хугацаа', cfg.when) + fact(IC.clock, 'Цаг', cfg.time) + fact(IC.pin, 'Байршил', cfg.place) + fact(IC.user, 'Хэнд', cfg.who) + (prices.length === 1 ? fact(IC.money, prices[0].k || 'Төлбөр', prices[0].v) : '');
       if (F) b += '<div class="arcx-facts">' + F + '</div>';
       b += '</div>';
+      if (cfg.image) b += '<img class="arcx-img" src="' + esc(cfg.image) + '" alt="' + esc(cfg.imageAlt || '') + '" loading="lazy">';
+      if (cfg.notes && cfg.notes.length) b += '<ul class="arcx-notes">' + cfg.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
       if (prices.length > 1) b += '<div class="arcx-f" data-f="o"><div class="lb">Төлбөрийн сонголт<span class="arcx-req" aria-hidden="true">*</span></div><div class="arcx-opts one" role="radiogroup">' + prices.map(function (p) { return '<label class="arcx-opt' + (p.k === sel ? ' on' : '') + '"><input type="radio" name="arcx-o" value="' + esc(p.k) + '"' + (p.k === sel ? ' checked' : '') + '><span>' + esc(p.k) + '</span><em>' + esc(p.v) + '</em></label>'; }).join('') + '</div></div>';
       if (cfg.priceNote && !wait && !payLater) b += '<p class="arcx-note">' + svg(IC.clock, 18) + '<span>' + esc(cfg.priceNote) + '</span></p>';
       if (wait && cfg.announce) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Сургалт <b>' + esc(cfg.announce.replace(/^\d+-р сараас/, function (x) { return x; })) + '</b>. Бүртгүүлбэл зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ.</span></p>';
       else if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
+      else if (payLater && cfg.notes && cfg.notes.length) b += '';
       else if (payLater) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Мэдээллээ үлдээгээрэй. Бид <b>2-3 хоногт</b> холбогдож танилцах уулзалт товлоно. Гэрээ байгуулсны дараа төлбөрөө төлнө.</span></p>';
       shell(1, b, '<button type="button" class="arcx-btn" data-next>' + (wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : 'Үргэлжлүүлэх') + svg(IC.arrow, 18, 2.4) + '</button>');
       [].forEach.call(box.querySelectorAll('input[name="arcx-o"]'), function (r) { r.addEventListener('change', function () { sel = r.value; persist(); [].forEach.call(box.querySelectorAll('.arcx-opt'), function (o) { o.classList.toggle('on', o.querySelector('input').checked); }); }); });
@@ -336,6 +340,7 @@ if (!window.ARCReg) (function () {
         h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Дараагийн элсэлт зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөх шаардлагагүй.</span></p>';
       } else {
         if (cfg.request) h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид <b>2-3 хоногт</b> холбогдож, танай хэрэгцээг тодорхойлох уулзалт товлоно. Дараа нь сургалтын төлөвлөгөө, үнийн санал хүргүүлнэ.</span></p>';
+        else if (cfg.notes && cfg.notes.length) h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид таны утас, и-мэйлээр холбогдож баталгаажуулна.</span></p><ul class="arcx-notes">' + cfg.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
         else h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Бид <b>2-3 хоногт</b> таны утсаар холбогдож дэлгэрэнгүй мэдээлэл өгнө. Төлбөрийн нөхцөлийг уулзалтын дараа тохирно.</span></p>';
       }
       shell(3, h, '<button type="button" class="arcx-btn" data-fin>Болсон</button>');

@@ -1005,6 +1005,10 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 .bp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (min-width:761px){.ftr ul{gap:4px}.ftr li a{display:inline-flex;align-items:center;min-height:30px}}
 .tabbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-more]{position:relative}
+[data-more~="r"]::after,[data-more~="l"]::before{content:"";position:absolute;top:0;bottom:0;width:52px;pointer-events:none;z-index:2;background-repeat:no-repeat;background-size:100% 100%,18px 18px}
+[data-more~="r"]::after{right:0;background-image:linear-gradient(to right,transparent,var(--bg) 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B6BD0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");background-position:0 0,right 6px center}
+[data-more~="l"]::before{left:0;background-image:linear-gradient(to left,transparent,var(--bg) 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B6BD0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E");background-position:0 0,left 6px center}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">
@@ -1344,6 +1348,7 @@ return {
 };
 }
 componentDidMount() {
+var _mh = this; setTimeout(function () { _mh.moreHint(); }, 120); setTimeout(function () { _mh.moreHint(); }, 1500);
 var self = this;
 this._onScroll = function () { var v = (window.scrollY || document.documentElement.scrollTop || 0) > 600; if (v !== !!self.state.topVis) self.setState({ topVis: v }); };
 window.addEventListener('scroll', this._onScroll, { passive: true });
@@ -1419,7 +1424,17 @@ this.applyLang();
 }
 componentWillUnmount() { if (this._onScroll) window.removeEventListener('scroll', this._onScroll); if (this._ts) { window.removeEventListener('touchstart', this._ts); window.removeEventListener('touchend', this._te); window.removeEventListener('hashchange', this._hc); } }
 componentDidUpdate() { this.syncFocus(); this.applyLang(); }
+moreHint() {
+  var self = this;
+  [].forEach.call(document.querySelectorAll('.psw, .secnav-in'), function (w) {
+    var p = w.parentNode; if (!p) return;
+    var f = function () { var m = []; if (w.scrollLeft > 6) m.push('l'); if (w.scrollWidth - w.clientWidth - w.scrollLeft > 6) m.push('r'); var v = m.join(' '); if (p.getAttribute('data-more') !== v) p.setAttribute('data-more', v); };
+    if (!w._mh) { w._mh = 1; w.addEventListener('scroll', f, { passive: true }); window.addEventListener('resize', f); }
+    f();
+  });
+}
 syncFocus() {
+  this.moreHint();
 var bgs = document.querySelectorAll('.modal-bg, .a11y');
 var top = bgs.length ? bgs[bgs.length - 1] : null;
 if (top && top !== this._topModal) {

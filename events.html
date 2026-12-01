@@ -317,6 +317,7 @@ a.card:hover{border-color:var(--line-2);box-shadow:0 10px 28px var(--shadow);col
 .facts dt{color:var(--muted)}
 .facts dd{margin:0;text-align:right}
 .note{padding:12px 14px;border-radius:12px;background:var(--note);font-size:14px;font-weight:600}
+.price-note{margin:0;padding:10px 12px;border-radius:12px;background:var(--soft,#EFE8DC);font-size:14px;line-height:1.45}
 .regsteps{list-style:none;counter-reset:r;display:grid;gap:14px;padding:16px;border-radius:14px;background:var(--soft)}
 .regsteps li{counter-increment:r;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:36px;position:relative}
 .regsteps li::before{content:counter(r);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -1274,6 +1275,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <div><dt>Хэнд</dt><dd>{{ cur.audLabel }}</dd></div>
 <sc-for list="{{ cur.prices }}" as="p" hint-placeholder-count="1"><div><dt>{{ p.k }}</dt><dd><b>{{ p.v }}</b></dd></div></sc-for>
 </dl>
+<sc-if value="{{ cur.hasPriceNote }}" hint-placeholder-val="{{ false }}"><p class="price-note">{{ cur.priceNote }}</p></sc-if>
 <sc-for list="{{ cur.points }}" as="x" hint-placeholder-count="1"><p class="muted small">{{ x }}</p></sc-for>
 <sc-if value="{{ cur.hasNote }}" hint-placeholder-val="{{ false }}"><p class="note">{{ cur.note }}</p></sc-if>
 <div class="evm-cta">
@@ -1313,10 +1315,10 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <nav aria-label="Сургалтууд">
 <h2>Сургалтууд</h2>
 <ul>
-<li><a href="programs.html#tr">Teen Researcher</a></li>
+<li><a href="programs.html#parents">Эцэг эхийн сургалт</a></li>
 <li><a href="programs.html#prep">College Prep</a></li>
 <li><a href="programs.html#skills">Ур чадварын сургалт</a></li>
-<li><a href="programs.html#parents">Эцэг эхийн сургалт</a></li>
+<li><a href="programs.html#tr">Teen Researcher</a></li>
 <li><a href="events.html">Эвент, хуанли</a></li>
 </ul>
 </nav>
@@ -1401,10 +1403,10 @@ return [
   { id: 'about', label: 'Бидний тухай', href: 'about.html' },
   { id: 'programs', label: 'Сургалтууд', cols: [
     { h: 'Хөтөлбөрүүд', items: [
-      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research },
+      { t: 'Эцэг эхийн сургалт', d: '1-7, 8-9, 10-12-р ангийн хүүхэдтэй эцэг эхэд', href: 'programs.html#parents', icon: I.family },
       { t: 'College Prep', d: 'АНУ, Японы их сургуулийн элсэлт, эрчимжүүлсэн сургалт', href: 'programs.html#prep', icon: I.cap },
       { t: 'Ур чадварын сургалт', d: 'Илтгэл, мэтгэлцээн, эсээ бичих', href: 'programs.html#skills', icon: I.talk },
-      { t: 'Эцэг эхийн сургалт', d: '1-7, 8-9, 10-12-р ангийн хүүхэдтэй эцэг эхэд', href: 'programs.html#parents', icon: I.family }
+      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research }
     ] },
     { h: 'Эвентүүд', items: [
       { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal }
@@ -1734,7 +1736,7 @@ return {
 openReg(ev, bank) {
 this.regKit();
 if (!window.ARCReg) return;
-window.ARCReg.open({ id: ev.id, title: ev.title, kicker: 'Эвент', when: ev.when, time: /\d/.test(ev.time || '') ? ev.time : '', place: /zoom|онлайн/i.test([ev.time, ev.note].join(' ')) ? 'Онлайн (Zoom)' : '', prices: ev.prices || [], questions: ev.questions || [], bank: bank,
+window.ARCReg.open({ id: ev.id, title: ev.title, kicker: 'Эвент', when: ev.when, time: /\d/.test(ev.time || '') ? ev.time : '', place: /zoom|онлайн/i.test([ev.time, ev.note].join(' ')) ? 'Онлайн (Zoom)' : '', prices: ev.prices || [], priceNote: ev.priceNote || '', questions: ev.questions || [], bank: bank,
   onClose: function (done) { if (done) { var x = document.querySelector('.modal.evm .x'); if (x) x.click(); } } });
 }
 regKit() {
@@ -1897,6 +1899,7 @@ if (!window.ARCReg) (function () {
       if (F) b += '<div class="arcx-facts">' + F + '</div>';
       b += '</div>';
       if (prices.length > 1) b += '<div class="arcx-f" data-f="o"><div class="lb">Төлбөрийн сонголт<span class="arcx-req" aria-hidden="true">*</span></div><div class="arcx-opts one" role="radiogroup">' + prices.map(function (p) { return '<label class="arcx-opt' + (p.k === sel ? ' on' : '') + '"><input type="radio" name="arcx-o" value="' + esc(p.k) + '"' + (p.k === sel ? ' checked' : '') + '><span>' + esc(p.k) + '</span><em>' + esc(p.v) + '</em></label>'; }).join('') + '</div></div>';
+      if (cfg.priceNote && !wait && !payLater) b += '<p class="arcx-note">' + svg(IC.clock, 18) + '<span>' + esc(cfg.priceNote) + '</span></p>';
       if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
       else if (payLater) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Мэдээллээ үлдээгээрэй. Бид <b>2-3 хоногт</b> холбогдож танилцах уулзалт товлоно. Гэрээ байгуулсны дараа төлбөрөө төлнө.</span></p>';
       shell(1, b, '<button type="button" class="arcx-btn" data-next>' + (wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : 'Үргэлжлүүлэх') + svg(IC.arrow, 18, 2.4) + '</button>');
@@ -2403,9 +2406,9 @@ function det(cur) {
   var ci = self.evInfo(cur, T), bank = cur.bank || self.bank();
   var noRegText = ci.isPast ? 'Энэ эвент дууссан.' : cur.reg === 'members' ? 'Зөвхөн коммьюнити гишүүдэд нээлттэй. Бүртгэлийн мэдээллийг холбогдох сувгаар өгнө.' : cur.reg === 'full' ? 'Суудал дүүрсэн. Бүртгэл хаагдлаа.' : cur.reg === 'closed' ? 'Бүртгэл хаагдсан.' : cur.contact ? 'Бүртгэл, дэлгэрэнгүй мэдээллийг ' + cur.contact + ' дугаараас лавлана уу.' : 'Бүртгэлийн мэдээлэл удахгүй нэмэгдэнэ.';
   return { title: cur.title, poster: cur.poster, posterStyle: ci.isPast ? 'filter: grayscale(1)' : '', badge: ci.badge, badgeClass: ci.badgeClass, aud: ci.aud, audLabel: cur.audLabel,
-    whenFull: ci.whenFull, prices: cur.prices, points: cur.points, note: cur.note, hasNote: !!cur.note, canReg: ci.canReg, noReg: !ci.canReg, noRegText: noRegText,
+    whenFull: ci.whenFull, prices: cur.prices, hasPriceNote: !!cur.priceNote && ci.canReg, priceNote: cur.priceNote || '', points: cur.points, note: cur.note, hasNote: !!cur.note, canReg: ci.canReg, noReg: !ci.canReg, noRegText: noRegText,
     regBtn: 'Бүртгүүлэх', inSite: ci.canReg && /register\.html/.test(cur.link || ''), ext: ci.canReg && !/register\.html/.test(cur.link || ''),
-    reg: function () { self.openReg({ id: cur.id, title: cur.title, when: ci.whenFull, prices: cur.prices || [], questions: cur.questions || [], time: cur.time, note: cur.note }, bank); }, link: cur.link || '#', target: /^\//.test(cur.link || '') ? '_self' : '_blank',
+    reg: function () { self.openReg({ id: cur.id, title: cur.title, when: ci.whenFull, prices: cur.prices || [], priceNote: cur.priceNote || '', questions: cur.questions || [], time: cur.time, note: cur.note }, bank); }, link: cur.link || '#', target: /^\//.test(cur.link || '') ? '_self' : '_blank',
     hasPrice: !!(cur.prices && cur.prices.length), ctaLabel: (cur.prices && cur.prices.length) ? cur.prices[0].k : '', ctaPrice: (cur.prices && cur.prices.length) ? cur.prices[0].v : '', bankName: bank.name, bankAcc: bank.acc, bankHolder: bank.holder,
     zoomText: cur.photo ? 'Зургийг томруулах' : 'Постерыг томруулах', zoomLabel: (cur.photo ? 'Зургийг' : 'Постерыг') + ' томоор үзэх',
     zoom: function () { self.setState({ zoom: cur.id }); }, open: function () { self.setState({ open: cur.id }); },

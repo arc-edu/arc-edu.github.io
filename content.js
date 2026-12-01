@@ -32,6 +32,20 @@
   function slug(s, i) { var v = low(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return v || 'item' + i; }
   function num(s, d) { var v = parseFloat(String(s || '').replace(/[^\d.]/g, '')); return isNaN(v) ? d : v; }
   function pad(n) { n = +n; return (n < 10 ? '0' : '') + n; }
+  function plist(v) { return lines(v).map(function (l) { var k = l.lastIndexOf(':'); return k > 0 ? { k: l.slice(0, k).trim(), v: l.slice(k + 1).trim() } : { k: 'Төлбөр', v: l }; }); }
+  var TODAY_UB = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  function md(d) { return (+d.slice(5, 7)) + '-р сарын ' + (+d.slice(8, 10)); }
+  function prevDay(d) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 1); return t.toISOString().slice(0, 10); }
+  /* "Шинэ үнэ огноо" өдрөөс эхлэн "Шинэ үнэ" хүчинтэй. Түүнээс өмнө одоогийн үнэ + сануулга. */
+  function priceSched(o, r) {
+    var nd = date(r['Шинэ үнэ огноо']), np = plist(r['Шинэ үнэ']);
+    if (!nd || !np.length) return;
+    if (TODAY_UB >= nd) { o.prices = np; return; }
+    o.priceNext = { from: nd, prices: np };
+    var list = np.length === 1 ? np[0].v : np.map(function (p) { return p.k + ' ' + p.v; }).join(', ');
+    o.priceNote = md(prevDay(nd)) + '-ний дотор бүртгүүлбэл одоогийн үнээр. ' + md(nd) + '-нээс ' + (np.length === 1 ? '' : 'үнэ: ') + list + ' болно.';
+    o.priceShort = (+nd.slice(5, 7)) + '/' + (+nd.slice(8, 10)) + '-нээс ' + np[0].v + (np.length > 1 ? '-аас' : '');
+  }
   function date(s) {
     s = String(s || '').trim(); var m;
     if ((m = s.match(/^(\d{4})[-./ ](\d{1,2})[-./ ](\d{1,2})/))) return m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
@@ -106,10 +120,11 @@
         start: st, end: date(r['Дуусах']) || st, time: String(r['Цаг'] || '').trim(),
         aud: byName.events[low(r['Хэнд'])] || 'student', audLabel: String(r['Хэнд (дэлгэрэнгүй)'] || '').trim(),
         poster: img(r['Зураг']), photo: low(r['Зургийн төрөл']) === 'фото',
-        prices: lines(r['Үнэ']).map(function (l) { var k = l.lastIndexOf(':'); return k > 0 ? { k: l.slice(0, k).trim(), v: l.slice(k + 1).trim() } : { k: 'Төлбөр', v: l }; }),
+        prices: plist(r['Үнэ']),
         points: lines(r['Онцлох зүйлс']), note: String(r['Тэмдэглэл'] || '').trim(),
         reg: REG[low(r['Бүртгэл'])] || 'soon', link: String(r['Бүртгэлийн линк'] || '').trim(), contact: String(r['Утас'] || '').trim()
       };
+      priceSched(e, r);
       if (e.reg === 'full' && String(r['Дүүрсэн зураг'] || '').trim()) { e.poster = img(r['Дүүрсэн зураг']); }
       e.method = low(r['Бүртгэлийн арга']) === 'линк' && e.link ? 'link' : 'site';
       if (e.reg === 'open' && e.method === 'site') e.link = '/register.html?e=' + encodeURIComponent(e.id);
@@ -148,7 +163,7 @@
       var par = String(r['Эцэг'] || '').trim();
       if (par) {
         o.parent = par; o.who = String(r['Хэнд'] || '').trim(); o.dur = String(r['Хугацаа'] || '').trim(); o.sched = String(r['Хуваарь'] || '').trim(); o.place = String(r['Байршил'] || '').trim();
-        o.prices = lines(r['Үнэ']).map(function (l) { var k = l.lastIndexOf(':'); return k > 0 ? { k: l.slice(0, k).trim(), v: l.slice(k + 1).trim() } : { k: 'Төлбөр', v: l }; });
+        o.prices = plist(r['Үнэ']); priceSched(o, r);
         o.points = lines(r['Агуулга']); o.req = lines(r['Шаардлага']); o.teacher = String(r['Багш'] || '').trim(); o.ev = String(r['Эвент ID'] || '').trim();
         o.reg = { 'нээлттэй': 'open', 'хүлээлгийн жагсаалт': 'wait', 'утсаар': 'phone', 'хаагдсан': 'closed' }[low(r['Бүртгэл'])] || 'open';
         o.payLater = low(r['Төлбөр']) === 'гэрээгээр'; o.questions = lines(r['Нэмэлт асуулт']); o.ic = String(r['Дүрс'] || '').trim();

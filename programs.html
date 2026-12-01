@@ -1039,6 +1039,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 .subd-teacher b{color:var(--ink)}
 .subd-cta{position:sticky;top:96px}
 .sc-card{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.sc-soon{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2,#6b5f52)}
 .sc-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sc-when{font-size:13.5px;font-weight:700;color:var(--muted)}
 .sc-price{margin:0;display:flex;flex-direction:column;gap:2px}
@@ -1266,7 +1267,7 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <span class="{{ sd.badgeCls }}">{{ sd.badge }}</span>
 <sc-if value="{{ sd.hasWhen }}" hint-placeholder-val="{{ true }}"><span class="sc-when">{{ sd.when }}</span></sc-if>
 </div>
-<sc-if value="{{ sd.hasPrice }}" hint-placeholder-val="{{ true }}"><p class="sc-price"><small>{{ sd.priceK }}</small><b>{{ sd.priceV }}</b></p></sc-if>
+<sc-if value="{{ sd.hasPrice }}" hint-placeholder-val="{{ true }}"><p class="sc-price"><small>{{ sd.priceK }}</small><b>{{ sd.priceV }}</b><sc-if value="{{ sd.hasSoon }}" hint-placeholder-val="{{ false }}"><span class="sc-soon">{{ sd.priceSoon }}</span></sc-if></p></sc-if>
 <sc-if value="{{ sd.isBtn }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-primary sc-go" onClick="{{ sd.go }}">{{ sd.goLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></sc-if>
 <sc-if value="{{ sd.isLink }}" hint-placeholder-val="{{ false }}"><a class="btn btn-primary sc-go" href="{{ sd.href }}" target="{{ sd.target }}" rel="noopener">{{ sd.goLabel }}</a></sc-if>
 <sc-if value="{{ sd.isNone }}" hint-placeholder-val="{{ false }}"><p class="sc-none">{{ sd.noText }}</p></sc-if>
@@ -1294,10 +1295,10 @@ a,button,[role=button],label{touch-action:manipulation;-webkit-tap-highlight-col
 <nav aria-label="Сургалтууд">
 <h2>Сургалтууд</h2>
 <ul>
-<li><a href="programs.html#tr">Teen Researcher</a></li>
+<li><a href="programs.html#parents">Эцэг эхийн сургалт</a></li>
 <li><a href="programs.html#prep">College Prep</a></li>
 <li><a href="programs.html#skills">Ур чадварын сургалт</a></li>
-<li><a href="programs.html#parents">Эцэг эхийн сургалт</a></li>
+<li><a href="programs.html#tr">Teen Researcher</a></li>
 <li><a href="events.html">Эвент, хуанли</a></li>
 </ul>
 </nav>
@@ -1382,10 +1383,10 @@ return [
   { id: 'about', label: 'Бидний тухай', href: 'about.html' },
   { id: 'programs', label: 'Сургалтууд', cols: [
     { h: 'Хөтөлбөрүүд', items: [
-      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research },
+      { t: 'Эцэг эхийн сургалт', d: '1-7, 8-9, 10-12-р ангийн хүүхэдтэй эцэг эхэд', href: 'programs.html#parents', icon: I.family },
       { t: 'College Prep', d: 'АНУ, Японы их сургуулийн элсэлт, эрчимжүүлсэн сургалт', href: 'programs.html#prep', icon: I.cap },
       { t: 'Ур чадварын сургалт', d: 'Илтгэл, мэтгэлцээн, эсээ бичих', href: 'programs.html#skills', icon: I.talk },
-      { t: 'Эцэг эхийн сургалт', d: '1-7, 8-9, 10-12-р ангийн хүүхэдтэй эцэг эхэд', href: 'programs.html#parents', icon: I.family }
+      { t: 'Teen Researcher', d: 'Ментортой судалгаа, бодит төсөл', href: 'programs.html#tr', icon: I.research }
     ] },
     { h: 'Эвентүүд', items: [
       { t: 'Эвент, хуанли', d: 'Богино хугацааны сургалт, уулзалтууд', href: 'events.html', icon: I.cal }
@@ -2011,7 +2012,7 @@ return [
 initial() {
 var h = '';
 try { h = window.location.hash.slice(1); } catch (err) { h = ''; }
-var top = ['tr', 'prep', 'skills', 'parents'], p = h.split('-')[0], o = { prog: top.indexOf(p) >= 0 ? p : 'tr', subSel: {} };
+var top = ['parents', 'prep', 'skills', 'tr'], p = h.split('-')[0], o = { prog: top.indexOf(p) >= 0 ? p : '', subSel: {} };
 if (h.indexOf('-') > 0 && top.indexOf(p) >= 0) o.subSel[p] = h;
 return o;
 }
@@ -2033,10 +2034,10 @@ var IC = {
   map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14', target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01'
 };
 var P = [
-  { id: 'tr', t: 'Teen Researcher', aud: 'Ахлах ангийн сурагчдад', img: 'images/5bacec50a887a57366f098fe3188748b.jpg', ic: IC.research },
+  { id: 'parents', t: 'Эцэг эхийн сургалт', aud: "Хүүхдийн ангиар", desc: "Их сургуулийн бэлтгэл 11-12-р ангид биш, дунд ангиас эхэлдэг. Хүүхдийнхээ ангид тохирсон сургалтаа сонгоорой. Онлайн (Zoom), нэг удаагийн сургалт.", img: 'images/220c8fe276a018f7af5f7770334623b4.jpg', ic: IC.family },
   { id: 'prep', t: 'College Prep', aud: "Элсэлтийн зөвлөгөө", desc: "АНУ, Ази болон бусад орны их сургуульд элсэх зорилготой сурагчдад зориулсан элсэлтийн зөвлөгөө, эрчимжүүлсэн сургалтууд. Өөрт тохирох хэлбэрээ сонгоорой.", img: 'images/914dd2886d3625c1498e5d185c1e2060.jpg', ic: IC.cap },
   { id: 'skills', t: 'Ур чадварын сургалт', aud: "Илтгэл, мэтгэлцээн, эсээ", desc: "Их сургуульд болон амьдралд хамгийн их хэрэгтэй ур чадвар болох англи хэл дээр илтгэх, мэтгэлцэх, эсээ бичих чадварыг танхимын сургалтаар хөгжүүлнэ.", img: 'images/90c0b63ad2ab7a8d2fafe62c61888939.jpg', ic: IC.talk },
-  { id: 'parents', t: 'Эцэг эхийн сургалт', aud: "Хүүхдийн ангиар", desc: "Их сургуулийн бэлтгэл 11-12-р ангид биш, дунд ангиас эхэлдэг. Хүүхдийнхээ ангид тохирсон сургалтаа сонгоорой. Онлайн (Zoom), нэг удаагийн сургалт.", img: 'images/220c8fe276a018f7af5f7770334623b4.jpg', ic: IC.family }
+  { id: 'tr', t: 'Teen Researcher', aud: 'Ахлах ангийн сурагчдад', img: 'images/5bacec50a887a57366f098fe3188748b.jpg', ic: IC.research }
 ];
 var S = [{"id": "prep-us", "parent": "prep", "t": "АНУ болон бусад улсын их сургууль", "aud": "Ганцаарчилсан зөвлөгөө · 8 сар", "img": "images/914dd2886d3625c1498e5d185c1e2060.jpg", "ic": "globe", "desc": "АНУ болон бусад орны их сургуульд өргөдөл гаргах бүх үе шатыг зөвлөх багштайгаа хамт 8 сарын турш, ачааллаа зөв хуваарилан бэлтгэх ганцаарчилсан зөвлөх үйлчилгээ.", "who": "2027, 2028 онд төгсөх сурагчид", "dur": "8 сар", "sched": "Багадаа 15 удаагийн уулзалт (цахим эсвэл биечлэн)", "place": "Эдү Парк төв, онлайн", "prices": [{"k": "Үйлчилгээний төлбөр", "v": "5,500,000₮-6,500,000₮"}], "points": ["20 хүртэлх сургууль руу өргөдөл илгээхэд туслана", "Өргөдөл гаргах стратеги, сургууль сонголт", "Бүх сургууль, тэтгэлгийн эсээг бичих, хянах, сайжруулах", "11 сарын 1-нээс өмнө Early Decision өргөдөл гаргахад туслана", "9, 10 сард тэтгэлгүүдэд материал илгээхэд туслана", "Багшийн захиа, тодорхойлолтод чиглүүлэг өгнө", "Зуны 1.5-2 сард байгууллагад сайн дурын ажил хийхэд зуучилна", "CSS бөглөх чиглүүлэг, эцэг эхэд зориулсан цахим хичээл"], "req": ["Нэг жилд 20 хүртэлх сурагчтай ажиллана, намраас шинээр нэмж авахгүй", "Төлбөр нь хүүхэд бүрийн бэлтгэл, материалаас хамаарна. Эцэг эхийн сургалтад хамрагдсан бол 150,000₮ хасагдана"], "teacher": "", "ev": "", "reg": "open", "payLater": true, "questions": ["* Сургууль төгсөх он [нэг сонголт]: 2027 он / 2028 он", "* Төгсөх сургуулийн нэр", "* Хичээлээс гадуурх ажлын товч танилцуулга (спорт, урлаг, олимпиад, сайн дурын ажил) [урт]", "Өргөдөл гаргахаар төлөвлөж буй их сургуулиуд", "* Шалгалтын дүн ба төлөвлөгөө (IELTS, TOEFL, SAT, ACT)", "* Early Decision буюу 11 сарын 1 гэхэд өргөдөл гаргах уу? [нэг сонголт]: Тийм / Үгүй, зөвхөн Regular Decision / ED2-оор гаргана", "* АНУ-аас гадна өөр улс, тэтгэлэгт өргөдөл гаргах уу? [нэг сонголт]: Тийм / Үгүй", "* Эцэг эх, асран хамгаалагчийн утас", "* Эцэг эх, асран хамгаалагчийн и-мэйл"]},
   {"id": "prep-jp", "parent": "prep", "t": "Японы их сургууль", "aud": "Англи хэлтэй хөтөлбөр · 3-5 сар", "img": "images/102e8c5c59cd988f6c69bf3c7dcb33d9.jpg", "ic": "cap", "desc": "Мэргэжил, академик зорилго, сонирхолд тулгуурлан Японы их сургуулийн англи хэл дээр суралцах 1-5 бакалаврын хөтөлбөрийг сонгож, элсэлтийн материал, шалгалтад бэлтгэх зөвлөх үйлчилгээ.", "who": "12-р анги, жилийн чөлөө (gap year) авсан сурагчид", "dur": "3-5 сар (бүрдүүлэх материалаас хамаарна)", "sched": "", "place": "Эдү Парк төв, онлайн", "prices": [{"k": "Зөвлөх үйлчилгээ", "v": "4,000,000₮"}], "points": ["Өөрт тохирох сургууль, хөтөлбөрөө хамт сонгоно", "1-5 их сургуулийн материалыг бүрэн бүрдүүлнэ", "Багшийн тодорхойлолтыг англи хэл дээр бэлтгэнэ", "Элсэлтийн эсээ бичнэ (нэг сургуульд 2-3 эсээ)", "Англи хэлний ярилцлагад бэлтгэнэ", "CV болон бусад материалаа зөв бэлтгэнэ"], "req": ["IELTS эсвэл TOEFL iBT оноотой байх", "Сургалтын гэрээ байгуулж ажиллана"], "teacher": "", "ev": "", "reg": "open", "payLater": true, "questions": ["* Нас, анги", "* Одоо сурч буй эсвэл төгссөн сургууль", "* IELTS, TOEFL оноо", "* Сонирхож буй сургуулиуд", "* Сонгосон мэргэжил, хөтөлбөр", "* Хичээлээс гадуурх ажлын товч танилцуулга (спорт, урлаг, олимпиад, сайн дурын ажил) [урт]", "* Эцэг эх, асран хамгаалагчийн утас", "* Эцэг эх, асран хамгаалагчийн и-мэйл"]},
@@ -2219,6 +2220,7 @@ if (!window.ARCReg) (function () {
       if (F) b += '<div class="arcx-facts">' + F + '</div>';
       b += '</div>';
       if (prices.length > 1) b += '<div class="arcx-f" data-f="o"><div class="lb">Төлбөрийн сонголт<span class="arcx-req" aria-hidden="true">*</span></div><div class="arcx-opts one" role="radiogroup">' + prices.map(function (p) { return '<label class="arcx-opt' + (p.k === sel ? ' on' : '') + '"><input type="radio" name="arcx-o" value="' + esc(p.k) + '"' + (p.k === sel ? ' checked' : '') + '><span>' + esc(p.k) + '</span><em>' + esc(p.v) + '</em></label>'; }).join('') + '</div></div>';
+      if (cfg.priceNote && !wait && !payLater) b += '<p class="arcx-note">' + svg(IC.clock, 18) + '<span>' + esc(cfg.priceNote) + '</span></p>';
       if (wait) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Одоогоор нээлттэй анги алга. Хүлээлгийн жагсаалтад бүртгүүлбэл дараагийн элсэлт зарлагдахад <b>хамгийн түрүүнд</b> мэдэгдэнэ.</span></p>';
       else if (payLater) b += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Мэдээллээ үлдээгээрэй. Бид <b>2-3 хоногт</b> холбогдож танилцах уулзалт товлоно. Гэрээ байгуулсны дараа төлбөрөө төлнө.</span></p>';
       shell(1, b, '<button type="button" class="arcx-btn" data-next>' + (wait ? 'Хүлээлгийн жагсаалтад бүртгүүлэх' : 'Үргэлжлүүлэх') + svg(IC.arrow, 18, 2.4) + '</button>');
@@ -2330,7 +2332,7 @@ if (!window.ARCReg) (function () {
 openSub(cfg) { this.regKit(); if (window.ARCReg) window.ARCReg.open(cfg); }
 pageVals() {
 var self = this, st = this.state, D = this.progData(), P = D.P, S = D.S, T0 = this.today();
-var cur = st.prog || 'tr'; if (P.length && !P.some(function (p) { return p.id === cur; })) cur = P[0].id;
+var cur = st.prog || (P[0] && P[0].id) || 'parents'; if (P.length && !P.some(function (p) { return p.id === cur; })) cur = P[0].id;
 function choose(id, focus) {
   self.setState({ prog: id });
   try { window.history.replaceState(null, '', '#' + id); } catch (err) { }
@@ -2350,8 +2352,9 @@ function range(e) { if (!e) return ''; if (e.start === e.end) return MON(e.start
 var PHONE = '9900-6033';
 function plan(x) {
   var ev = x.ev ? EV.filter(function (e) { return e.id === x.ev; })[0] : null, live = ev && ev.end >= T0;
-  var m = { mode: 'none', id: x.id, prices: x.prices || [], questions: x.questions || [], when: '', wait: false, href: '', bank: null };
+  var m = { mode: 'none', id: x.id, prices: x.prices || [], questions: x.questions || [], when: '', wait: false, href: '', bank: null, priceNote: x.priceNote || '', priceShort: x.priceShort || '' };
   if (live) {
+    m.priceNote = ev.priceNote || ''; m.priceShort = ev.priceShort || '';
     m.when = range(ev) + (ev.days ? ', ' + ev.days : '');
     if (ev.prices && ev.prices.length) m.prices = ev.prices;
     var site = !ev.link || /register\.html/.test(ev.link) || ev.method === 'site';
@@ -2383,10 +2386,10 @@ if (sx) {
     badge: badge, badgeCls: 'badge ' + (m.wait ? 'b-wait' : (m.mode === 'reg' || m.mode === 'link' ? 'b-live' : 'b-past')), when: m.when, hasWhen: !!m.when,
     hasPrice: !!pr, priceK: pr ? pr.k : '', priceV: pr ? pr.v : '', isBtn: isBtn || m.mode === 'phone' ? isBtn : false, isLink: m.mode === 'link' || m.mode === 'phone', href: m.href, target: m.mode === 'link' ? '_blank' : '_self',
     isNone: m.mode === 'none' || m.mode === 'soon', noText: m.mode === 'soon' ? 'Бүртгэл удахгүй нээгдэнэ.' : 'Одоогоор бүртгэл хаалттай. Утсаар лавлана уу: ' + PHONE,
-    goLabel: goLabel, ctaNote: note,
+    goLabel: goLabel, ctaNote: note, hasSoon: !!(pr && m.priceShort && !m.wait && !sx.payLater), priceSoon: m.priceShort,
     go: function (e) {
       var y = e && e.clientY;
-      self.openSub({ id: m.id, title: sx.t, kicker: parentKick, lead: sx.aud, when: m.when || sx.dur, time: sx.sched, place: sx.place, who: sx.who, prices: m.prices || [], questions: m.questions || [], wait: m.wait, payLater: !!sx.payLater && !m.wait, bank: m.bank, y: y,
+      self.openSub({ id: m.id, title: sx.t, kicker: parentKick, lead: sx.aud, when: m.when || sx.dur, time: sx.sched, place: sx.place, who: sx.who, prices: m.prices || [], questions: m.questions || [], wait: m.wait, payLater: !!sx.payLater && !m.wait, bank: m.bank, y: y, priceNote: m.wait || sx.payLater ? '' : m.priceNote,
         nameLabel: cur === 'parents' ? 'Эцэг эх, асран хамгаалагчийн овог, нэр' : 'Сурагчийн овог, нэр' });
     } };
 }

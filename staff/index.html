@@ -383,6 +383,7 @@ var SECS = [
   { k: 'BP', t: 'Best Parents', ic: IC.family, page: 'community' },
   { k: 'Ангилал', t: 'Ангилал', ic: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', page: 'news' },
   { k: 'Нүүр үгс', t: 'Нүүр хуудасны үгс', ic: UI.text, page: 'index' },
+  { k: 'Оффис', t: 'Манай оффис', ic: IC.photo, page: 'about' },
   { k: 'Байгууллага', t: 'Байгууллагын сургалт', ic: IC.team, page: 'corporate' },
   { k: 'Текст', t: 'Бичвэр, орчуулга', ic: UI.text, page: 'index' },
   { k: 'Зураг солих', t: 'Хуудасны зураг', ic: UI.swap, page: 'index' },
@@ -392,7 +393,7 @@ var SECS = [
 ];
 var WHO = { role: 'editor', name: '' };
 function sec(k) { return SECS.filter(function (s) { return s.k === k; })[0]; }
-function tabsOf(k) { return (k === 'Байгууллага' || k === 'Нүүр үгс') ? ['Текст'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код') ? [] : [k]; }
+function tabsOf(k) { return (k === 'Байгууллага' || k === 'Нүүр үгс') ? ['Текст'] : k === 'Оффис' ? ['Текст', 'Зураг солих'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код') ? [] : [k]; }
 
 /* ---------- api ---------- */
 function api(body) {
@@ -771,7 +772,7 @@ function render() {
   var page = s.page;
   if (view.sec === 'Текст' && view.page) page = view.page;
   setPage(page);
-  ({ 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Нүүр үгс': rHomeTexts, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
+  ({ 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Нүүр үгс': rHomeTexts, 'Оффис': rOffice, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
 }
 
 /* ---------- generic pieces ---------- */
@@ -1395,6 +1396,38 @@ function rCorp(body) {
   });
   body.appendChild(lst);
   body.appendChild(h('div', { class: 'hint', style: 'margin-top:14px', text: 'Нүдийг хоослоод хадгалбал анхны бичвэр буцаж гарна. Англи орчуулгыг "Бичвэр, орчуулга" хэсгээс засна.' }));
+}
+var OFFICE_TEXTS = [['Жижиг гарчиг', 'Our space'], ['Гарчиг', 'Манай оффис'], ['Тайлбар', 'Манай баг энд ажилладаг. Уулзалтын цаг аваад ирээрэй.']];
+var OFFICE_IMGS = [['Том зураг (зүүн)', 'images/6f9af20ee3b37a9f1a48c8b4858935fa.jpg', 4 / 3], ['Дунд зураг', 'images/1fa681817d0187e0fe0070f07b450550.jpg', 1], ['Баруун зураг', 'images/1fe76644a7376b46d3c7b84448266501.jpg', 1]];
+function rOffice(body) {
+  var t = 'Текст', ti = 'Зураг солих', pgn = 'Бидний тухай';
+  bar('Манай оффис');
+  body.appendChild(h('div', { class: 'hint', style: 'margin:0 0 14px', text: '"Бидний тухай" хуудасны "Манай оффис" хэсгийн бичвэр, гурван зураг. Засаад "Хадгалах" дарна.' }));
+  var f = h('div', { class: 'form' });
+  OFFICE_TEXTS.forEach(function (o) {
+    var x = o[1], r = rows(t).filter(function (q) { return q['Анхны текст'] === x && String(q['Хуудас']).split(/\s*,\s*/).indexOf(pgn) >= 0; })[0];
+    if (!r) { r = { 'Хуудас': pgn, 'Анхны текст': x, 'Шинэ текст': '', 'Англи (одоогийн)': '', 'Шинэ англи': '' }; rows(t).push(r); }
+    var long = x.length > 48, e = h(long ? 'textarea' : 'input', long ? {} : { type: 'text' });
+    e.value = String(r['Шинэ текст'] || '').trim() ? r['Шинэ текст'] : x;
+    e.addEventListener('input', function () { var v = e.value; r['Шинэ текст'] = (!v.trim() || v.trim() === x) ? '' : v; touch(t); if (e.tagName === 'TEXTAREA') grow(e); });
+    if (long) setTimeout(function () { grow(e); }, 0);
+    f.appendChild(fld(o[0], e));
+  });
+  body.appendChild(f);
+  body.appendChild(h('h3', { class: 'subh', style: 'margin:22px 0 8px;font-size:15px', text: 'Зургууд' }));
+  var g = h('div', { class: 'list' });
+  OFFICE_IMGS.forEach(function (o) {
+    var r = rows(ti).filter(function (q) { return String(q['Одоогийн зураг'] || '').trim() === o[1]; })[0];
+    if (!r) { r = { 'Хуудас': pgn + ': оффис', 'Одоогийн зураг': o[1], 'Харагдац': '=IMAGE("https://arcedu.net/' + o[1] + '")', 'Шинэ зураг': '' }; rows(ti).push(r); }
+    var has = !!String(r['Шинэ зураг'] || '').trim();
+    function put(file) { upload(file).then(function (u) { r['Шинэ зураг'] = u; touch(ti); render(); }).catch(function () { toast('Зураг байршуулж чадсангүй.', true); }); }
+    g.appendChild(h('div', { class: 'item', style: 'cursor:default' }, h('img', { class: 'th', src: src(r['Шинэ зураг'] || r['Одоогийн зураг']), alt: '' }),
+      h('div', { class: 'tx' }, h('div', { class: 'tt' }, o[0], has ? h('span', { class: 'pill open', text: 'солигдсон' }) : null), h('div', { class: 'st', text: has ? 'Шинэ зураг тавигдсан' : 'Анхны зураг' })),
+      h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn sm', onClick: function () { pickFile(function (file) { if (/gif|svg/.test(file.type)) return put(file); cropDialog(file, o[2], put); }); } }, 'Солих'),
+        has ? h('button', { type: 'button', class: 'btn sm ghost', onClick: function () { r['Шинэ зураг'] = ''; touch(ti); render(); } }, 'Анхных') : null)));
+  });
+  body.appendChild(g);
+  body.appendChild(h('div', { class: 'hint', style: 'margin-top:14px', text: 'Зураг солиход тааруулах цонх нээгдэнэ. Бичвэрийн нүдийг хоослоод хадгалбал анхны бичвэр буцна.' }));
 }
 function rHomeTexts(body) {
   var t = 'Текст', pgn = 'Нүүр';

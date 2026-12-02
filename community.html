@@ -56,7 +56,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var f=null
 var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');if(spec)return;
 var done={};function pf(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.origin!==location.origin)return;var u=a.href.split('#')[0];if(done[u]||u===location.href.split('#')[0])return;done[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
 document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});})();</script>
-<script src="./content.js?v=20261201g"></script>
+<script src="./content.js?v=20261202a"></script>
 <script src="./register.js" defer></script>
 <script src="./support.js"></script>
 </head>
@@ -1915,8 +1915,8 @@ return [
 posts() {
 var _c = this.cms('posts'); if (_c) return _c;
 return [
-  { id: 'p1', cat: 'Зарлал', pin: true, who: 'Э.Сүндарь', role: 'Админ', ava: 'images/2dedb9fabcc234f98cac00959b34669c.jpg', when: '11-р сарын 3', title: '11-р сарын 7-ны уулзалт: зочин багш Ш.Батболд', body: 'Энэ бямба гарагт 13:00-15:00 цагт коммьюнитигийн уулзалт болно. Зочин багшаар сэтгэл зүйч Ш.Батболд оролцоно. Асуух асуултаа энэ нийтлэлийн доор үлдээгээрэй.', likes: 0, comments: 0 },
-  { id: 'p2', cat: 'Хичээл', pin: false, who: 'Т.Энхнаран', role: 'Админ', ava: 'images/a98c8af944aeeae4ee117324ba92d4f6.jpg', when: '11-р сарын 1', title: 'Шинэ хичээл: «Санхүүжилт ба тэтгэлэг»', body: 'Хичээлүүд хэсэгт «Элсэлтийн бэлтгэл: эхлэх цэг» курсийн 3-р хичээл нэмэгдлээ.', likes: 0, comments: 0 },
+  { id: 'p1', cat: 'Зарлал', pin: true, who: 'Э.Сүндарь', role: 'Админ', ava: 'images/47bd4cb078d8109ea4dc227ee94cacab.jpg', when: '11-р сарын 3', title: '11-р сарын 7-ны уулзалт: зочин багш Ш.Батболд', body: 'Энэ бямба гарагт 13:00-15:00 цагт коммьюнитигийн уулзалт болно. Зочин багшаар сэтгэл зүйч Ш.Батболд оролцоно. Асуух асуултаа энэ нийтлэлийн доор үлдээгээрэй.', likes: 0, comments: 0 },
+  { id: 'p2', cat: 'Хичээл', pin: false, who: 'Т.Энхнаран', role: 'Админ', ava: 'images/467947feb86b0ab2d1dbaafd77536d5c.jpg', when: '11-р сарын 1', title: 'Шинэ хичээл: «Санхүүжилт ба тэтгэлэг»', body: 'Хичээлүүд хэсэгт «Элсэлтийн бэлтгэл: эхлэх цэг» курсийн 3-р хичээл нэмэгдлээ.', likes: 0, comments: 0 },
   { id: 'p3', cat: 'Асуулт', pin: false, who: '[Гишүүний нэр]', role: 'Гишүүн', ava: '', when: '[Огноо]', title: '[Гишүүний асуултын гарчиг]', body: '[Эцэг эхчүүд энд асуулт, туршлагаа хуваалцана. Жишээ нийтлэл.]', likes: 0, comments: 0 }
 ];
 }

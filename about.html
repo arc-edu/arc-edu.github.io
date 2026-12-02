@@ -56,7 +56,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var f=null
 var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');if(spec)return;
 var done={};function pf(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.origin!==location.origin)return;var u=a.href.split('#')[0];if(done[u]||u===location.href.split('#')[0])return;done[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
 document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});})();</script>
-<script src="./content.js?v=20261201g"></script>
+<script src="./content.js?v=20261202a"></script>
 <script src="./register.js" defer></script>
 <script src="./support.js"></script>
 </head>
@@ -1998,11 +1998,11 @@ this._tr = now;
 team() {
 var _c = this.cms('team'); if (_c) return _c;
 return [
-  { name: 'Э.Сүндарь', role: 'Боловсролын зөвлөх, үүсгэн байгуулагч', photo: 'images/2dedb9fabcc234f98cac00959b34669c.jpg',
+  { name: 'Э.Сүндарь', role: 'Боловсролын зөвлөх, үүсгэн байгуулагч', photo: 'images/47bd4cb078d8109ea4dc227ee94cacab.jpg',
     edu: ['Бакалавр: МУИС, Хэрэглээний математик', 'Магистр: Стэнфордын их сургууль, Боловсрол судлал'],
     work: ['ARC Education, Үүсгэн байгуулагч', 'Ахлах сургуулийн сурагчдын зөвлөх багш', 'Loopy Code Academy, Үүсгэн байгуулагч'],
     does: ['Их сургуулийн элсэлтийн стратеги', 'College Prep', 'Судалгааны төслийн удирдлага'] },
-  { name: 'Т.Энхнаран', role: 'Боловсролын зөвлөх', photo: 'images/a98c8af944aeeae4ee117324ba92d4f6.jpg',
+  { name: 'Т.Энхнаран', role: 'Боловсролын зөвлөх', photo: 'images/467947feb86b0ab2d1dbaafd77536d5c.jpg',
     edu: ['Бакалавр: Ritsumeikan APU, ОУ харилцаа (Япон)', 'Магистр: University of Birmingham, Боловсрол судлал (Англи, Chevening)'],
     work: ['Японы Ивакура хотын захиргаа, ОУ харилцааны зохицуулагч (2018-2021)', 'Шинэ Монгол, Карьер хөгжлийн зөвлөх, Англи хэлний багш (2023-2024)'],
     does: ['Англи хэл дээрх ур чадварын хичээлүүд', 'Японы их дээд сургуулийн элсэлт', 'Ганцаарчилсан зөвлөгөө'] },

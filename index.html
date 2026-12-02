@@ -56,7 +56,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var f=null
 var spec=window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules');if(spec)return;
 var done={};function pf(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.origin!==location.origin)return;var u=a.href.split('#')[0];if(done[u]||u===location.href.split('#')[0])return;done[u]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l);}
 document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});})();</script>
-<script src="./content.js?v=20261201g"></script>
+<script src="./content.js?v=20261202a"></script>
 <script src="./register.js" defer></script>
 <script src="./support.js"></script>
 </head>
@@ -2073,7 +2073,7 @@ var mq = [];
 });
 var paused = !!this.state.mqPaused;
 var _tm = this.cms('team');
-var crew = (_tm ? _tm.map(function (m) { return { name: m.name, photo: m.photo }; }) : [{ name: 'Э.Сүндарь', photo: 'images/2dedb9fabcc234f98cac00959b34669c.jpg' }, { name: 'Т.Энхнаран', photo: 'images/a98c8af944aeeae4ee117324ba92d4f6.jpg' }, { name: 'Э.Намуундарь', photo: 'images/4644a6490d8737afa9d30725dc967762.jpg' }, { name: 'М.Өүлэн', photo: 'images/5bb37860de05bbf82cfd1d072de72750.jpg' }, { name: 'М.Номин', photo: 'images/aa211ac7fb1ae048006b882af44c8756.jpg' }, { name: 'Ж.Анужин', photo: 'images/0cb81cb8db3b88a017aae09fe061b73c.jpg' }]).map(function (c) { return { name: c.name, photo: c.photo || 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#ECE6DA"/><circle cx="150" cy="120" r="52" fill="#D6CCBA"/><path d="M50 300c0-60 45-104 100-104s100 44 100 104z" fill="#D6CCBA"/></svg>') }; });
+var crew = (_tm ? _tm.map(function (m) { return { name: m.name, photo: m.photo }; }) : [{ name: 'Э.Сүндарь', photo: 'images/47bd4cb078d8109ea4dc227ee94cacab.jpg' }, { name: 'Т.Энхнаран', photo: 'images/467947feb86b0ab2d1dbaafd77536d5c.jpg' }, { name: 'Э.Намуундарь', photo: 'images/4644a6490d8737afa9d30725dc967762.jpg' }, { name: 'М.Өүлэн', photo: 'images/5bb37860de05bbf82cfd1d072de72750.jpg' }, { name: 'М.Номин', photo: 'images/aa211ac7fb1ae048006b882af44c8756.jpg' }, { name: 'Ж.Анужин', photo: 'images/0cb81cb8db3b88a017aae09fe061b73c.jpg' }]).map(function (c) { return { name: c.name, photo: c.photo || 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#ECE6DA"/><circle cx="150" cy="120" r="52" fill="#D6CCBA"/><path d="M50 300c0-60 45-104 100-104s100 44 100 104z" fill="#D6CCBA"/></svg>') }; });
 return { crew: crew, up: up, hasUp: up.length > 0, noUp: up.length === 0,
   hasNext: !!nx, noNext: !nx, nextTitle: nx ? nx.short : '', nextDate: nx ? (+nx.start.slice(5, 7)) + '-р сарын ' + (+nx.start.slice(8, 10)) : '', nextHref: nx ? 'events.html#ev-' + encodeURIComponent(nx.id) : 'events.html',
   mq: mq, mqClass: 'mq-track' + (paused ? ' is-paused' : ''), mqRunning: !paused, mqStopped: paused, mqPressed: paused ? 'true' : 'false',

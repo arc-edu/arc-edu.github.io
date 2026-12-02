@@ -247,6 +247,17 @@ textarea{resize:vertical;min-height:84px;line-height:1.55}
 .evpick{display:grid;gap:6px;max-height:240px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px}.evpick-i{display:flex;gap:8px;align-items:center;font-size:14px}
 .rg-tog{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;cursor:pointer;background:none;border:0;border-top:1px solid var(--line);padding-top:14px;margin-top:6px;text-align:left}.rg-tog i{font-style:normal;font-weight:700;color:var(--brand);font-size:13px}.rg-past[hidden]{display:none!important}
 .pill.pay-q{background:#E8E3FA;color:#4A3A9C;border-color:#CFC5F2}.pill.pay-b{background:#EEF1F4;color:#3B4654;border-color:#D5DCE3}
+
+.cropov{position:fixed;inset:0;z-index:300;background:rgba(20,16,40,.62);display:grid;place-items:center;padding:16px}
+.cropbx{background:var(--surface,#fff);border-radius:16px;padding:18px;width:min(420px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.cropbx h3{margin:0;font-size:17px}
+.cropst{position:relative;overflow:hidden;border-radius:12px;background:#ddd;margin:0 auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.cropst:active{cursor:grabbing}
+.cropst img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.cropst:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fff6,#fff6) 33.33% 0/1px 100% no-repeat,linear-gradient(#fff6,#fff6) 66.66% 0/1px 100% no-repeat,linear-gradient(#fff6,#fff6) 0 33.33%/100% 1px no-repeat,linear-gradient(#fff6,#fff6) 0 66.66%/100% 1px no-repeat}
+.cropz{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.cropz input{flex:1;min-height:32px}
+.cropbt{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -452,6 +463,54 @@ function upload(file) {
     if (!API) return c.url;
     return api({ action: 'upload', name: (file.name || 'image').replace(/\.[^.]+$/, '') + (c.mime === 'image/png' ? '.png' : '.jpg'), mime: c.mime, data: c.data }).then(function (j) { if (!j || !j.ok) throw new Error(j && j.error); return j.url; });
   });
+}
+/* Crop dialog: drag to position, slider or pinch to zoom, fixed frame ratio (w/h). */
+function cropDialog(file, ratio, cb) {
+  var rd = new FileReader();
+  rd.onerror = function () { cb(file); };
+  rd.onload = function () {
+    var im = new Image();
+    im.onerror = function () { cb(file); };
+    im.onload = function () {
+      var iw = im.naturalWidth, ih = im.naturalHeight;
+      var W = Math.min(340, window.innerWidth - 68), H = Math.round(W / ratio);
+      if (H > window.innerHeight - 250) { H = Math.max(180, window.innerHeight - 250); W = Math.round(H * ratio); }
+      var min = Math.max(W / iw, H / ih), s = min, x = (W - iw * s) / 2, y = Math.min(0, (H - ih * s) / 4);
+      var pic = h('img', { alt: '', src: rd.result, draggable: 'false' });
+      var st = h('div', { class: 'cropst', style: 'width:' + W + 'px;height:' + H + 'px' }, pic);
+      var zr = h('input', { type: 'range', min: '0', max: '100', value: '0', 'aria-label': 'Томруулах' });
+      function put() { x = Math.min(0, Math.max(W - iw * s, x)); y = Math.min(0, Math.max(H - ih * s, y)); pic.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; }
+      function zoom(ns, cx, cy) { ns = Math.min(min * 4, Math.max(min, ns)); x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; zr.value = String(Math.round((s / min - 1) / 3 * 100)); put(); }
+      zr.addEventListener('input', function () { zoom(min * (1 + 3 * zr.value / 100), W / 2, H / 2); });
+      var P = {}, pd = 0;
+      function dist() { var k = Object.keys(P); return Math.hypot(P[k[0]].x - P[k[1]].x, P[k[0]].y - P[k[1]].y); }
+      st.addEventListener('pointerdown', function (e) { st.setPointerCapture(e.pointerId); P[e.pointerId] = { x: e.clientX, y: e.clientY }; if (Object.keys(P).length === 2) pd = dist(); });
+      st.addEventListener('pointermove', function (e) { var p = P[e.pointerId]; if (!p) return; var n = Object.keys(P).length;
+        if (n === 1) { x += e.clientX - p.x; y += e.clientY - p.y; put(); }
+        p.x = e.clientX; p.y = e.clientY;
+        if (n === 2) { var d = dist(), b = st.getBoundingClientRect(), k = Object.keys(P); if (pd) zoom(s * d / pd, (P[k[0]].x + P[k[1]].x) / 2 - b.left, (P[k[0]].y + P[k[1]].y) / 2 - b.top); pd = d; } });
+      ['pointerup', 'pointercancel'].forEach(function (ev) { st.addEventListener(ev, function (e) { delete P[e.pointerId]; pd = 0; }); });
+      st.addEventListener('wheel', function (e) { e.preventDefault(); var b = st.getBoundingClientRect(); zoom(s * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+      var ov;
+      function close() { ov.remove(); document.removeEventListener('keydown', esc); }
+      function esc(e) { if (e.key === 'Escape') close(); }
+      function done() {
+        var sw = W / s, sh = H / s, ow = Math.round(Math.min(1200, sw)), oh = Math.round(ow / ratio);
+        var cv = document.createElement('canvas'); cv.width = ow; cv.height = oh;
+        var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, ow, oh); cx.imageSmoothingQuality = 'high';
+        cx.drawImage(im, -x / s, -y / s, sw, sh, 0, 0, ow, oh);
+        cv.toBlob(function (b) { close(); if (!b) return cb(file); var f; try { f = new File([b], (file.name || 'image').replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }); } catch (x) { f = b; f.name = 'image.jpg'; } cb(f); }, 'image/jpeg', .9);
+      }
+      ov = h('div', { class: 'cropov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Зураг тааруулах' }, h('div', { class: 'cropbx' },
+        h('h3', { text: 'Зургаа тааруулна уу' }),
+        h('div', { class: 'hint', text: 'Зургийг чирж байрлалыг нь, гулсуураар хэмжээг нь тааруулна. Хүрээн доторх хэсэг сайт дээр гарна.' }),
+        st, h('div', { class: 'cropz' }, h('span', { text: 'Жижиг' }), zr, h('span', { text: 'Том' })),
+        h('div', { class: 'cropbt' }, h('button', { type: 'button', class: 'btn ghost', onClick: close }, 'Болих'), h('button', { type: 'button', class: 'btn primary', onClick: done }, 'Ингээд оруулах'))));
+      document.body.appendChild(ov); document.addEventListener('keydown', esc); put();
+    };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(file);
 }
 function pickFile(cb) { var f = $('file'); f.value = ''; f.onchange = function () { if (f.files[0]) cb(f.files[0]); }; f.click(); }
 
@@ -833,7 +892,8 @@ function imgPick(t, r, k, opt) {
   var info = h('div', { class: 'hint' });
   function show() { var s = src(r[k]); if (s) { im.src = s; im.classList.remove('hide'); } else { im.removeAttribute('src'); im.classList.add('hide'); } info.textContent = r[k] ? '' : 'Зураг сонгоогүй'; }
   var drop = h('div', { class: 'drop' }, h('div', { text: 'Зургаа энд чирж оруулна уу' }), h('button', { type: 'button', class: 'btn sm', onClick: function () { pickFile(go2); } }, svg(UI.img), 'Компьютерээс сонгох'), info);
-  function go2(file) {
+  function go2(file, cropped) {
+    if (opt.crop && !cropped && !/gif|svg/.test(file.type)) return cropDialog(file, opt.crop, function (f2) { go2(f2, true); });
     var sp = h('span', { class: 'busy' }, h('span', { class: 'spin' }), 'Зураг байршуулж байна...'); drop.appendChild(sp);
     upload(file).then(function (u) { r[k] = u; touch(t); show(); if (opt.onChange) opt.onChange(); }).catch(function (e) { toast('Зураг байршуулж чадсангүй. ' + (e && e.message ? e.message : ''), true); }).then(function () { sp.remove(); });
   }
@@ -1084,7 +1144,7 @@ function rTeam(body) {
     bar(r['Нэр'] || 'Багийн гишүүн', function () { go(t, null); });
     return add(body, h('div', { class: 'form' }, showSw(t, r),
       h('div', { class: 'row2' }, fld('Нэр', txt(t, r, 'Нэр')), fld('Албан тушаал', txt(t, r, 'Албан тушаал'))),
-      fld('Зураг', imgPick(t, r, 'Зураг')),
+      fld('Зураг', imgPick(t, r, 'Зураг', { crop: 4 / 5 }), 'Зураг сонгоход тааруулах цонх нээгдэнэ. Нүүр, мөрийг хүрээнд багтааж байрлуулна.'),
       fld('Боловсрол', listEd(t, r, 'Боловсрол', 'Бакалавр: ...')),
       fld('Ажлын туршлага', listEd(t, r, 'Ажлын туршлага')),
       fld('Хариуцдаг ажил', listEd(t, r, 'Хариуцдаг ажил')),

@@ -371,6 +371,7 @@ var SECS = [
   { k: 'Хөтөлбөр', t: 'Хөтөлбөрүүд', ic: IC.cap, page: 'programs' },
   { k: 'BP', t: 'Best Parents', ic: IC.family, page: 'community' },
   { k: 'Ангилал', t: 'Ангилал', ic: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', page: 'news' },
+  { k: 'Нүүр үгс', t: 'Нүүр хуудасны үгс', ic: UI.text, page: 'index' },
   { k: 'Байгууллага', t: 'Байгууллагын сургалт', ic: IC.team, page: 'corporate' },
   { k: 'Текст', t: 'Бичвэр, орчуулга', ic: UI.text, page: 'index' },
   { k: 'Зураг солих', t: 'Хуудасны зураг', ic: UI.swap, page: 'index' },
@@ -380,7 +381,7 @@ var SECS = [
 ];
 var WHO = { role: 'editor', name: '' };
 function sec(k) { return SECS.filter(function (s) { return s.k === k; })[0]; }
-function tabsOf(k) { return k === 'Байгууллага' ? ['Текст'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код') ? [] : [k]; }
+function tabsOf(k) { return (k === 'Байгууллага' || k === 'Нүүр үгс') ? ['Текст'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код') ? [] : [k]; }
 
 /* ---------- api ---------- */
 function api(body) {
@@ -711,7 +712,7 @@ function render() {
   var page = s.page;
   if (view.sec === 'Текст' && view.page) page = view.page;
   setPage(page);
-  ({ 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
+  ({ 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Нүүр үгс': rHomeTexts, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
 }
 
 /* ---------- generic pieces ---------- */
@@ -1334,6 +1335,30 @@ function rCorp(body) {
   });
   body.appendChild(lst);
   body.appendChild(h('div', { class: 'hint', style: 'margin-top:14px', text: 'Нүдийг хоослоод хадгалбал анхны бичвэр буцаж гарна. Англи орчуулгыг "Бичвэр, орчуулга" хэсгээс засна.' }));
+}
+function rHomeTexts(body) {
+  var t = 'Текст', pgn = 'Нүүр';
+  bar('Нүүр хуудасны үгс');
+  body.appendChild(h('div', { class: 'hint', style: 'margin:0 0 14px', text: 'Нүүр хуудсанд одоо байгаа үг, өгүүлбэрүүд дээрээс доош дарааллаараа. Нүдэн дэх бичвэрийг шууд засаад "Хадгалах" дарна. Сайт дээр 1-2 минутын дотор шинэчлэгдэнэ.' }));
+  var lst = h('div', { class: 'list' }), n = 0;
+  rows(t).forEach(function (r) {
+    var pgs = String(r['Хуудас'] || '').split(/\s*,\s*/), x = String(r['Анхны текст'] || '');
+    if (pgs.indexOf(pgn) < 0 || !x.trim()) return;
+    n++;
+    var long = x.length > 48;
+    var e = h(long ? 'textarea' : 'input', long ? {} : { type: 'text' });
+    e.value = String(r['Шинэ текст'] || '').trim() ? r['Шинэ текст'] : x;
+    var others = pgs.filter(function (p) { return p !== pgn; });
+    var note = h('div', { class: 'hint' });
+    function mark() { var chg = !!String(r['Шинэ текст'] || '').trim(); var a = []; if (chg) a.push('Анхны бичвэр: ' + x); if (others.length) a.push('Энэ үг мөн "' + others.join('", "') + '" хуудсанд гарна, тэнд бас солигдоно.'); note.textContent = a.join(' · '); note.style.display = a.length ? '' : 'none'; }
+    e.addEventListener('input', function () { var v = e.value; r['Шинэ текст'] = (!v.trim() || v.trim() === x) ? '' : v; touch(t); mark(); if (e.tagName === 'TEXTAREA') grow(e); });
+    if (long) setTimeout(function () { grow(e); }, 0);
+    mark();
+    lst.appendChild(h('div', { class: 'f' }, e, note));
+  });
+  if (!n) lst.appendChild(h('div', { class: 'empty', text: 'Бичвэр олдсонгүй.' }));
+  body.appendChild(lst);
+  body.appendChild(h('div', { class: 'hint', style: 'margin-top:14px', text: 'Нүдийг хоослоод хадгалбал анхны бичвэр буцаж гарна. Эвент, хөтөлбөрийн карт, гүйдэг зураг, цэсийг тус тусын хэсгээс нь засна. Англи орчуулгыг "Бичвэр, орчуулга" хэсгээс засна.' }));
 }
 function rText(body) {
   var t = 'Текст';

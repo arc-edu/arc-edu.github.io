@@ -258,6 +258,41 @@ textarea{resize:vertical;min-height:84px;line-height:1.55}
 .cropz{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 .cropz input{flex:1;min-height:32px}
 .cropbt{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* tidier sidebar + overview */
+.secs{gap:1px}
+.secs button{font-size:14.5px;padding:7px 10px;color:var(--ink)}
+.secs button svg{opacity:.7}
+.secs button[aria-current="true"]{background:var(--brand-soft);color:var(--brand);font-weight:650}
+:root[data-theme="dark"] .secs button[aria-current="true"]{color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .secs button[aria-current="true"]{color:var(--brand)}}
+.secs button[aria-current="true"] svg{opacity:1}
+.secs .grp{padding:16px 10px 5px;font-size:10.5px}
+.secs button.grp.fold{justify-content:flex-start;gap:6px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;border-radius:8px;margin-top:8px;padding:8px 10px 6px}
+.secs button.grp.fold svg{margin-left:auto;width:14px;height:14px;transition:transform .15s}
+.secs button.grp.fold .dot{margin-left:4px}
+.secs button.grp.fold[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ov-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ov-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left}
+.ov-tile:hover{border-color:var(--brand)}
+.ov-tile b{font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.ov-tile span{font-size:12.5px;color:var(--muted)}
+.ov-h{display:flex;align-items:center;justify-content:space-between;margin:24px 0 8px;font-weight:700;font-size:14px}
+.ov-list{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.ov-row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:14.5px}
+.ov-row:first-child{border-top:0}
+.ov-row:hover{background:var(--brand-soft)}
+.ov-d{flex:none;width:44px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;font-size:13px}
+.ov-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+.ov-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ov-warn{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13.5px;font-weight:600}
+@media (max-width:900px){.ov-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.side .secs button.grp.fold{display:none}}
+
+#pvE{margin-left:auto;margin-right:8px}
+#pvE[aria-pressed="true"]{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+.pv-bar .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inl textarea{min-height:90px;width:100%}
+.inl .orig{font-size:12.5px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -287,7 +322,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.55}
   </section>
   <section class="pv" aria-label="Урьдчилан харах">
     <div class="pv-bar">
-      <span class="t" id="pvT">Урьдчилан харах: хадгалаагүй өөрчлөлтүүд энд шууд харагдана</span>
+      <span class="t" id="pvT">Сайт дээрх бичвэр дээр дарж шууд засна</span>
+      <button type="button" class="btn sm" id="pvE" aria-pressed="true" title="Асаалттай үед бичвэр дээр дарахад засах цонх нээгдэнэ. Унтраавал сайт шиг дарж үзнэ.">Дарж засах</button>
       <div class="seg" role="group" aria-label="Дэлгэцийн хэмжээ">
         <button type="button" id="pvD" aria-pressed="true" title="Компьютер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></button>
         <button type="button" id="pvM" aria-pressed="false" title="Гар утас"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></button>
@@ -346,7 +382,7 @@ function uid(p) { return p + '-' + Date.now().toString(36).slice(-5); }
 function lines(s) { return String(s || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
 
 /* ---------- data ---------- */
-var D = {}, dirty = {}, view = { sec: 'Нийтлэл', i: null, q: '', page: '' };
+var D = {}, dirty = {}, view = { sec: 'Тойм', i: null, q: '', page: '' };
 var need = {
   'Цэс': ['Дараалал', 'Байрлал', 'Дэд гарчиг', 'Нэр', 'Тайлбар', 'Холбоос', 'Дүрс', 'Харуулах', 'ID'],
   'Эвент': ['ID', 'Нэр', 'Богино нэр', 'Эхлэх', 'Дуусах', 'Гарагууд', 'Цаг', 'Хэнд', 'Хэнд (дэлгэрэнгүй)', 'Зураг', 'Зургийн төрөл', 'Үнэ', 'Онцлох зүйлс', 'Тэмдэглэл', 'Бүртгэл', 'Бүртгэлийн линк', 'Утас', 'Банк', 'Данс', 'Хүлээн авагч', 'Харуулах', 'Дүүрсэн зураг', 'Бүртгэлийн арга', 'Суудлын тоо', 'Нэмэлт асуулт', 'Шинэ үнэ', 'Шинэ үнэ огноо'],
@@ -369,31 +405,32 @@ function rows(t) { return T(t).rows; }
 function touch(t) { dirty[t] = true; status(); preview(); renderSecs(); }
 
 var SECS = [
-  { g: 'Агуулга' },
-  { k: 'Нийтлэл', t: 'Нийтлэл', ic: UI.book, page: 'news' },
-  { k: 'Эвент', t: 'Эвент', ic: IC.cal, page: 'events' },
-  { k: 'Амжилт', t: 'Амжилт', ic: IC.trophy, page: 'wins' },
-  { k: 'Баг', t: 'Баг', ic: IC.team, page: 'about' },
-  { k: 'Зургийн цомог', t: 'Зургийн цомог', ic: IC.photo, page: 'gallery' },
+  { k: 'Тойм', t: 'Тойм', ic: 'M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z', page: 'index' },
+  { g: 'Өдөр тутам' },
   { k: 'Бүртгэлүүд', t: 'Бүртгэлүүд', ic: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', page: 'events' },
-  { g: 'Хуудас' },
-  { k: 'Цэс', t: 'Цэс', ic: UI.menu, page: 'index' },
-  { k: 'Нүүр тууз', t: 'Нүүрний тууз', ic: UI.strip, page: 'index' },
+  { k: 'Эвент', t: 'Эвент', ic: IC.cal, page: 'events' },
   { k: 'Хөтөлбөр', t: 'Хөтөлбөрүүд', ic: IC.cap, page: 'programs' },
-  { k: 'BP', t: 'Best Parents', ic: IC.family, page: 'community' },
-  { k: 'Ангилал', t: 'Ангилал', ic: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', page: 'news' },
-  { k: 'Нүүр үгс', t: 'Нүүр хуудасны үгс', ic: UI.text, page: 'index' },
-  { k: 'Оффис', t: 'Манай оффис', ic: IC.photo, page: 'about' },
+  { k: 'Нийтлэл', t: 'Нийтлэл', ic: UI.book, page: 'news' },
+  { k: 'Амжилт', t: 'Амжилт', ic: IC.trophy, page: 'wins' },
+  { k: 'Зургийн цомог', t: 'Зургийн цомог', ic: IC.photo, page: 'gallery' },
+  { g: 'Хуудсууд' },
+  { k: 'Нүүр үгс', t: 'Нүүр: үгс', ic: UI.text, page: 'index' },
+  { k: 'Нүүр тууз', t: 'Нүүр: гүйдэг зураг', ic: UI.strip, page: 'index' },
+  { k: 'Баг', t: 'Бидний тухай: баг', ic: IC.team, page: 'about' },
+  { k: 'Оффис', t: 'Бидний тухай: оффис', ic: IC.photo, page: 'about' },
   { k: 'Байгууллага', t: 'Байгууллагын сургалт', ic: IC.team, page: 'corporate' },
-  { k: 'Текст', t: 'Бичвэр, орчуулга', ic: UI.text, page: 'index' },
-  { k: 'Зураг солих', t: 'Хуудасны зураг', ic: UI.swap, page: 'index' },
-  { k: 'Тохиргоо', t: 'Холбоо барих, данс', ic: UI.gear, page: 'apply' },
-  { g: 'Удирдлага', admin: true },
-  { k: 'Код', t: 'Багийн эрх', ic: 'M15 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM21 2l-9.6 9.6M15.5 7.5L19 4l2 2-3.5 3.5M2 22l6-1 9-9-5-5-9 9z', page: 'index', admin: true }
+  { k: 'BP', t: 'Best Parents', ic: IC.family, page: 'community' },
+  { g: 'Тохиргоо', fold: 'set' },
+  { k: 'Цэс', t: 'Цэс', ic: UI.menu, page: 'index', fold: 'set' },
+  { k: 'Ангилал', t: 'Ангилал', ic: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', page: 'news', fold: 'set' },
+  { k: 'Текст', t: 'Бичвэр, орчуулга', ic: UI.text, page: 'index', fold: 'set' },
+  { k: 'Зураг солих', t: 'Хуудасны зураг', ic: UI.swap, page: 'index', fold: 'set' },
+  { k: 'Тохиргоо', t: 'Холбоо барих, данс', ic: UI.gear, page: 'apply', fold: 'set' },
+  { k: 'Код', t: 'Багийн эрх', ic: 'M15 7a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM21 2l-9.6 9.6M15.5 7.5L19 4l2 2-3.5 3.5M2 22l6-1 9-9-5-5-9 9z', page: 'index', admin: true, fold: 'set' }
 ];
 var WHO = { role: 'editor', name: '' };
 function sec(k) { return SECS.filter(function (s) { return s.k === k; })[0]; }
-function tabsOf(k) { return (k === 'Байгууллага' || k === 'Нүүр үгс') ? ['Текст'] : k === 'Оффис' ? ['Текст', 'Зураг солих'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код') ? [] : [k]; }
+function tabsOf(k) { return (k === 'Байгууллага' || k === 'Нүүр үгс') ? ['Текст'] : k === 'Оффис' ? ['Текст', 'Зураг солих'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код' || k === 'Тойм') ? [] : [k]; }
 
 /* ---------- api ---------- */
 function api(body) {
@@ -537,6 +574,70 @@ function preview() {
   }, 220);
 }
 
+/* ---------- click a text in the preview to edit it ---------- */
+var PV_EDIT = true;
+var DATA_TABS = { 'Эвент': ['Эвент', 1], 'Нийтлэл': ['Нийтлэл', 1], 'Амжилт': ['Амжилт', 1], 'Баг': ['Баг', 1], 'Цэс': ['Цэс', 1], 'Нүүр тууз': ['Нүүр тууз', 1], 'Хөтөлбөр': ['Хөтөлбөр', 0], 'Зургийн цомог': ['Зургийн цомог', 0], 'BP курс': ['BP', 0], 'BP хичээл': ['BP', 0], 'BP нийтлэл': ['BP', 0] };
+function findData(key) {
+  var hit = null;
+  Object.keys(DATA_TABS).some(function (t) {
+    return (rows(t) || []).some(function (r, i) {
+      for (var k in r) if (k !== 'ID' && typeof r[k] === 'string' && r[k].trim() === key) { hit = { tab: t, i: i }; return true; }
+      return false;
+    });
+  });
+  return hit;
+}
+function inlineEdit(key) {
+  var t = 'Текст', R = rows(t) || [];
+  var r = R.filter(function (q) { return String(q['Анхны текст'] || '').trim() === key; })[0];
+  if (!r) {
+    var d = findData(key);
+    if (d) { var m = DATA_TABS[d.tab]; go(m[0], m[1] ? d.i : null); toast('Энэ бичвэр "' + sec(m[0]).t + '" хэсгээс засагдана. Зүүн талд нээлээ.'); if (window.innerWidth <= 900 && $('mtE')) $('mtE').click(); return; }
+  }
+  var isNew = !r;
+  if (isNew) { var pn = Object.keys(PAGEOF).filter(function (n) { return PAGEOF[n] === pvPage; })[0] || 'Бүх хуудас'; r = { 'Хуудас': pn, 'Анхны текст': key, 'Шинэ текст': '', 'Англи (одоогийн)': '', 'Шинэ англи': '' }; }
+  var had = !!String(r['Шинэ текст'] || '').trim();
+  var ta = h('textarea'); ta.value = had ? r['Шинэ текст'] : key;
+  var ov;
+  function close() { ov.remove(); document.removeEventListener('keydown', esc); }
+  function esc(e) { if (e.key === 'Escape') close(); if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ok(); }
+  function set(v) { v = String(v || ''); var nv = (!v.trim() || v.trim() === key) ? '' : v; if (isNew && !nv) return close(); if (isNew) { R.push(r); isNew = false; } r['Шинэ текст'] = nv; touch(t); close(); if (['Текст', 'Нүүр үгс', 'Байгууллага', 'Оффис'].indexOf(view.sec) >= 0) render(); }
+  function ok() { set(ta.value); }
+  ov = h('div', { class: 'cropov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Бичвэр засах' }, h('div', { class: 'cropbx inl' },
+    h('h3', { text: 'Бичвэр засах' }), ta,
+    had ? h('div', { class: 'orig', text: 'Анхны бичвэр: ' + key }) : null,
+    h('div', { class: 'hint', text: 'Сайт дээр энэ бичвэр гарч буй бүх газарт солигдоно. "Хадгалах" дарсны дараа жинхэнэ сайтад гарна.' }),
+    h('div', { class: 'cropbt' }, had ? h('button', { type: 'button', class: 'btn ghost', style: 'margin-right:auto', onClick: function () { set(''); } }, 'Анхных руу буцаах') : null, h('button', { type: 'button', class: 'btn ghost', onClick: close }, 'Болих'), h('button', { type: 'button', class: 'btn primary', onClick: ok }, 'Болсон'))));
+  ov.addEventListener('mousedown', function (e) { if (e.target === ov) close(); });
+  document.body.appendChild(ov); document.addEventListener('keydown', esc);
+  setTimeout(function () { grow(ta); ta.focus(); ta.select(); }, 0);
+}
+function hookPreview() {
+  var f = $('pvF'), eb = $('pvE');
+  if (eb) eb.addEventListener('click', function () { PV_EDIT = !PV_EDIT; eb.setAttribute('aria-pressed', PV_EDIT ? 'true' : 'false'); $('pvT').textContent = PV_EDIT ? 'Сайт дээрх бичвэр дээр дарж шууд засна' : 'Урьдчилан харах: сайт шиг дарж үзнэ'; try { f.contentDocument.documentElement.classList.toggle('arc-ed', PV_EDIT); } catch (e) {} });
+  f.addEventListener('load', function () {
+    var doc; try { doc = f.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.documentElement) return;
+    var st = doc.createElement('style');
+    st.textContent = 'html.arc-ed .arc-hov{outline:2px dashed #7B61FF !important;outline-offset:3px;border-radius:4px;cursor:text !important}';
+    doc.head.appendChild(st); doc.documentElement.classList.toggle('arc-ed', PV_EDIT);
+    function nodeAt(e) {
+      var n = null;
+      if (doc.caretRangeFromPoint) { var rg = doc.caretRangeFromPoint(e.clientX, e.clientY); n = rg && rg.startContainer; }
+      else if (doc.caretPositionFromPoint) { var cp = doc.caretPositionFromPoint(e.clientX, e.clientY); n = cp && cp.offsetNode; }
+      if (!n || n.nodeType !== 3 || !n.parentNode || !(e.target === n.parentNode || e.target.contains(n))) return null;
+      if (n.parentNode.closest && n.parentNode.closest('script,style,input,textarea,select,[contenteditable]')) return null;
+      var rc = doc.createRange(); rc.selectNodeContents(n); var b = rc.getBoundingClientRect();
+      if (e.clientX < b.left - 4 || e.clientX > b.right + 4 || e.clientY < b.top - 4 || e.clientY > b.bottom + 4) return null;
+      var k = String(n._orig !== undefined ? n._orig : n.nodeValue).trim();
+      return k.length >= 2 ? { n: n, key: k } : null;
+    }
+    var hov = null;
+    doc.addEventListener('mousemove', function (e) { if (!PV_EDIT) return; var x = nodeAt(e), el = x ? x.n.parentNode : null; if (el === hov) return; if (hov) hov.classList.remove('arc-hov'); hov = el; if (hov) hov.classList.add('arc-hov'); }, true);
+    doc.addEventListener('mouseleave', function () { if (hov) hov.classList.remove('arc-hov'); hov = null; }, true);
+    doc.addEventListener('click', function (e) { if (!PV_EDIT) return; var x = nodeAt(e); if (!x) return; e.preventDefault(); e.stopPropagation(); inlineEdit(x.key); }, true);
+  });
+}
 /* ---------- categories ---------- */
 var CATSEC = [
   { sec: 'Нийтлэл', t: 'Нийтлэлийн ангилал', tab: 'Нийтлэл', col: 'Ангилал', page: 'news', what: 'нийтлэл', def: [['news', 'Мэдээ'], ['research', 'Судалгаа'], ['advice', 'Зөвлөгөө']] },
@@ -748,11 +849,20 @@ function status() {
   if (s) { s.textContent = n ? 'Хадгалаагүй өөрчлөлттэй' : 'Бүгд хадгалагдсан'; s.className = 'status' + (n ? ' dirty' : ''); }
   if (b) { b.disabled = !n; b.textContent = 'Хадгалах'; }
 }
+var FOLD = {}; try { FOLD = JSON.parse(localStorage.getItem('arc-staff-fold') || '{}'); } catch (e) {}
 function renderSecs() {
   var n = $('secs'); n.innerHTML = '';
+  var cur = sec(view.sec) || {};
   SECS.forEach(function (s) {
     if (s.admin && WHO.role !== 'admin') return;
-    if (s.g) { n.appendChild(h('div', { class: 'grp', text: s.g })); return; }
+    var open = !s.fold || FOLD[s.fold] || cur.fold === s.fold || window.innerWidth <= 900;
+    if (s.g) {
+      if (!s.fold) { n.appendChild(h('div', { class: 'grp', text: s.g })); return; }
+      var dg = SECS.some(function (x) { return x.k && x.fold === s.fold && tabsOf(x.k).some(function (t) { return dirty[t]; }); });
+      n.appendChild(h('button', { type: 'button', class: 'grp fold', 'aria-expanded': open ? 'true' : 'false', onClick: function () { FOLD[s.fold] = !open; try { localStorage.setItem('arc-staff-fold', JSON.stringify(FOLD)); } catch (e) {} renderSecs(); } }, s.g, !open && dg ? h('span', { class: 'dot', title: 'Хадгалаагүй' }) : null, svg('M6 9l6 6 6-6')));
+      return;
+    }
+    if (!open) return;
     var dt = tabsOf(s.k).some(function (t) { return dirty[t]; });
     n.appendChild(h('button', { type: 'button', 'aria-current': view.sec === s.k ? 'true' : 'false', onClick: function () { go(s.k, null); } }, svg(s.ic), s.t, dt ? h('span', { class: 'dot', title: 'Хадгалаагүй' }) : null));
   });
@@ -772,9 +882,32 @@ function render() {
   var page = s.page;
   if (view.sec === 'Текст' && view.page) page = view.page;
   setPage(page);
-  ({ 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Нүүр үгс': rHomeTexts, 'Оффис': rOffice, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
+  ({ 'Тойм': rOverview, 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Нүүр үгс': rHomeTexts, 'Оффис': rOffice, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
 }
 
+/* ---------- Тойм ---------- */
+function rOverview(body) {
+  bar('Тойм');
+  var T0 = today(), ev = rows('Эвент') || [];
+  var up = ev.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) { return x.r['Харуулах'] !== 'Үгүй' && (C.date(x.r['Дуусах']) || C.date(x.r['Эхлэх'])) >= T0; }).sort(function (a, b) { return (a.r['Эхлэх'] || '') < (b.r['Эхлэх'] || '') ? -1 : 1; });
+  var open = up.filter(function (x) { return x.r['Бүртгэл'] === 'Нээлттэй'; }).length;
+  var shown = function (t) { return (rows(t) || []).filter(function (r) { return r['Харуулах'] !== 'Үгүй'; }).length; };
+  var nd = Object.keys(dirty).filter(function (k) { return dirty[k]; }).length;
+  function tile(n, l, k) { return h('button', { type: 'button', class: 'ov-tile', onClick: function () { go(k, null); } }, h('b', { text: String(n) }), h('span', { text: l })); }
+  body.appendChild(h('div', { class: 'ov-tiles' }, tile(up.length, 'удахгүй болох эвент', 'Эвент'), tile(open, 'бүртгэл нээлттэй', 'Бүртгэлүүд'), tile(shown('Нийтлэл'), 'нийтлэл', 'Нийтлэл'), tile(shown('Амжилт'), 'амжилт', 'Амжилт')));
+  if (nd) body.appendChild(h('div', { class: 'ov-warn', text: 'Хадгалаагүй өөрчлөлт байна. Баруун дээд талын "Хадгалах" товчийг дарна уу.' }));
+  body.appendChild(h('div', { class: 'ov-h' }, h('span', { text: 'Удахгүй болох эвент' }), h('button', { type: 'button', class: 'btn sm ghost', onClick: function () { go('Эвент', null); } }, 'Бүгд →')));
+  var l = h('div', { class: 'ov-list' });
+  up.slice(0, 5).forEach(function (x) {
+    var r = x.r, g = r['Бүртгэл'], d = String(r['Эхлэх'] || '').slice(5).replace('-', '/');
+    l.appendChild(h('button', { type: 'button', class: 'ov-row', onClick: function () { go('Эвент', x.i); } }, h('span', { class: 'ov-d', text: d }), h('span', { class: 'ov-n', text: r['Нэр'] || '' }), g === 'Дүүрсэн' ? h('span', { class: 'pill full', text: 'дүүрсэн' }) : g === 'Нээлттэй' ? h('span', { class: 'pill open', text: 'нээлттэй' }) : null));
+  });
+  if (!up.length) l.appendChild(h('div', { class: 'empty', text: 'Удахгүй болох эвент алга.' }));
+  body.appendChild(l);
+  body.appendChild(h('div', { class: 'ov-h' }, h('span', { text: 'Түргэн үйлдэл' })));
+  function act(ic, t, fn) { return h('button', { type: 'button', class: 'btn', onClick: fn }, svg(ic), t); }
+  body.appendChild(h('div', { class: 'ov-acts' }, act(sec('Бүртгэлүүд').ic, 'Бүртгэл харах', function () { go('Бүртгэлүүд', null); }), act(UI.plus, 'Эвент нэмэх', function () { go('Эвент', null); }), act(UI.plus, 'Нийтлэл нэмэх', function () { go('Нийтлэл', null); }), act(sec('Нүүр үгс').ic, 'Нүүрний үг засах', function () { go('Нүүр үгс', null); })));
+}
 /* ---------- generic pieces ---------- */
 function catLink() { return h('button', { type: 'button', class: 'btn sm ghost', style: 'align-self:flex-start;padding:2px 4px', onClick: function () { go('Ангилал', null); } }, 'Ангилал засах →'); }
 function fld(label, input, hint) { return h('div', { class: 'f' }, h('label', null, label), input, hint ? h('div', { class: 'hint', text: hint }) : null); }
@@ -1533,6 +1666,7 @@ function fit() {
   var sc = Math.min(1, W / 1280); f.style.left = '14px'; f.style.width = (W / sc) + 'px'; f.style.height = (H / sc) + 'px'; f.style.transform = 'scale(' + sc + ')';
 }
 if (window.ResizeObserver) new ResizeObserver(fit).observe($('pvWrap')); window.addEventListener('resize', fit);
+hookPreview();
 $('pvD').addEventListener('click', function () { $('pvWrap').classList.remove('mobile'); fit(); this.setAttribute('aria-pressed', 'true'); $('pvM').setAttribute('aria-pressed', 'false'); });
 $('pvM').addEventListener('click', function () { $('pvWrap').classList.add('mobile'); fit(); this.setAttribute('aria-pressed', 'true'); $('pvD').setAttribute('aria-pressed', 'false'); });
 $('mtE').addEventListener('click', function () { $('app').classList.remove('show-pv'); this.setAttribute('aria-pressed', 'true'); $('mtP').setAttribute('aria-pressed', 'false'); });

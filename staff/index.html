@@ -1648,10 +1648,28 @@ function rSettings(body) {
 
 /* ---------- boot ---------- */
 function setWho(j) { WHO = { role: j.role || 'admin', name: j.name || '' }; var w = $('who'); if (w) w.textContent = WHO.name ? 'Нэвтэрсэн: ' + WHO.name : ''; }
+/* One-off import of English translations prepared outside the editor: reads {original: english} from localStorage and adds them to "Текст" as unsaved changes. */
+function importEn() {
+  var raw = null; try { raw = localStorage.getItem('arc-en-import'); } catch (e) { }
+  if (!raw) return;
+  var j = null; try { j = JSON.parse(raw); } catch (e) { }
+  try { localStorage.removeItem('arc-en-import'); } catch (e) { }
+  if (!j) return;
+  var t = 'Текст', R = rows(t), by = {}, n = 0;
+  R.forEach(function (r) { var k = String(r['Анхны текст'] || '').trim(); if (k && !by[k]) by[k] = r; });
+  Object.keys(j).forEach(function (k) {
+    var en = String(j[k] || '').trim(); if (!k || !en) return;
+    var r = by[k];
+    if (r) { if (String(r['Шинэ англи'] || '').trim()) return; r['Шинэ англи'] = en; }
+    else { r = { 'Хуудас': 'Бүх хуудас', 'Анхны текст': k, 'Шинэ текст': '', 'Англи (одоогийн)': '', 'Шинэ англи': en }; R.push(r); by[k] = r; }
+    n++;
+  });
+  if (n) { touch(t); toast(n + ' англи орчуулга нэмэгдлээ. "Хадгалах" дарна уу.'); }
+}
 function start() {
   $('login').classList.add('hide'); $('app').classList.remove('hide');
   $('edBar').innerHTML = ''; $('edBody').innerHTML = '<div class="busy"><span class="spin"></span>Ачаалж байна...</div>';
-  load(function () { renderSecs(); render(); }).then(function () { renderSecs(); render(); }).catch(function () { $('edBody').innerHTML = ''; $('edBody').appendChild(h('div', { class: 'empty', text: 'Агуулгыг уншиж чадсангүй. Интернэтээ шалгаад хуудсаа дахин ачаална уу.' })); });
+  load(function () { renderSecs(); render(); }).then(function () { renderSecs(); render(); importEn(); }).catch(function () { $('edBody').innerHTML = ''; $('edBody').appendChild(h('div', { class: 'empty', text: 'Агуулгыг уншиж чадсангүй. Интернэтээ шалгаад хуудсаа дахин ачаална уу.' })); });
 }
 $('loginForm').addEventListener('submit', function (e) {
   e.preventDefault(); var b = $('loginBtn'), er = $('loginErr'); b.disabled = true; er.classList.add('hide');

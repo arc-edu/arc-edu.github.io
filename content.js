@@ -188,6 +188,7 @@
       var S = {}; T['Тохиргоо'].forEach(function (r) { S[String(r['Түлхүүр'] || '').trim()] = String(r['Утга'] || '').trim(); });
       if (S['Данс']) D.bank = { name: S['Банк'] || '', acc: S['Данс'], holder: S['Хүлээн авагч'] || '' };
       D.contact = { phone: S['Утас'] || '', addr: S['Хаяг'] || '', ig: S['Instagram'] || '', fb: S['Facebook'] || '', email: S['И-мэйл'] || '' };
+      D.welcomeOff = /^(үгүй|no|off|0)$/i.test(S['Угтах цонх'] || '');
     }
     if (has('Текст')) T['Текст'].forEach(function (r) {
       var k = String(r['Анхны текст'] || '').trim(); if (!k) return;

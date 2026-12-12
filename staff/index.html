@@ -426,6 +426,7 @@ var SECS = [
   { k: 'Зургийн цомог', t: 'Зургийн цомог', ic: IC.photo, page: 'gallery' },
   { g: 'Хуудсууд' },
   { k: 'Нүүр үгс', t: 'Нүүр: үгс', ic: UI.text, page: 'index' },
+  { k: 'Угтах цонх', t: 'Нүүр: угтах цонх', ic: UI.text, page: 'index' },
   { k: 'Нүүр тууз', t: 'Нүүр: гүйдэг зураг', ic: UI.strip, page: 'index' },
   { k: 'Баг', t: 'Бидний тухай: баг', ic: IC.team, page: 'about' },
   { k: 'Оффис', t: 'Бидний тухай: оффис', ic: IC.photo, page: 'about' },
@@ -441,7 +442,7 @@ var SECS = [
 ];
 var WHO = { role: 'editor', name: '' };
 function sec(k) { return SECS.filter(function (s) { return s.k === k; })[0]; }
-function tabsOf(k) { return (k === 'Байгууллага' || k === 'Нүүр үгс') ? ['Текст'] : k === 'Оффис' ? ['Текст', 'Зураг солих'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код' || k === 'Тойм') ? [] : [k]; }
+function tabsOf(k) { return (k === 'Байгууллага' || k === 'Нүүр үгс') ? ['Текст'] : k === 'Оффис' ? ['Текст', 'Зураг солих'] : k === 'Угтах цонх' ? ['Текст', 'Тохиргоо'] : k === 'BP' ? ['BP курс', 'BP хичээл', 'BP нийтлэл'] : (k === 'Бүртгэлүүд' || k === 'Код' || k === 'Тойм') ? [] : [k]; }
 
 /* ---------- api ---------- */
 function api(body) {
@@ -893,7 +894,7 @@ function render() {
   var page = s.page;
   if (view.sec === 'Текст' && view.page) page = view.page;
   setPage(page);
-  ({ 'Тойм': rOverview, 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Нүүр үгс': rHomeTexts, 'Оффис': rOffice, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
+  ({ 'Тойм': rOverview, 'Нийтлэл': rArticles, 'Эвент': rEvents, 'Амжилт': rWins, 'Баг': rTeam, 'Зургийн цомог': rGallery, 'Цэс': rMenu, 'Нүүр тууз': rMarquee, 'Хөтөлбөр': rPrograms, 'BP': rBP, 'Ангилал': rCats, 'Бүртгэлүүд': rRegs, 'Код': rCodes, 'Текст': rText, 'Байгууллага': rCorp, 'Нүүр үгс': rHomeTexts, 'Угтах цонх': rWelcome, 'Оффис': rOffice, 'Зураг солих': rImages, 'Тохиргоо': rSettings })[view.sec](body);
 }
 
 /* ---------- Тойм ---------- */
@@ -1572,6 +1573,28 @@ function rOffice(body) {
   });
   body.appendChild(g);
   body.appendChild(h('div', { class: 'hint', style: 'margin-top:14px', text: 'Зураг солиход тааруулах цонх нээгдэнэ. Бичвэрийн нүдийг хоослоод хадгалбал анхны бичвэр буцна.' }));
+}
+var WELCOME_TEXTS = [['Гарчиг', 'Одоо бүртгэл явагдаж буй сургалтууд', ''], ['Тайлбар (үнэ өсөх сургалт байгаа үед)', 'Зарим сургалтын үнэ удахгүй өснө. Өмнө нь бүртгүүлбэл одоогийн үнээр хамрагдана.', ''], ['Тайлбар (энгийн үед)', 'Сургалтаа сонгоод шууд бүртгүүлээрэй.', ''], ['Шинэ жилийн мэндчилгээ', 'Шинэ оны мэнд хүргэе', 'Цонхны дээд талд болон нүүрний том зураг дээр 1-р сарын 2 хүртэл гарна.']];
+function rWelcome(body) {
+  var t = 'Текст', ts = 'Тохиргоо', pgn = 'Угтах цонх';
+  bar('Нүүр: угтах цонх');
+  body.appendChild(h('div', { class: 'hint', style: 'margin:0 0 14px', text: 'Сайт руу ороход гарч ирдэг "бүртгэл явагдаж буй сургалтууд" цонх. Сургалтын жагсаалт нь "Эвент" хэсгээс автоматаар орно: бүртгэл нь "Нээлттэй", огноо нь өнгөрөөгүй эвентүүд. Энд цонхны бичвэрийг засаж, цонхыг асааж унтраана.' }));
+  var R = rows(ts), sr = R.filter(function (x) { return x['Түлхүүр'] === pgn; })[0];
+  if (!sr) { sr = { 'Түлхүүр': pgn, 'Утга': 'Тийм' }; R.push(sr); }
+  if (!String(sr['Утга'] || '').trim()) sr['Утга'] = 'Тийм';
+  body.appendChild(sw(ts, sr, 'Утга', 'Угтах цонхыг харуулах', 'Унтраавал сайт руу ороход цонх гарахгүй.'));
+  var f = h('div', { class: 'form', style: 'margin-top:14px' });
+  WELCOME_TEXTS.forEach(function (o) {
+    var x = o[1], r = rows(t).filter(function (q) { return q['Анхны текст'] === x && String(q['Хуудас']).split(/\s*,\s*/).indexOf(pgn) >= 0; })[0];
+    if (!r) { r = { 'Хуудас': pgn, 'Анхны текст': x, 'Шинэ текст': '', 'Англи (одоогийн)': '', 'Шинэ англи': '' }; rows(t).push(r); }
+    var long = x.length > 48, e = h(long ? 'textarea' : 'input', long ? {} : { type: 'text' });
+    e.value = String(r['Шинэ текст'] || '').trim() ? r['Шинэ текст'] : x;
+    e.addEventListener('input', function () { var v = e.value; r['Шинэ текст'] = (!v.trim() || v.trim() === x) ? '' : v; touch(t); if (e.tagName === 'TEXTAREA') grow(e); });
+    if (long) setTimeout(function () { grow(e); }, 0);
+    f.appendChild(fld(o[0], e, o[2]));
+  });
+  body.appendChild(f);
+  body.appendChild(h('div', { class: 'hint', style: 'margin-top:14px', text: 'Нүдийг хоослоод хадгалбал анхны бичвэр буцна. Цонх баруун талын урьдчилсан харагдацад гарахгүй: хадгалсны дараа "Сайтыг шинэ цонхонд нээх" дарж үзнэ. Нэг зочлолтод нэг л удаа гардаг тул дахин харахдаа шинэ таб нээнэ.' }));
 }
 function rHomeTexts(body) {
   var t = 'Текст', pgn = 'Нүүр';

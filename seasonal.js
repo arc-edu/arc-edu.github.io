@@ -67,7 +67,11 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function when(e) { var m = +e.start.slice(5, 7), day = +e.start.slice(8, 10); return m + '-р сарын ' + day + (e.end && e.end !== e.start ? '-' + (+e.end.slice(5, 7) === m ? '' : (+e.end.slice(5, 7)) + '-р сарын ') + (+e.end.slice(8, 10)) : ''); }
+  function tx(C, k) { var en = false; try { en = localStorage.getItem('arc-lang') === 'en'; } catch (err) { } var T = C && C.text ? C.text : {}; return (en && T.en && T.en[k]) || (T.mn && T.mn[k]) || k; }
+  var W = { hi: 'Шинэ оны мэнд хүргэе', title: 'Одоо бүртгэл явагдаж буй сургалтууд', rise: 'Зарим сургалтын үнэ удахгүй өснө. Өмнө нь бүртгүүлбэл одоогийн үнээр хамрагдана.', plain: 'Сургалтаа сонгоод шууд бүртгүүлээрэй.' };
+  function greet(C) { var g = tx(C, W.hi); if (!NY || g === W.hi) return; var gs = d.createElement('style'); gs.textContent = '.ny .hero-in::before{content:"\\2726  ' + g.replace(/[\\"<>]/g, '') + '  \\2726"}'; d.head.appendChild(gs); }
   function welcome(C) {
+    if (C && C.data && C.data.welcomeOff) return;
     var seen; try { seen = sessionStorage.getItem('arc-welcome'); } catch (err) { }
     if (seen || d.querySelector('.arcx-bg,.aw-bg,.modal-bg.on')) return;
     if (/[?&]e=/.test(location.search) || location.hash.length > 1) return;
@@ -77,8 +81,7 @@
     try { sessionStorage.setItem('arc-welcome', '1'); } catch (err) { }
     var rise = evs.some(function (e) { return e.priceNext; });
     var bg = d.createElement('div'); bg.className = 'aw-bg';
-    bg.innerHTML = '<div class="aw" role="dialog" aria-modal="true" aria-labelledby="aw-h"><div class="aw-top"><small>' + (NY ? 'Шинэ оны мэнд хүргэе' : 'ARC Education') + '</small><h2 id="aw-h">Одоо бүртгэл явагдаж буй сургалтууд</h2>' +
-      (rise ? '<p>Зарим сургалтын үнэ удахгүй өснө. Өмнө нь бүртгүүлбэл одоогийн үнээр хамрагдана.</p>' : '<p>Сургалтаа сонгоод шууд бүртгүүлээрэй.</p>') +
+    bg.innerHTML = '<div class="aw" role="dialog" aria-modal="true" aria-labelledby="aw-h"><div class="aw-top"><small>' + (NY ? esc(tx(C, W.hi)) : 'ARC Education') + '</small><h2 id="aw-h">' + esc(tx(C, W.title)) + '</h2><p>' + esc(tx(C, rise ? W.rise : W.plain)) + '</p>' +
       '<button type="button" class="aw-x" aria-label="Хаах">&times;</button></div><ul class="aw-list">' +
       evs.map(function (e, i) {
         var p = e.prices && e.prices[0] ? e.prices[0].v : '';
@@ -101,7 +104,7 @@
   function start() {
     if (NY) festive();
     var C = window.ARC_CMS;
-    if (C && C.ready && C.ready.then) C.ready.then(function () { setTimeout(function () { welcome(window.ARC_CMS); }, 1200); });
+    if (C && C.ready && C.ready.then) C.ready.then(function () { greet(window.ARC_CMS); setTimeout(function () { welcome(window.ARC_CMS); }, 1200); });
   }
   if (d.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();

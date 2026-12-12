@@ -1133,10 +1133,7 @@ section[aria-label="Тоон үзүүлэлт"] .cols4-note{color:#EDE8FA}
 /* program photos: zoom inside the frame, a light sweep and a yellow arrow on hover; unveil on scroll */
 .grid.g4 .card{position:relative}
 .grid.g4 .card:hover .card-img{transform:scale(1.1);clip-path:inset(4.55% round 15px);filter:none}
-.grid.g4 .card::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:16/10;border-radius:16px;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(39,30,114,.78) 0%,rgba(63,51,160,.5) 45%,rgba(64,190,214,.28) 100%);transition:opacity .6s ease}
-.grid.g4 .card:nth-child(2)::before{background:linear-gradient(135deg,rgba(62,88,190,.75) 0%,rgba(64,190,214,.45) 55%,rgba(249,211,90,.22) 100%)}
-.grid.g4 .card:nth-child(3)::before{background:linear-gradient(135deg,rgba(46,125,110,.75) 0%,rgba(62,88,190,.48) 55%,rgba(122,84,214,.25) 100%)}
-.grid.g4 .card:nth-child(4)::before{background:linear-gradient(135deg,rgba(122,84,214,.75) 0%,rgba(62,88,190,.5) 55%,rgba(64,190,214,.28) 100%)}
+.grid.g4 .card::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:16/10;border-radius:16px;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(39,30,114,.40) 0%,rgba(63,51,160,.16) 48%,rgba(64,190,214,0) 100%);transition:opacity .6s ease}
 .grid.g4 .card:hover::before{opacity:0}
 .grid.g4 .card::after{content:"\2197";position:absolute;top:14px;right:14px;z-index:2;width:50px;height:50px;border-radius:50%;background:#F9D35A;color:#231F33;font-size:24px;font-weight:700;line-height:50px;text-align:center;box-shadow:0 8px 20px rgba(18,16,25,.25);transform:scale(0) rotate(-60deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .grid.g4 .card:hover::after{transform:none}

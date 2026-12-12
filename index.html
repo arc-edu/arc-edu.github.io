@@ -1132,14 +1132,18 @@ section[aria-label="Тоон үзүүлэлт"] .cols4-note{color:#EDE8FA}
 .grid.g4 .card-img{aspect-ratio:16/10;border-radius:0;clip-path:inset(0 round 16px);transition:transform .7s cubic-bezier(.22,.61,.36,1),clip-path .7s cubic-bezier(.22,.61,.36,1),filter .5s}
 /* program photos: zoom inside the frame, a light sweep and a yellow arrow on hover; unveil on scroll */
 .grid.g4 .card{position:relative}
-.grid.g4 .card:hover .card-img{transform:scale(1.1);clip-path:inset(4.55% round 15px);filter:saturate(1.15) contrast(1.04)}
-.grid.g4 .card::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:16/10;border-radius:16px;z-index:1;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 62%) no-repeat;background-size:260% 100%;background-position:130% 0;transition:background-position 1s ease}
-.grid.g4 .card:hover::before{background-position:-70% 0}
+.grid.g4 .card:hover .card-img{transform:scale(1.1);clip-path:inset(4.55% round 15px);filter:none}
+.grid.g4 .card-img{filter:grayscale(.9) contrast(1.05)}
+.grid.g4 .card::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:16/10;border-radius:16px;z-index:1;pointer-events:none;mix-blend-mode:color;opacity:.5;background:linear-gradient(135deg,#3F33A0 0%,#6A54D6 100%);transition:opacity .6s ease}
+.grid.g4 .card:nth-child(2)::before{background:linear-gradient(135deg,#3E58BE 0%,#40BED6 100%)}
+.grid.g4 .card:nth-child(3)::before{background:linear-gradient(135deg,#2E7D6E 0%,#3E58BE 100%)}
+.grid.g4 .card:nth-child(4)::before{background:linear-gradient(135deg,#6A54D6 0%,#3E58BE 100%)}
+.grid.g4 .card:hover::before{opacity:0}
 .grid.g4 .card::after{content:"\2197";position:absolute;top:14px;right:14px;z-index:2;width:50px;height:50px;border-radius:50%;background:#F9D35A;color:#231F33;font-size:24px;font-weight:700;line-height:50px;text-align:center;box-shadow:0 8px 20px rgba(18,16,25,.25);transform:scale(0) rotate(-60deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .grid.g4 .card:hover::after{transform:none}
 .grid.g4 .card.rv .card-img{clip-path:inset(0 0 100% 0 round 16px);transform:scale(1.18)}
 .grid.g4 .card.rv.in .card-img{clip-path:inset(0 round 16px);transform:none;transition:clip-path 1s cubic-bezier(.22,.61,.36,1) .1s,transform 1.4s cubic-bezier(.22,.61,.36,1) .1s}
-.grid.g4 .card.rv.in:hover .card-img{transform:scale(1.1);clip-path:inset(4.55% round 15px);transition:transform .7s cubic-bezier(.22,.61,.36,1),clip-path .7s cubic-bezier(.22,.61,.36,1)}
+.grid.g4 .card.rv.in:hover .card-img{transform:scale(1.1);clip-path:inset(4.55% round 15px);transition:transform .7s cubic-bezier(.22,.61,.36,1),clip-path .7s cubic-bezier(.22,.61,.36,1),filter .5s}
 @media (hover:none){.grid.g4 .card::after{transform:none;width:42px;height:42px;line-height:42px;font-size:20px;top:10px;right:10px}}
 @media (prefers-reduced-motion:reduce){.grid.g4 .card-img,.grid.g4 .card::before,.grid.g4 .card::after{transition:none}.grid.g4 .card.rv .card-img{clip-path:inset(0 round 16px);transform:none}}
 .grid.g4 .card-body{position:relative;padding:22px 0 0 64px;gap:8px}

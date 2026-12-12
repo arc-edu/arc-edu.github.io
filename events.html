@@ -2164,8 +2164,22 @@ if (!window.ARCReg) (function () {
         var name = $('arcx-n').value.trim(), phone = $('arcx-p').value.trim(), em = $('arcx-m').value.trim(), first = null;
         function chk(k, ok, msg) { var f = box.querySelector('[data-f="' + k + '"]'); clr(f); if (!ok) { flag(f, msg); if (!first) first = f; } }
         chk('n', name.length >= 2, 'Овог, нэрээ бичнэ үү');
-        chk('p', phone.replace(/\D/g, '').length >= 8, 'Утасны дугаараа бүтэн бичнэ үү');
-        chk('m', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), 'И-мэйл хаягаа зөв бичнэ үү');
+        /* phone: 8 digits, or +976 and 8 digits, or another country written with its + code */
+        var pd = phone.replace(/\D/g, ''), plus = /^\s*\+/.test(phone), mn976 = pd.indexOf('976') === 0, pOk = !/[^\d\s()+.\-]/.test(phone) && (plus ? (mn976 ? pd.length === 11 : pd.length >= 9 && pd.length <= 15) : (pd.length === 8 || (pd.length === 11 && mn976)));
+        chk('p', pOk, mn976 && (plus || pd.length !== 8) ? '976-ийн дараа 8 оронтой дугаар бичнэ үү' : 'Утасны дугаар 8 оронтой байна. Гадаад дугаар бол улсын кодтой нь (+...) бичнэ үү');
+        /* e-mail: well formed, and the usual slips (.con, gmial.com ...) are caught with a suggestion */
+        var eml = em.toLowerCase(), eMsg = '';
+        if (!/^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)+$/.test(eml) || /\.\./.test(eml) || /^\.|\.@/.test(eml)) eMsg = 'И-мэйл хаягаа зөв бичнэ үү';
+        else {
+          var edom = eml.split('@')[1], etld = edom.split('.').pop(), ehost = edom.slice(0, edom.length - etld.length - 1);
+          var TLDFIX = { con: 'com', cim: 'com', vom: 'com', xom: 'com', cpm: 'com', comm: 'com', coom: 'com', cmo: 'com', ocm: 'com', om: 'com', cm: 'com', 'co m': 'com', nte: 'net', ne: 'net', met: 'net', ogr: 'org', orgg: 'org', mnn: 'mn', nm: 'mn' };
+          var DOMFIX = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.mn': 'gmail.com', 'gmaul.com': 'gmail.com', 'gmali.com': 'gmail.com', 'gmeil.com': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yhoo.com': 'yahoo.com', 'yahho.com': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com', 'icloud.co': 'icloud.com' };
+          var efix = DOMFIX[edom] || (TLDFIX[etld] ? ehost + '.' + TLDFIX[etld] : '');
+          if (efix && DOMFIX[efix]) efix = DOMFIX[efix];
+          if (efix) eMsg = 'И-мэйл хаяг буруу бичигдсэн байна. "' + edom + '" биш "' + efix + '" байх ёстой юу?';
+          else if (etld.length < 2 || /\d/.test(etld)) eMsg = 'И-мэйл хаягаа зөв бичнэ үү';
+        }
+        chk('m', !eMsg, eMsg || 'И-мэйл хаягаа зөв бичнэ үү');
         var A = QS.map(function (q, i) { var v = ans(i, q); if (q.req) chk('q' + i, !!v, q.type === 'text' || q.type === 'long' ? 'Энэ асуултад хариулна уу' : 'Сонголтоо хийнэ үү'); return { q: q.qq || q.q, a: v }; });
         if (first) { var fi = first.querySelector('input:not([hidden]),textarea'); try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { } if (fi) setTimeout(function () { fi.focus({ preventScroll: true }); }, 250); return; }
         keep();

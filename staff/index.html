@@ -293,6 +293,17 @@ textarea{resize:vertical;min-height:84px;line-height:1.55}
 .pv-bar .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .inl textarea{min-height:90px;width:100%}
 .inl .orig{font-size:12.5px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
+/* Staff look 2026-12: matches the site (light theme only) */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F6F3FC;--panel:#FFFFFF;--line:#E7E3EF;--line2:#D9D3E6;--brand:#17151F;--brand-soft:#EFEAFB;--sh:0 1px 2px rgba(18,16,25,.05),0 8px 22px rgba(18,16,25,.07)}}
+:root[data-theme="light"]{--bg:#F6F3FC;--panel:#FFFFFF;--line:#E7E3EF;--line2:#D9D3E6;--brand:#17151F;--brand-soft:#EFEAFB;--sh:0 1px 2px rgba(18,16,25,.05),0 8px 22px rgba(18,16,25,.07)}
+.brand{padding:18px 16px 16px;margin-bottom:6px;background:radial-gradient(ellipse 70% 220% at 100% 0%,rgba(64,190,214,.78) 0%,rgba(64,190,214,0) 62%),linear-gradient(115deg,#271E72 0%,#3F33A0 55%,#3E58BE 100%)}
+.brand img{filter:brightness(0) invert(1)}
+.brand span{color:#FFFFFF}
+.secs button{padding:10px 12px;font-size:15px;transition:background .15s,transform .15s}
+.secs button:active{transform:scale(.98)}
+.btn{padding:10px 16px;border-radius:12px;transition:transform .15s,border-color .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary:hover{background:#4A3A9C;border-color:#4A3A9C}
 </style>
 </head>
 <body>

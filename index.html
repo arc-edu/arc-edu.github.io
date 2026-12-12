@@ -1149,6 +1149,10 @@ section[aria-label="Тоон үзүүлэлт"]{padding:44px 0 40px !important}
 section[aria-label="Тоон үзүүлэлт"] .cols4{gap:22px 18px}
 }
 @media (prefers-reduced-motion:reduce){.grid.g4 .card-img{transition:none}}
+/* hero photo slowly zooms out once when the page opens */
+@keyframes heroZoom{from{transform:scale(1.16)}to{transform:scale(1)}}
+.hero::before{transform-origin:50% 100%;animation:heroZoom 16s cubic-bezier(.22,.61,.36,1) both;will-change:transform}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
 /* moving word tiles in the photo strip use the same gradients */
 .mq-chip.c1{background:linear-gradient(120deg,#33267F 0%,#5A3FB8 55%,#9A3F9C 100%);color:#FFFFFF;border:0}
 .mq-chip.c2{background:linear-gradient(120deg,#F9D35A 0%,#F5A94A 100%);color:#231F33;border:0}

@@ -1077,6 +1077,62 @@ html body .cta-band{padding:32px 40px;border-radius:20px}
 .cta-band{border-radius:20px;padding:clamp(36px,5vw,64px);background:radial-gradient(ellipse 55% 130% at 100% 0%,rgba(240,128,60,.95) 0%,rgba(240,128,60,0) 60%),linear-gradient(115deg,#33267F 0%,#5A3FB8 55%,#9A3F9C 100%)}
 .cta-band .btn-light{background:#F9D35A;color:#231F33}
 .cta-band .btn-light:hover{background:#FFE38A;color:#231F33}
+/* Inner pages 2026-12b: cool gradient page heads, bigger controls, livelier cards */
+.page-head{position:relative;overflow:hidden;border-bottom:0;padding:64px 0 60px;background:radial-gradient(ellipse 46% 150% at 100% 0%,rgba(64,190,214,.78) 0%,rgba(64,190,214,0) 62%),radial-gradient(ellipse 42% 130% at 62% 115%,rgba(74,118,230,.80) 0%,rgba(74,118,230,0) 64%),radial-gradient(ellipse 38% 120% at 0% 0%,rgba(122,84,214,.70) 0%,rgba(122,84,214,0) 62%),linear-gradient(115deg,#271E72 0%,#3F33A0 45%,#3E58BE 100%)}
+.page-head .h1{color:#FFFFFF;font-size:clamp(40px,5.6vw,72px);letter-spacing:-.04em;line-height:1.05}
+.page-head .h1 .sticker{color:#231F33}
+.page-head .lead,.page-head .muted,.page-head p{color:#E6E2F6}
+.page-head .crumbs,.page-head .crumbs a{color:#CFC8EE}
+.page-head .crumbs li+li::before{color:rgba(255,255,255,.5)}
+.page-head .seg{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.page-head .seg button{color:#FFFFFF}
+.page-head .seg button[aria-selected="true"]{color:#17151F}
+.page-head .btn-primary{background:#F9D35A;color:#231F33;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.page-head .btn-primary:hover{background:#FFE38A;color:#231F33}
+.page-head a:not(.btn){color:#FFFFFF}
+.page-head .cols4{border-top-color:rgba(255,255,255,.45)}
+.page-head .cols4>div{border-color:rgba(255,255,255,.3)}
+.page-head .cols4 dd,.page-head .cols4 dt{color:#FFFFFF}
+/* buttons respond to hover and press */
+.btn{transition:transform .15s,box-shadow .2s,background .15s,border-color .15s,color .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:#17151F;color:#FFFFFF;box-shadow:0 8px 20px rgba(18,16,25,.22)}
+.btn-primary:hover{background:var(--brand);color:#FFFFFF;transform:translateY(-2px);box-shadow:0 12px 28px rgba(74,58,156,.34)}
+/* filters and program switch: larger, selected one in the gradient */
+.chip{min-height:46px;padding:0 20px;font-size:15px;transition:transform .15s,border-color .15s,background .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"],.psw-b.is-on{background:#17151F;border-color:#17151F;color:#FFFFFF;box-shadow:0 8px 18px rgba(18,16,25,.2)}
+.psw-b.is-on .psw-ic{background:#F9D35A;color:#231F33}
+.psw{gap:10px}
+.psw-b{min-height:54px;padding:0 22px 0 8px;font-size:16px;transition:transform .15s,border-color .15s,background .15s,box-shadow .2s}
+.psw-b:hover{transform:translateY(-2px)}
+.psw-ic{width:38px;height:38px}
+/* cards lift, photos drift in on hover */
+.ecard{border-radius:20px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.ecard:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(18,16,25,.16)}
+.ecard-img img{transition:transform .6s}
+.ecard:hover .ecard-img img{transform:scale(1.06)}
+.ecard-price{color:var(--ink)}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px)}
+/* program detail: one soft raised sheet, large price */
+.subd{border:0;border-radius:28px;padding:36px;box-shadow:0 20px 60px rgba(18,16,25,.10)}
+.sf{background:var(--soft);border:0;padding:14px 16px}
+.sc-card{padding:24px;border-radius:22px;border-color:var(--line-2);background:linear-gradient(160deg,var(--soft) 0%,var(--surface) 100%)}
+.sc-price b{font-size:40px;letter-spacing:-.03em;color:var(--ink)}
+.sc-card .btn{min-height:56px;font-size:17px}
+@media (max-width:760px){
+.page-head{padding:40px 0 38px}
+.subd{padding:20px;border-radius:22px}
+.sc-price b{font-size:24px}
+.sc-card .btn{min-height:52px;font-size:16px}
+.psw-b{min-height:50px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.psw-b,.ecard,.card,.ecard-img img{transition:none}.btn:hover,.chip:hover,.psw-b:hover,.ecard:hover,.card:hover{transform:none}}
+/* sections rise into place the first time they are scrolled to */
+.rv{opacity:0;transform:translateY(26px)}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </helmet>
 <div class="{{ siteClass }}" style="{{ siteStyle }}">
@@ -2030,6 +2086,19 @@ return {
 
 renderVals() { var v = this.navVals('info'); var p = this.pageVals(); var a = this.a11yVals(); var q = this.payVals(); var L = this.langVals(); var k; for (k in q) v[k] = q[k]; for (k in L) v[k] = L[k]; for (k in p) v[k] = p[k]; for (k in a) v[k] = a[k]; return v; }
 }
+</script>
+<script>
+/* sections rise into place the first time they are scrolled to */
+(function(){
+if(!('IntersectionObserver' in window))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');});},{rootMargin:'0px 0px -6% 0px'});
+function scan(){
+var l=document.querySelectorAll('.sec>.wrap>*,.ftr-grid'),vh=window.innerHeight,i,el,r;
+for(i=0;i<l.length;i++){el=l[i];if(el.classList.contains('rv'))continue;r=el.getBoundingClientRect();if(r.top<vh*0.92||r.height===0)continue;el.classList.add('rv');io.observe(el);}
+}
+if(document.readyState==='complete')setTimeout(scan,500);else window.addEventListener('load',function(){setTimeout(scan,500);});
+})();
 </script>
 </body>
 </html>

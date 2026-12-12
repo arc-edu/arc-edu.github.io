@@ -1165,10 +1165,12 @@ section[aria-label="Тоон үзүүлэлт"] .cols4{gap:22px 18px}
 .hero::before{transform-origin:50% 100%;animation:heroZoom 16s cubic-bezier(.22,.61,.36,1) both;will-change:transform}
 @media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
 /* moving word tiles in the photo strip use the same gradients */
-.mq-chip.c1{background:linear-gradient(120deg,#271E72 0%,#3F33A0 55%,#3E58BE 100%);color:#FFFFFF;border:0}
-.mq-chip.c2{background:linear-gradient(120deg,#FBE391 0%,#F9D35A 100%);color:#231F33;border:0}
-.mq-chip.c3{background:linear-gradient(120deg,#2E7D6E 0%,#3E58BE 100%);color:#FFFFFF;border:0}
-.mq-chip.c4{background:linear-gradient(120deg,#3E58BE 0%,#40BED6 100%);color:#FFFFFF;border:0}
+.mq-chip{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mq-chip.c1,.mq-chip.c3,.mq-chip.c4{text-shadow:0 1px 3px rgba(18,16,25,.35)}
+.mq-chip.c1{background:linear-gradient(120deg,rgba(39,30,114,.72) 0%,rgba(63,51,160,.72) 55%,rgba(62,88,190,.72) 100%);color:#FFFFFF;border:0}
+.mq-chip.c2{background:linear-gradient(120deg,rgba(251,227,145,.78) 0%,rgba(249,211,90,.78) 100%);color:#231F33;border:0}
+.mq-chip.c3{background:linear-gradient(120deg,rgba(46,125,110,.72) 0%,rgba(62,88,190,.72) 100%);color:#FFFFFF;border:0}
+.mq-chip.c4{background:linear-gradient(120deg,rgba(62,88,190,.76) 0%,rgba(38,150,186,.76) 100%);color:#FFFFFF;border:0}
 /* Inner pages 2026-12b: cool gradient page heads, bigger controls, livelier cards */
 .page-head{position:relative;overflow:hidden;border-bottom:0;padding:64px 0 60px;background:radial-gradient(ellipse 46% 150% at 100% 0%,rgba(64,190,214,.78) 0%,rgba(64,190,214,0) 62%),radial-gradient(ellipse 42% 130% at 62% 115%,rgba(74,118,230,.80) 0%,rgba(74,118,230,0) 64%),radial-gradient(ellipse 38% 120% at 0% 0%,rgba(122,84,214,.70) 0%,rgba(122,84,214,0) 62%),linear-gradient(115deg,#271E72 0%,#3F33A0 45%,#3E58BE 100%)}
 .page-head .h1{color:#FFFFFF;font-size:clamp(40px,5.6vw,72px);letter-spacing:-.04em;line-height:1.05}

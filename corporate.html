@@ -2525,6 +2525,8 @@ if (!window.ARCReg) (function () {
 openSub(cfg) { this.regKit(); if (window.ARCReg) window.ARCReg.open(cfg); }
 corpQs() {
 var M = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'], d = new Date(Date.now() + 8 * 3600e3), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, mo = [];
+/* corporate trainings are offered from February 2027 */
+if (y < 2027 || (y === 2027 && m < 2)) { y = 2027; m = 2; }
 for (var k = 0; k < 9; k++) { var mm = m + k, yy = y; if (mm > 12) { mm -= 12; yy += 1; } mo.push(yy + ' оны ' + M[mm - 1] + '-р сар'); }
 var Q = ['* Байгууллагын нэр', '* Байгууллагын чиглэл [нэг сонголт]: Боловсрол / Санхүү, банк / Мэдээлэл технологи / Эрүүл мэнд / Төрийн байгууллага / ТББ, олон улсын байгууллага / Үйлдвэрлэл, худалдаа / Бусад…', '* Ажилтнуудын тоо [нэг сонголт]: 20 хүртэл / 21-50 / 51-100 / 101-300 / 300-аас дээш', '* Байршил [нэг сонголт]: Улаанбаатар / Орон нутаг…', '* Хэзээ сургалт авах хүсэлтэй байна вэ? [олон сонголт]: ' + mo.join(' / ') + ' / Одоохондоо тодорхойгүй', 'Сургалтын сэдэв, хүсэлт [урт]'];
 var p = (this.cms('programs') || []).filter(function (x) { return x.id === 'corporate-request'; })[0];

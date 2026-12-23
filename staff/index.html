@@ -1260,7 +1260,7 @@ function eventForm(body, r, i) {
     fld('Тэмдэглэл', txt(t, r, 'Тэмдэглэл', '', true)),
     fld('Лавлах утас', txt(t, r, 'Утас', '+976 ...')),
     bankSw, bankBox,
-    sw(t, r, 'Зөвхөн дансаар', 'Зөвхөн дансаар төлүүлэх', 'QPay гарахгүй. Бүртгүүлэгчид дээрх данс, гүйлгээний утга (нэр, утас) харагдана.'),
+    (function () { var k = 'Зөвхөн дансаар', on = function () { return /^(тийм|yes|1|true)$/i.test(String(r[k] || '').trim()); }; var b = h('button', { type: 'button', class: 'toggle', role: 'switch', 'aria-checked': on() ? 'true' : 'false', 'aria-label': 'Зөвхөн дансаар төлүүлэх' }); b.addEventListener('click', function () { var nv = !on(); r[k] = nv ? 'Тийм' : ''; b.setAttribute('aria-checked', nv ? 'true' : 'false'); touch(t); }); return h('div', { class: 'sw' }, h('div', null, h('b', { text: 'Зөвхөн дансаар төлүүлэх' }), h('small', { text: 'QPay гарахгүй. Бүртгүүлэгчид дээрх данс, гүйлгээний утга (нэр, утас) харагдана.' })), b); })(),
     h('div', null, delBtn(t, i, 'Эвент'))));
 }
 

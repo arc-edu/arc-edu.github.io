@@ -135,6 +135,7 @@
       if (e.end < e.start) e.end = e.start;
       if (String(r['Гарагууд'] || '').trim()) e.days = r['Гарагууд'].trim();
       if (String(r['Данс'] || '').trim()) e.bank = { name: String(r['Банк'] || '').trim(), acc: r['Данс'].trim(), holder: String(r['Хүлээн авагч'] || '').trim() };
+      if (/^(тийм|yes|1|true)$/i.test(String(r['Зөвхөн дансаар'] || '').trim())) e.bankOnly = true;
       return e;
     }).filter(Boolean);
     if (has('Нийтлэл')) D.articles = T['Нийтлэл'].filter(shown).filter(function (r) { return String(r['Гарчиг'] || '').trim(); }).map(function (r, i) {

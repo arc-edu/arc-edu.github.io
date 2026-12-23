@@ -340,16 +340,16 @@ if (!window.ARCReg) (function () {
     }
     function step3(b, j) {
       rm(DK); restored = false;
-      var amount = j.amount || amountOf(b.option), ref = (j.no ? j.no + ' ' : '') + b.phone.replace(/\s+/g, ''), bank = cfg.bank && cfg.bank.acc ? cfg.bank : bank0();
+      var bankOnly = !!cfg.bankOnly, amount = j.amount || amountOf(b.option), ref = bankOnly ? (String(b.name || '').trim() + ' ' + b.phone.replace(/\s+/g, '')) : (j.no ? j.no + ' ' : '') + b.phone.replace(/\s+/g, ''), bank = cfg.bank && cfg.bank.acc ? cfg.bank : bank0();
       var pay = !wait && !payLater && amount && /\d/.test(amount);
       var okT = j.dup ? 'Та аль хэдийн бүртгүүлсэн байна' : (wait ? 'Хүлээлгийн жагсаалтад нэмэгдлээ' : 'Бүртгэл хүлээн авлаа'), noT = 'БҮРТГЭЛИЙН ДУГААР #';
       if (cfg.request) { okT = j.dup ? 'Таны хүсэлт өмнө нь ирсэн байна' : 'Хүсэлт хүлээн авлаа'; noT = 'ХҮСЭЛТИЙН ДУГААР #'; }
       var h = '<div class="arcx-box arcx-ok' + (pay ? ' sm' : '') + '"><i>' + svg(IC.check, 28, 2.8) + '</i><b>' + okT + '</b>' + (j.no ? '<small>' + noT + esc(j.no) + '</small>' : '') + '</div>';
       if (pay) {
         h += '<p class="arcx-sec">Төлбөрөө төлөх</p>';
-        h += '<div class="arcx-pm" role="tablist"><button type="button" role="tab" class="on" data-pm="q" aria-selected="true"><b>QPay</b><small>Банкны аппаар шууд</small></button><button type="button" role="tab" data-pm="b" aria-selected="false"><b>Дансаар</b><small>Шилжүүлгээр</small></button></div>';
-        h += '<div class="arcx-qp" data-pp="q"><div class="arcx-qwait"><span class="arcx-spin dark"></span>QPay нэхэмжлэх үүсгэж байна</div></div>';
-        h += '<div data-pp="b" hidden><div class="arcx-bank">' + row('Төлөх дүн', amount, String(amount).replace(/[^\d]/g, ''), 'amt') + row('Банк', bank.name) + row('Данс', bank.acc, true) + row('Хүлээн авагч', bank.holder) + row('Гүйлгээний утга', ref, true) + '</div>';
+        if (!bankOnly) h += '<div class="arcx-pm" role="tablist"><button type="button" role="tab" class="on" data-pm="q" aria-selected="true"><b>QPay</b><small>Банкны аппаар шууд</small></button><button type="button" role="tab" data-pm="b" aria-selected="false"><b>Дансаар</b><small>Шилжүүлгээр</small></button></div>';
+        if (!bankOnly) h += '<div class="arcx-qp" data-pp="q"><div class="arcx-qwait"><span class="arcx-spin dark"></span>QPay нэхэмжлэх үүсгэж байна</div></div>';
+        h += '<div data-pp="b"' + (bankOnly ? '' : ' hidden') + '><div class="arcx-bank">' + row('Төлөх дүн', amount, String(amount).replace(/[^\d]/g, ''), 'amt') + row('Банк', bank.name) + row('Данс', bank.acc, true) + row('Хүлээн авагч', bank.holder) + row('Гүйлгээний утга', ref, true) + '</div>';
         h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Гүйлгээний утгыг яг ингэж бичээрэй. Төлбөр орсны дараа <b>24-48 цагт</b> бүртгэл баталгаажсан мессеж илгээнэ.</span></p></div>';
       } else if (wait) {
         h += '<p class="arcx-note">' + svg(IC.bell, 18) + '<span>Дараагийн элсэлт зарлагдахад таны утас, и-мэйлээр хамгийн түрүүнд мэдэгдэнэ. Одоо төлбөр төлөх шаардлагагүй.</span></p>';
@@ -360,7 +360,7 @@ if (!window.ARCReg) (function () {
       }
       shell(3, h, '<button type="button" class="arcx-btn" data-fin>Болсон</button>');
       box.querySelector('[data-fin]').addEventListener('click', function () { close(true); });
-      if (pay) qpay(b, j, amount);
+      if (pay && !bankOnly) qpay(b, j, amount);
       [].forEach.call(box.querySelectorAll('.arcx-cp'), function (c) { c.addEventListener('click', function () {
         var v = c.getAttribute('data-v'), ok = function () { c.textContent = 'Хуулсан'; c.classList.add('ok'); setTimeout(function () { c.textContent = 'Хуулах'; c.classList.remove('ok'); }, 1600); };
         try { navigator.clipboard.writeText(v).then(ok, function () { }); } catch (e) { var t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e2) { } t.remove(); }

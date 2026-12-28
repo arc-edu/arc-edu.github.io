@@ -193,7 +193,27 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
 .rg-ev.hid{opacity:.6;border-style:dashed}
 .rg-tog{color:var(--ink)}
 .kbd-hint{font-size:12px;color:var(--muted)}
-@media (max-width:900px){.app .brand{padding:calc(8px + env(safe-area-inset-top)) 14px 8px;margin-bottom:4px}.app .brand img{width:70px}.ov-tiles.rg-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rg-tiles .ov-tile{padding:10px 8px;border-radius:12px}.rg-tiles .ov-tile span{font-size:11.5px;line-height:1.25}.rg-sort{max-width:42%}.rg-sbar{top:-12px;margin:0 -12px 10px;padding:8px 12px}.rg-bulk{top:52px}.rg-bulk b{width:100%}.rg-tiles .ov-tile b{font-size:19px}}
+/* бүртгэлийн карт: хураангуй, дарж дэлгэнэ */
+.list .rg-card{padding:0;gap:0;overflow:hidden}
+.rg-card .rg-head{padding:11px 12px 11px 14px;cursor:pointer;flex-wrap:nowrap;user-select:none}
+.rg-card .rg-head:hover{background:var(--bg)}
+.rg-card .rg-head:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.rg-card .rg-who{min-width:0}.rg-card .rg-who b,.rg-card .rg-who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-pills{display:inline-flex;gap:6px;flex:none;align-items:center}
+.rg-chev{flex:none;display:grid;place-items:center;width:24px;height:24px;color:var(--muted);transition:transform .2s}.rg-chev svg{width:18px;height:18px}
+.rg-card.open .rg-chev{transform:rotate(180deg)}
+.rg-more{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.rg-more[hidden]{display:none}
+.rg-foot{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:-2px}
+.rg-foot .btn svg{width:15px;height:15px}
+.list:has(> .rg-card){gap:6px}
+@media (max-width:520px){.rg-card .rg-head{padding:10px 10px 10px 12px;gap:8px}.rg-pills .pill{padding:1px 7px;font-size:11.5px}}
+.rg-menu{position:relative;flex:none}.rg-menu>summary{list-style:none;cursor:pointer}.rg-menu>summary::-webkit-details-marker{display:none}.rg-menu>summary svg{width:14px;height:14px;transition:transform .15s}.rg-menu[open]>summary svg{transform:rotate(180deg)}
+.rg-mbox{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:200px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(18,16,25,.2);padding:6px;display:flex;flex-direction:column}
+.rg-mbox button{text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}.rg-mbox button:hover{background:var(--bg)}.rg-mbox button.danger{color:var(--bad)}
+.rg-bulk .rg-menu>summary.dk{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+@media (max-width:520px){.rg-bulk b{width:auto}.rg-bulk{gap:5px;padding:8px 10px}.rg-bulk .btn{padding:6px 9px}}
+@media (max-width:900px){.app .brand{padding:calc(8px + env(safe-area-inset-top)) 14px 8px;margin-bottom:4px}.app .brand img{width:70px}.ov-tiles.rg-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rg-tiles .ov-tile{padding:10px 8px;border-radius:12px}.rg-tiles .ov-tile span{font-size:11.5px;line-height:1.25}.rg-sort{max-width:42%}.rg-sbar{top:-12px;margin:0 -12px 10px;padding:8px 12px}.rg-bulk{top:52px}.rg-tiles .ov-tile b{font-size:19px}}
 
 /* image picker */
 .imgp{display:flex;gap:12px;align-items:flex-start}
@@ -746,7 +766,7 @@ function rCats(body) {
 }
 
 /* ---------- Бүртгэлүүд ---------- */
-var RDATA = null, regBusy = false, REGURL = '', REGTABS = {}, RSEL = {};
+var RDATA = null, regBusy = false, REGURL = '', REGTABS = {}, RSEL = {}, RX = {};
 var RST = [['Шинэ', 'new'], ['Төлсөн', 'paid'], ['Цуцалсан', 'cancel']];
 /* Түр нуусан бүртгэл, эвентийг "Тохиргоо" хүснэгтэд хадгална: бүх ажилтанд адил харагдана, сайт дээр нөлөөлөхгүй. */
 var HK_EV = 'Бүртгэл: нуусан эвент', HK_RG = 'Бүртгэл: нуусан бүртгэл';
@@ -834,23 +854,39 @@ function rRegs(body) {
     var saveNote = function () { clearTimeout(nt); var v = note.value.trim(); if (v === (r['Ажилтны тэмдэглэл'] || '')) return; nst.textContent = 'Хадгалж байна...'; api({ action: 'regStatus', no: r['Дугаар'], note: v }).then(function (j) { if (!j || !j.ok) throw 0; r['Ажилтны тэмдэглэл'] = v; nst.textContent = 'Хадгалсан'; setTimeout(function () { nst.textContent = ''; }, 1500); }).catch(function () { nst.textContent = 'Хадгалж чадсангүй'; }); };
     var growN = function () { note.style.height = 'auto'; note.style.height = Math.max(note.scrollHeight + 2, 42) + 'px'; };
     note.addEventListener('input', function () { growN(); clearTimeout(nt); nt = setTimeout(saveNote, 1200); }); note.addEventListener('blur', saveNote); setTimeout(growN, 0);
-    var hideB = ib(hid ? UI.eye : UI.eyeoff, hid ? 'Буцааж харуулах' : 'Түр нуух (тоонд орохгүй, устахгүй)', function () { togSet(HK_RG, [no], !hid); reH(); toast(hid ? '#' + no + ' буцаж харагдлаа' : '#' + no + ' нуугдлаа. "Нуусан" шүүлтүүрээс буцааж болно.'); redraw(); });
-    var del = ib(UI.trash, 'Бүр мөсөн устгах', function () {
-      if (!confirm('#' + no + ' ' + r['Нэр'] + '-ийн бүртгэлийг бүр мөсөн устгах уу? Буцаах боломжгүй.\n\nДараа хэрэг болж магадгүй бол "Түр нуух" (нүдний тэмдэг)-ийг ашиглаарай.')) return;
+    var hideB = h('button', { type: 'button', class: 'btn sm ghost', onClick: function () { togSet(HK_RG, [no], !hid); reH(); toast(hid ? '#' + no + ' буцаж харагдлаа' : '#' + no + ' нуугдлаа. "Нуусан" шүүлтүүрээс буцааж болно.'); redraw(); } }, svg(hid ? UI.eye : UI.eyeoff), hid ? 'Буцааж харуулах' : 'Түр нуух');
+    var del = h('button', { type: 'button', class: 'btn sm ghost danger', onClick: function () {
+      if (!confirm('#' + no + ' ' + r['Нэр'] + '-ийн бүртгэлийг бүр мөсөн устгах уу? Буцаах боломжгүй.\n\nДараа хэрэг болж магадгүй бол "Түр нуух"-ыг ашиглаарай.')) return;
       api({ action: 'regDelete', no: r['Дугаар'] }).then(function (j) { if (!j || !j.ok) throw 0; RDATA = RDATA.filter(function (y) { return y !== r; }); if (cur) cur.regs = cur.regs.filter(function (y) { return y !== r; }); delete RSEL[no]; toast('#' + no + ' устгалаа'); redraw(); }).catch(function () { toast('Устгаж чадсангүй.', true); });
-    });
-    var pb = payBy(r);
-    return h('div', { class: 'box rg-card' + (stt === 'Цуцалсан' ? ' dim' : '') + (hid ? ' hid' : '') + (on ? ' sel' : '') },
-      h('div', { class: 'rg-head' }, cb,
-        h('div', { class: 'rg-who' }, h('b', { text: r['Нэр'] || '(нэргүй)' }), h('small', { text: '#' + no + (r['Огноо'] ? ' · ' + r['Огноо'] : '') })),
-        h('span', { class: 'pill' + (stt === 'Төлсөн' ? ' open' : stt === 'Цуцалсан' ? '' : ' full'), text: stt === 'Шинэ' ? 'Төлөөгүй' : stt }), pb ? h('span', { class: 'pill pay-' + (pb === 'QPay' ? 'q' : 'b'), text: pb }) : null, hid ? h('span', { class: 'pill', text: 'нуусан' }) : null,
-        h('span', { class: 'rg-acts' }, hideB, del)),
-      showEv ? h('button', { type: 'button', class: 'rg-evl', onClick: function () { view.re = r['Эвент ID'] || '?'; view.rs = ''; view.q = ''; RSEL = {}; render(); $('edBody').scrollTop = 0; } }, (EV[r['Эвент ID']] || {}).name || r['Эвент'] || r['Эвент ID'] || '') : null,
+    } }, svg(UI.trash), 'Устгах');
+    var pb = payBy(r), ex = !!RX[no], evName = (EV[r['Эвент ID']] || {}).name || r['Эвент'] || r['Эвент ID'] || '';
+    var dm = String(r['Огноо'] || '').match(/^\d{4}-(\d{2})-(\d{2})/), dshort = dm ? dm[1] + '/' + dm[2] : '';
+    var more = h('div', { class: 'rg-more' },
+      showEv ? h('button', { type: 'button', class: 'rg-evl', onClick: function () { view.re = r['Эвент ID'] || '?'; view.rs = ''; view.q = ''; RSEL = {}; render(); $('edBody').scrollTop = 0; } }, evName + ' →') : null,
       h('div', { class: 'rg-meta' },
         r['Утас'] ? h('a', { class: 'btn sm', href: 'tel:' + String(r['Утас']).replace(/\s+/g, '') }, r['Утас']) : null,
         r['И-мэйл'] ? h('a', { class: 'btn sm ghost', href: 'mailto:' + r['И-мэйл'] }, r['И-мэйл']) : null,
         (r['Сонголт'] || r['Дүн']) ? h('span', { class: 'pill', style: 'margin:0', text: [r['Сонголт'], r['Дүн']].filter(Boolean).join(' · ') }) : null),
-      dl, seg, h('div', { class: 'rg-nw' }, note, nst));
+      h('div', { class: 'hint', style: 'margin:0', text: 'Бүртгүүлсэн: ' + (r['Огноо'] || '-') }),
+      dl, seg, h('div', { class: 'rg-nw' }, note, nst),
+      h('div', { class: 'rg-foot' }, hideB, del));
+    more.hidden = !ex;
+    var el = h('div', { class: 'box rg-card' + (stt === 'Цуцалсан' ? ' dim' : '') + (hid ? ' hid' : '') + (on ? ' sel' : '') + (ex ? ' open' : '') });
+    function tog() { ex = !ex; if (ex) RX[no] = 1; else delete RX[no]; more.hidden = !ex; el.classList.toggle('open', ex); hd.setAttribute('aria-expanded', ex ? 'true' : 'false'); if (ex) setTimeout(growN, 0); }
+    var hd = h('div', { class: 'rg-head', role: 'button', tabindex: '0', 'aria-expanded': ex ? 'true' : 'false', title: 'Дарж дэлгэрэнгүйг харна', onClick: function (e) { if (e.target === cb) return; tog(); }, onKeydown: function (e) { if (e.target !== hd) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } } }, cb,
+      h('div', { class: 'rg-who' }, h('b', { text: r['Нэр'] || '(нэргүй)' }), h('small', { text: ['#' + no, showEv ? evName : dshort].filter(Boolean).join(' · ') })),
+      h('span', { class: 'rg-pills' }, h('span', { class: 'pill' + (stt === 'Төлсөн' ? ' open' : stt === 'Цуцалсан' ? '' : ' full'), text: stt === 'Шинэ' ? 'Төлөөгүй' : stt }), pb ? h('span', { class: 'pill pay-' + (pb === 'QPay' ? 'q' : 'b'), text: pb }) : null, hid ? h('span', { class: 'pill', text: 'нуусан' }) : null),
+      h('span', { class: 'rg-chev' }, svg('M6 9l6 6 6-6')));
+    cb.addEventListener('click', function (e) { e.stopPropagation(); });
+    add(el, [hd, more]);
+    return el;
+  }
+  function menu(label, items, cls) {
+    var d = h('details', { class: 'rg-menu' }), box = h('div', { class: 'rg-mbox', role: 'menu' });
+    items.filter(Boolean).forEach(function (it) { box.appendChild(h('button', { type: 'button', role: 'menuitem', class: it[2] || '', onClick: function () { d.open = false; it[1](); } }, it[0])); });
+    add(d, [h('summary', { class: 'btn sm ' + (cls || 'ghost'), 'aria-haspopup': 'menu' }, label, svg('M6 9l6 6 6-6')), box]);
+    d.addEventListener('toggle', function () { if (!d.open) return; box.style.left = ''; box.style.right = '0px'; var c = $('edBody').getBoundingClientRect(), b = box.getBoundingClientRect(); if (b.left < c.left + 8) { box.style.right = 'auto'; box.style.left = '0px'; } });
+    return d;
   }
   /* ---- олноор нь сонгосон үед гарах самбар ---- */
   function bulk(redraw, visible) {
@@ -874,13 +910,11 @@ function rRegs(body) {
     function b(t, fn, cls) { return h('button', { type: 'button', class: 'btn sm' + (cls ? ' ' + cls : ''), onClick: fn }, t); }
     return h('div', { class: 'rg-bulk', role: 'toolbar', 'aria-label': 'Сонгосон бүртгэлүүд' },
       h('b', { text: R.length + ' сонгосон' }),
-      visible && visible.length > R.length ? b('Бүгдийг (' + visible.length + ')', function () { visible.forEach(function (r) { RSEL[String(r['Дугаар'])] = r; }); redraw(); }) : null,
       b('Төлсөн', function () { setSt('Төлсөн'); }), b('Цуцалсан', function () { setSt('Цуцалсан'); }),
       nh < R.length ? b('Нуух', function () { togSet(HK_RG, R.map(function (r) { return r['Дугаар']; }), true); reH(); toast(R.length + ' бүртгэл нуугдлаа'); RSEL = {}; redraw(); }) : null,
       nh ? b('Харуулах', function () { togSet(HK_RG, R.map(function (r) { return r['Дугаар']; }), false); reH(); toast(nh + ' бүртгэл буцаж харагдлаа'); RSEL = {}; redraw(); }) : null,
-      b('Утас хуулах', function () { copyPhones(R); }), b('И-мэйл хуулах', function () { copyMails(R); }),
-      b('Excel', function () { exportCsv(R, 'songoson'); }),
-      b('Устгах', delAll, 'danger'),
+      menu('Бусад', [visible && visible.length > R.length ? ['Бүгдийг сонгох (' + visible.length + ')', function () { visible.forEach(function (r) { RSEL[String(r['Дугаар'])] = r; }); redraw(); }] : null,
+        ['Утас хуулах', function () { copyPhones(R); }], ['И-мэйл хуулах', function () { copyMails(R); }], ['Excel-д татах', function () { exportCsv(R, 'songoson'); }], ['Бүр мөсөн устгах', delAll, 'danger']], 'dk'),
       h('button', { type: 'button', class: 'icon-btn', title: 'Сонголтыг цуцлах', 'aria-label': 'Сонголтыг цуцлах', onClick: function () { RSEL = {}; redraw(); } }, svg('M6 6l12 12M18 6L6 18')));
   }
   function stSeg(list, onPick) {
@@ -924,7 +958,7 @@ function rRegs(body) {
         var R = filt(RDATA);
         wrap.appendChild(h('div', { class: 'tools' }, stSeg(RDATA.filter(function (r) { return regMatch(r, q); }), drawL), sortSel(drawL)));
         wrap.appendChild(h('div', { class: 'tools', style: 'justify-content:space-between' }, h('div', { class: 'hint', style: 'margin:0', text: R.length + ' бүртгэл олдлоо' + (R.length > 150 ? ' (эхний 150-г харуулав)' : '') }),
-          R.length ? h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' }, h('button', { type: 'button', class: 'btn sm ghost', onClick: function () { copyPhones(R); } }, 'Утас хуулах'), h('button', { type: 'button', class: 'btn sm ghost', onClick: function () { exportCsv(R, 'hailt'); } }, 'Excel')) : null));
+          R.length ? menu('Үйлдэл', [['Утас хуулах', function () { copyPhones(R); }], ['И-мэйл хуулах', function () { copyMails(R); }], ['Excel-д татах', function () { exportCsv(R, 'hailt'); }]]) : null));
         add(wrap, bulk(drawL, R));
         var L1 = h('div', { class: 'list' });
         if (!R.length) L1.appendChild(h('div', { class: 'empty', text: 'Илэрц алга. Өөр үгээр, эсвэл утасны сүүлийн 4 оронгоор хайгаад үзээрэй.' }));
@@ -982,14 +1016,14 @@ function rRegs(body) {
     lst.innerHTML = ''; bb.innerHTML = ''; segBox.innerHTML = ''; acts.innerHTML = '';
     var R = filt(cur.regs), st = stats(cur.regs);
     segBox.appendChild(stSeg(cur.regs, draw));
-    sum.textContent = st.n + ' бүртгэл · ' + st.paid + ' төлсөн · ' + st.nw + ' хүлээгдэж буй' + (st.sum ? ' · ' + st.sum.toLocaleString('en-US') + '₮ орсон' : '') + (cur.cap ? ' · ' + cur.cap + ' суудал' : '');
+    sum.textContent = [st.sum ? st.sum.toLocaleString('en-US') + '₮ орсон' : '', cur.cap ? st.n + ' / ' + cur.cap + ' суудал' : ''].filter(Boolean).join(' · ') || 'Бүгдийг сонгох';
     var nSel = R.filter(function (r) { return RSEL[String(r['Дугаар'])]; }).length;
     allCb.checked = R.length > 0 && nSel === R.length; allCb.indeterminate = nSel > 0 && nSel < R.length;
     allCb.onchange = function () { if (allCb.checked) R.forEach(function (r) { RSEL[String(r['Дугаар'])] = r; }); else R.forEach(function (r) { delete RSEL[String(r['Дугаар'])]; }); draw(); };
-    add(acts, [h('button', { type: 'button', class: 'btn sm', onClick: function () { exportCsv(R, cur.name); } }, 'Excel (' + R.length + ')'),
-      h('button', { type: 'button', class: 'btn sm ghost', onClick: function () { copyPhones(R); } }, 'Утас хуулах'),
-      h('button', { type: 'button', class: 'btn sm ghost', onClick: function () { copyMails(R); } }, 'И-мэйл хуулах'),
-      REGURL ? h('a', { class: 'btn sm ghost', href: REGURL + (REGTABS[cur.id] ? '#gid=' + REGTABS[cur.id] : ''), target: '_blank', rel: 'noopener' }, 'Google хүснэгт') : null]);
+    var allOpen = R.length > 0 && R.every(function (r) { return RX[String(r['Дугаар'])]; });
+    add(acts, menu('Үйлдэл', [R.length ? [allOpen ? 'Бүгдийг хураах' : 'Бүгдийг дэлгэх', function () { R.forEach(function (r) { if (allOpen) delete RX[String(r['Дугаар'])]; else RX[String(r['Дугаар'])] = 1; }); draw(); }] : null,
+      ['Утас хуулах (' + R.length + ')', function () { copyPhones(R); }], ['И-мэйл хуулах', function () { copyMails(R); }], ['Excel-д татах (' + R.length + ')', function () { exportCsv(R, cur.name); }],
+      REGURL ? ['Google хүснэгт нээх', function () { window.open(REGURL + (REGTABS[cur.id] ? '#gid=' + REGTABS[cur.id] : ''), '_blank', 'noopener'); }] : null]));
     add(bb, bulk(draw, R));
     if (!R.length) lst.appendChild(h('div', { class: 'empty', text: cur.regs.length ? 'Илэрц алга.' : 'Энэ эвентэд одоогоор бүртгүүлсэн хүн алга.' }));
     R.forEach(function (r) { lst.appendChild(card(r, false, draw)); });
@@ -1908,7 +1942,9 @@ $('pvM').addEventListener('click', function () { $('pvWrap').classList.add('mobi
 $('mtE').addEventListener('click', function () { $('app').classList.remove('show-pv'); this.setAttribute('aria-pressed', 'true'); $('mtP').setAttribute('aria-pressed', 'false'); });
 $('mtP').addEventListener('click', function () { $('app').classList.add('show-pv'); setTimeout(fit, 0); this.setAttribute('aria-pressed', 'true'); $('mtE').setAttribute('aria-pressed', 'false'); });
 $('pvF').addEventListener('load', function () { preview(); });
+document.addEventListener('click', function (e) { [].forEach.call(document.querySelectorAll('details.rg-menu[open]'), function (d) { if (!d.contains(e.target)) d.open = false; }); });
 document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') [].forEach.call(document.querySelectorAll('details.rg-menu[open]'), function (d) { d.open = false; });
   var a = document.activeElement || {}, typing = /INPUT|TEXTAREA|SELECT/.test(a.tagName || '') || a.isContentEditable;
   if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 's') { e.preventDefault(); if (a.blur && typing) a.blur(); if (Object.keys(dirty).some(function (t) { return dirty[t]; })) saveAll(); else toast('Хадгалах өөрчлөлт алга.'); return; }
   if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) { var q = document.querySelector('#edBody input.q'); if (q) { e.preventDefault(); q.focus(); q.select(); } }

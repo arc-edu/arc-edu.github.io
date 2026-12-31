@@ -156,7 +156,7 @@ function kit(cfg) {
   var E = ((C.data || {}).events || []).filter(function (e) { return e.id === id; })[0];
   var PR = ((C.data || {}).programs || []).filter(function (x) { return x.id === id && x.parent; })[0];
   if (!E && PR) {
-    if (PR.reg === 'closed' || PR.reg === 'phone') { state('Энэ сургалтын бүртгэл одоогоор хаалттай байна. Лавлах: 9900-6033'); return; }
+    if (PR.reg === 'closed' || PR.reg === 'phone') { state('Энэ сургалтын бүртгэл одоогоор хаалттай байна. Лавлах: 8889-0950'); return; }
     if (kit({ id: PR.id, title: PR.t, kicker: PR.parent === 'meeting' ? 'Ганцаарчилсан зөвлөгөө' : 'Хөтөлбөр', lead: PR.aud, when: PR.dur, time: PR.sched, place: PR.place, who: PR.who, prices: PR.prices || [], priceNote: PR.reg === 'wait' || PR.payLater ? '' : (PR.priceNote || ''), questions: PR.questions || [], wait: PR.reg === 'wait', payLater: PR.payLater && PR.reg !== 'wait', back: '/programs.html#' + PR.id,
       image: PR.parent === 'meeting' && PR.img ? src(PR.img) : '', imageAlt: PR.teacher || '', notes: PR.parent === 'meeting' ? (PR.req || []) : null, kickerX: 1,
       nameLabel: PR.parent === 'parents' ? 'Эцэг эх, асран хамгаалагчийн овог, нэр' : PR.parent === 'meeting' ? 'Овог, нэр' : 'Сурагчийн овог, нэр' })) return;

@@ -214,7 +214,7 @@
   var C = window.ARC_CMS = { data: {}, text: { mn: {}, en: {} }, images: {}, tabs: TABS, build: build, csv: csv, url: url, fetchAll: fetchAll, sheetId: SHEET_ID, api: 'https://script.google.com/macros/s/AKfycbwHk41cARPXZDFtdJj6QWpoQrBF6l3JceDF4qVcS4_VpI1e93w9uV9VufF8gfloS6EW/exec', img: img, date: date };
   function apply(o) { C.data = o.data; C.text = o.text; C.images = o.images; contactPatch(); }
   /* Contact details (phone, address, social links) live in the "Тохиргоо" tab; swap them into every page after it renders. */
-  var CDEF = { phone: '9900-6033', addr: 'Эдү Парк төв, 2 давхар, 609 тоот', ig: 'instagram.com/arc_edu_official', fb: 'facebook.com/arceducationofficial', handle: '@arc_edu_official' };
+  var CDEF = { phone: '8889-0950', addr: 'Эдү Парк төв, 2 давхар, 609 тоот', ig: 'instagram.com/arc_edu_official', fb: 'facebook.com/arceducationofficial', handle: '@arc_edu_official' };
   var cmo = null;
   function contactPatch() {
     var c = (C.data || {}).contact; if (!c) return;
